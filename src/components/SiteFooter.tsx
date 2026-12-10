@@ -1,0 +1,19 @@
+import { Box, Button, Container, Divider, Stack, Typography } from '@mui/material';
+import { Link as RouterLink } from 'react-router-dom';
+import { venueConfig } from '../config';
+
+export function SiteFooter() {
+  return (
+    <Box component="footer" className="no-print" sx={{ bgcolor: 'primary.main', color: 'primary.contrastText', py: 6 }}>
+      <Container maxWidth="lg">
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1.2fr 1fr 1fr' }, gap: 4 }}>
+          <Box><Typography variant="h4" sx={{ mb: 1 }}>{venueConfig.name.toUpperCase()}</Typography><Typography sx={{ opacity: .75 }}>مكان للّعب، القعدة، وصناعة ذكريات حلوة ببغداد.</Typography></Box>
+          <Stack alignItems="flex-start"><Typography variant="h6" sx={{ mb: 1 }}>روابط سريعة</Typography><Button color="inherit" component={RouterLink} to="/school">برنامج المدارس</Button><Button color="inherit" component={RouterLink} to="/student">صفحة الطلاب</Button></Stack>
+          <Box><Typography variant="h6" sx={{ mb: 1 }}>تواصلوا ويانا</Typography><Typography dir="ltr" sx={{ textAlign: 'right' }}>{venueConfig.phoneDisplay}</Typography><Typography sx={{ opacity: .75 }}>{venueConfig.address}</Typography></Box>
+        </Box>
+        <Divider sx={{ borderColor: 'accent.inkSoft', my: 4 }} />
+        <Typography variant="body2" sx={{ opacity: .7 }}>© {new Date().getFullYear()} The Mind. كل الحقوق محفوظة.</Typography>
+      </Container>
+    </Box>
+  );
+}

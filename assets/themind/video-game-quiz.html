@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video game quiz</title>
+<meta name="claude:search" content="Board-game style video game quiz night: a yellow 120-square board of gamer trivia with four answers each, from well-known to deep cuts, plus a black-and-gold Boss Level. Each team has three joker cards: 50/50, double points and swap. Includes a scoreboard, reveal button, tournament trackers for EA FC, fighting and racing, and an entry fee calculator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Lalezar&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: game night at the venue, loud and playful, run by a host
+   IDEA: a printed board game made for gamers: yellow board, joker cards, a boss level row
+   PICTURE: the 120-square board with chunky black outlines, the last two rows a black-and-gold boss level
+   COLOUR and TYPE: royal blue table, sunflower board, red, blue, violet, green, orange squares; Bungee headings, IBM Plex Sans text
+   LAYOUT: one column: title, tabs, joker cards, board, scores with jokers, questions, calculator */
+:root{color-scheme:light dark;--bg:light-dark(#2b6e4f,#12261c);--board:#ffd23f;--ink:#141414;--paper:#fffaf0;--k:#141414;
+--c0:#e63946;--c1:#1d70d6;--c2:#7b3fd1;--c3:#2a9d47;--c4:#f77f00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);background-image:radial-gradient(#ffffff10 1px,transparent 1.5px);background-size:14px 14px;color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:900px;margin:0 auto;padding:18px max(3vw,12px) 60px}
+.box{background:var(--paper);border:3px solid var(--k);border-radius:18px;box-shadow:6px 6px 0 var(--k);padding:18px;margin-top:22px}
+h1{font:400 clamp(36px,10vw,56px)/1.05 Lalezar,sans-serif;color:#fff;margin:0;text-shadow:3px 3px 0 var(--k);text-wrap:balance}
+.sub{color:#fff;margin:4px 0 12px;opacity:.92}
+h2{font:400 28px/1.1 Lalezar,sans-serif;margin:0 0 10px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a{color:#fff;background:#0003;border:2px solid #fff6;border-radius:999px;padding:6px 14px;text-decoration:none;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0 10px;color:#fff;font-weight:600;font-size:14px}
+.legend span::before{content:"";display:inline-block;width:14px;height:14px;border:2px solid var(--k);border-radius:4px;margin-inline-end:6px;vertical-align:-2px;background:var(--c)}
+.board{background:var(--board);border:4px solid var(--k);border-radius:22px;box-shadow:8px 8px 0 var(--k);padding:clamp(8px,2vw,16px);display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(4px,1vw,8px)}
+.t{aspect-ratio:1;border:2px solid var(--k);border-radius:clamp(6px,1.4vw,12px);background:var(--c);color:#fff;font:400 clamp(15px,3.6vw,26px)/1 Lalezar,sans-serif;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 0 var(--k);padding:0;min-height:0;text-shadow:1px 1px 0 #0006}
+.t:active{transform:translateY(2px);box-shadow:0 1px 0 var(--k)}
+.t.done{background:repeating-linear-gradient(45deg,#0000 0 5px,#0002 5px 10px),#e9dcae;color:#0007;text-shadow:none;box-shadow:none}
+button{font:700 16px "IBM Plex Sans",sans-serif;min-height:44px;padding:0 16px;border:2px solid var(--k);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 var(--k)}
+button:focus-visible,input:focus-visible,.t:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--k)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.bar .main{background:var(--c0);color:#fff;flex:1}
+#left{color:#fff;font-weight:600;margin:10px 0 0}
+/* card */
+.ov{position:fixed;inset:0;background:#000a;display:none;place-items:center;padding:16px;z-index:9}
+.ov.on{display:grid}
+.card{width:min(560px,100%);background:var(--paper);border:4px solid var(--k);border-radius:22px;box-shadow:8px 8px 0 var(--k);overflow:hidden;animation:pop .3s ease}
+@keyframes pop{from{transform:scale(.9) rotate(-2deg);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.card{animation:none}}
+.ch{background:var(--c);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:4px solid var(--k);font:400 24px Lalezar,sans-serif;text-shadow:1px 1px 0 #0006}
+.cb{padding:20px 18px}
+.q{font:700 clamp(21px,5.4vw,27px)/1.5 "IBM Plex Sans",sans-serif;margin:0 0 14px;text-wrap:balance}
+.note{font-size:14px;color:#555;margin:0 0 12px}
+.ans{background:#fff3b0;border:2px dashed var(--k);border-radius:12px;padding:10px 14px;font-weight:700;font-size:19px;display:none}
+.ans.on{display:block}
+.pts{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.pts button{background:#e8f7ec;font-size:15px}
+.cf{display:flex;gap:8px;margin-top:16px}.cf button{flex:1}
+/* score */
+.pf{display:flex;gap:8px}
+input{flex:1;width:100%;font:16px "IBM Plex Sans";border:2px solid var(--k);border-radius:12px;min-height:44px;padding:0 12px;background:#fff;color:var(--ink)}
+.sc{list-style:none;padding:0;margin:14px 0 0}
+.sc li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:2px dashed #0002}
+.sc .r{font:400 22px Lalezar}.sc .n{font-weight:700;overflow-wrap:anywhere}.sc .s{font:400 26px Lalezar;min-width:2ch;text-align:center}
+.sc li:first-child .r{color:var(--c4)}
+.sc button{min-height:40px;padding:0 12px}
+.empty{color:#666;margin:12px 0 0}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 12px;scrollbar-width:none}
+.tabs a{flex:none;color:var(--ink);background:#fff;border:2px solid var(--k);border-radius:12px;padding:8px 14px;text-decoration:none;font:400 19px Lalezar,sans-serif;box-shadow:0 3px 0 var(--k)}
+.tabs a[aria-selected=true]{background:var(--board)}
+.chipsel{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chipsel button{min-height:38px;font-size:14px;padding:0 12px;box-shadow:none}
+.chipsel button::after{content:" ×";color:var(--c0)}
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.pick label{display:flex;align-items:center;gap:6px;border:2px solid var(--k);border-radius:999px;padding:6px 12px;background:#fff;font-weight:600;cursor:pointer;min-height:40px}
+.pick input{flex:none;width:18px;height:18px;min-height:0}
+.rows{display:grid;gap:8px}.rows div{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:center;font-weight:700}
+.tbl{width:100%;border-collapse:collapse}.tbl th,.tbl td{padding:8px 6px;border-bottom:2px dashed #0002;text-align:start}.tbl td:nth-child(n+3),.tbl th:nth-child(n+3){text-align:center}
+.tbl tbody tr:first-child td{font-weight:700;background:#fff3b0}
+.hist{padding-inline-start:1.4em;margin:0}.hist li{padding:6px 0;border-bottom:2px dashed #0001}.hist button{min-height:32px;padding:0 10px;font-size:13px;box-shadow:none;margin-inline-start:6px}
+.scroll{overflow-x:auto}
+
+.t.blank{opacity:.55;border-style:dashed}
+.ed{display:none;gap:10px}.ed.on{display:grid}.ed label{font-weight:600;font-size:14px;display:grid;gap:4px}
+textarea{width:100%;font:16px/1.5 "IBM Plex Sans";border:2px solid var(--k);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink);resize:vertical}
+.ed .main,#fill{background:var(--c3);color:#fff}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.cats input{border-inline-start:10px solid var(--c)}
+.calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.calc label{font-size:14px;font-weight:600}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.res div{border:2px solid var(--k);border-radius:14px;padding:10px;background:#fff}
+.res b{display:block;font:400 clamp(20px,5vw,28px)/1.2 Lalezar;white-space:nowrap}
+.res small{color:#555}
+.res .good{background:#d9f5e1}.res .bad{background:#ffe0e0}
+.fine{font-size:13px;color:#555;margin:10px 0 0}
+.fine a{color:var(--c1)}
+@media(max-width:600px){.calc,.res{grid-template-columns:minmax(0,1fr)}.board{gap:3px}.t{border-width:1.5px;box-shadow:0 2px 0 var(--k)}.sc li{grid-template-columns:1.6em minmax(0,1fr) auto auto auto;gap:5px}}
+
+/* board game x video game theme */
+:root{--bg:light-dark(#2447c9,#0e1a4f);--board:#ffd23f;--c0:#ef3b3b;--c1:#2f7bff;--c2:#8a4dff;--c3:#1fae55;--c4:#ff8a00;--c5:#151515}
+body{background:radial-gradient(#ffffff22 1.5px,transparent 2px) 0 0/22px 22px,linear-gradient(160deg,#ffffff10,transparent 40%),var(--bg)}
+h1{font:400 clamp(30px,8vw,52px)/1.05 Bungee,sans-serif;color:#fff;text-shadow:4px 4px 0 var(--k)}
+h2,.tabs a,.ch,.t,.jc b{font-family:Bungee,sans-serif}
+h2{font-size:22px}
+.t{font-size:clamp(11px,2.6vw,20px)}
+.tabs a{font-size:14px}
+.ch{font-size:15px;letter-spacing:.02em}
+.t[style*="--c5"]{background:#151515;color:var(--board);text-shadow:none;box-shadow:0 3px 0 var(--k),inset 0 0 0 2px #ffd23f55}
+.t[style*="--c5"].done{background:repeating-linear-gradient(45deg,#0000 0 5px,#0002 5px 10px),#e9dcae;color:#0007}
+.legend span[style*="--c5"]::before{background:#151515;box-shadow:inset 0 0 0 2px var(--board)}
+.jhelp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4px 0 14px}
+.jc{background:#fff;border:3px solid var(--k);border-radius:14px;box-shadow:4px 4px 0 var(--k);padding:10px 12px;transform:rotate(-1.5deg)}
+.jc:nth-child(2){transform:rotate(1deg)}.jc:nth-child(3){transform:rotate(-.5deg)}
+.jc b{display:block;font-size:22px;color:var(--c0)}.jc:nth-child(2) b{color:var(--c2)}.jc:nth-child(3) b{color:var(--c1)}
+.jc span{font-size:14px;line-height:1.35;display:block}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.op{display:flex;gap:10px;align-items:center;border:3px solid var(--k);border-radius:12px;padding:10px 12px;background:#fff;font-weight:700;min-height:54px;box-shadow:0 3px 0 var(--k)}
+.op b{font:400 16px Bungee,sans-serif;flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:8px;color:#fff;border:2px solid var(--k)}
+.op:nth-child(1) b{background:var(--c0)}.op:nth-child(2) b{background:var(--c1)}.op:nth-child(3) b{background:var(--c4)}.op:nth-child(4) b{background:var(--c3)}
+.op.right{background:#c9f5d6;outline:3px solid var(--c3)}.op.wrong{opacity:.35}
+.op.gone{opacity:.15;text-decoration:line-through}
+.jbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;font-weight:700}
+.jbar button{background:var(--board)}.jbar button:disabled{opacity:.4}
+select{font:16px "IBM Plex Sans";min-height:44px;border:2px solid var(--k);border-radius:12px;padding:0 10px;background:#fff;color:var(--ink)}
+.sc li{grid-template-columns:2.2em minmax(0,1fr) auto auto auto;row-gap:6px}
+.jk{grid-column:2/-1;display:flex;gap:6px;flex-wrap:wrap}
+.jk button{min-height:36px;padding:0 10px;font:400 13px Bungee,sans-serif;background:var(--board);box-shadow:0 2px 0 var(--k)}
+.jk button.used{background:#ddd;color:#888;text-decoration:line-through;box-shadow:none}
+.jk button.live{background:var(--c2);color:#fff;text-decoration:none;animation:glow 1.2s ease-in-out infinite alternate}
+#cpts .dbl{background:var(--c2);color:#fff}
+@keyframes glow{to{box-shadow:0 0 0 4px #8a4dff66}}
+@media(prefers-reduced-motion:reduce){.jk button.live{animation:none}}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}.jhelp{grid-template-columns:minmax(0,1fr)}.jc{transform:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="ttl">Video game quiz</h1>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Games"></nav>
+  <div class="pane" id="p-questions">
+  <p class="sub">100 questions for real gamers plus a 20-question Boss Level, 4 answers each. Every team gets 3 jokers. Tap a square, read it out, play a joker if you dare, then Reveal.</p>
+  <div class="jhelp"><div class="jc"><b>50/50</b><span>Two wrong answers disappear.</span></div><div class="jc"><b>×2</b><span>Your next correct answer scores double.</span></div><div class="jc"><b>Swap</b><span>Skip this question and draw a new one.</span></div></div>
+  <div class="legend" id="legend"></div>
+  <div class="board" id="play" role="grid" aria-label="Question board"></div>
+  <div class="bar"><button class="main" id="rand">Random question</button><button id="reset">New board</button></div>
+  <p id="left"></p>
+
+  <section class="box" id="score">
+    <h2>Scoreboard</h2>
+    <form class="pf" id="pf"><input id="pname" placeholder="Player or team name" maxlength="24" autocomplete="off"><button type="submit">Add</button></form>
+    <ul class="sc" id="sc"></ul>
+    <p class="empty" id="empty">Add players, then give points after each question from the card or from here.</p>
+  </section>
+
+  <section class="box" id="bank">
+    <h2>Questions and categories</h2>
+    <p class="note">Category names (you can rename them):</p>
+    <div class="cats" id="cats"></div>
+    <p class="note" style="margin-top:14px">Paste questions, one per line: question, then the correct answer, then three wrong ones, split by | signs. Example: <b>How many pins in bowling? | 10 | 8 | 12 | 9</b>. The options get shuffled and fill the first empty squares.</p>
+    <textarea id="paste" rows="5" placeholder="Question | correct | wrong | wrong | wrong"></textarea>
+    <div class="bar"><button id="fill" class="main">Put them on the board</button><button id="copy">Copy all questions</button><button id="wipe">Clear all questions</button><button id="restore">Restore the 120 questions</button></div>
+    <p class="fine" id="msg">Questions are saved on this device only. To move them to another phone, tap Copy all questions and paste them there.</p>
+  </section>
+
+  </div>
+  <div class="pane" id="p-t" hidden>
+    <p class="sub" id="tsub"></p>
+    <section class="box">
+      <h2>Players</h2>
+      <form class="pf" id="tpf"><input id="tname" placeholder="Player or team name" maxlength="24" autocomplete="off"><button type="submit">Add</button></form>
+      <div class="chipsel" id="tplayers"></div>
+    </section>
+    <section class="box">
+      <h2>Record a match</h2>
+      <p class="note" id="thint"></p>
+      <div id="tform"></div>
+      <div class="bar"><button class="main" id="tadd">Save match</button></div>
+      <p class="fine" id="tmsg"></p>
+    </section>
+    <section class="box">
+      <h2>Standings</h2>
+      <div class="scroll"><table class="tbl"><thead><tr><th>#</th><th>Player</th><th>Played</th><th>Won</th><th id="thpts">Points</th></tr></thead><tbody id="tstand"></tbody></table></div>
+      <p class="empty" id="tempty">Add players and record the first match to see the standings.</p>
+    </section>
+    <section class="box">
+      <h2>Matches</h2>
+      <ol class="hist" id="thist"></ol>
+      <div class="bar"><button id="treset">New tournament</button></div>
+    </section>
+  </div>
+
+  <section class="box" id="money">
+    <h2>Entry fee and prize</h2><p class="note">One calculator for every game.</p>
+    <div class="calc">
+      <label>Entry fee per person (IQD)<input id="fee" type="number" inputmode="numeric" value="10000" step="1000" min="0"></label>
+      <label>Number of players<input id="n" type="number" inputmode="numeric" value="20" min="0"></label>
+      <label>Prize cost (IQD)<input id="prize" type="number" inputmode="numeric" value="130000" step="5000" min="0"></label>
+    </div>
+    <div class="res" id="res"></div>
+    <p class="fine">GTA 6 makes a strong prize for this quiz: the official standard edition price is $79.99 (<a href="https://www.techradar.com/gaming/we-finally-know-the-official-gta-6-price-its-expensive-but-not-too-bad">TechRadar</a>)), roughly 115,000 to 140,000 IQD locally depending on the shop and exchange rate. 130,000 is an estimate, so change it to the shop price. Real profit is higher because players order food and drinks and bowl during breaks.</p>
+  </section>
+</div>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="cq">
+  <div class="card" id="card">
+    <div class="ch"><span id="cc"></span><span id="cn"></span></div>
+    <div class="cb">
+      <p class="q" id="cq"></p>
+      <div class="ed" id="ed"><label>Question<textarea id="eq" rows="3"></textarea></label><label>Option A<input id="o0"></label><label>Option B<input id="o1"></label><label>Option C<input id="o2"></label><label>Option D<input id="o3"></label><label>Correct option<select id="ek"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></label><button id="esave" class="main">Save</button></div>
+            <div class="opts" id="co"></div>
+      <div class="jbar" id="jbar"><span>Joker:</span><button id="j50">50/50</button><button id="jsw">Swap</button></div>
+      <div class="bar" style="margin-top:0"><button id="show">Reveal answer</button><button id="edit">Edit</button></div>
+      <div class="ans" id="ca"></div>
+      <div class="pts" id="cpts"></div>
+      <div class="cf"><button id="close">Back to board</button><button id="next" style="background:var(--c3);color:#fff">Another random one</button></div>
+    </div>
+  </div>
+</div>
+<script>
+{
+const COL=["--c0","--c1","--c2","--c3","--c4","--c5"];
+const ar=n=>String(n);
+const money=n=>ar(Math.round(n).toLocaleString("en-US"))+" IQD";
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const $=id=>document.getElementById(id);
+const DEF={"cats": ["Retro Legends", "Shooters & Multiplayer", "Open World & Lore", "Sports & Racing", "Industry & Gamer Talk", "Boss Level"], "items": [{"c": 0, "q": "What was Mario's job in his very first game, before he became a plumber?", "o": ["Carpenter", "Mechanic", "Chef", "Painter"], "k": 0}, {"c": 1, "q": "In Halo, what is the alien alliance you fight called?", "o": ["The Flood", "The Covenant", "The Locust", "The Combine"], "k": 1}, {"c": 2, "q": "What is GTA V's parody of Facebook called?", "o": ["Lifeinvader", "Snapmatic", "Bleeter", "FaceSpace"], "k": 0}, {"c": 3, "q": "In which FIFA game did Ultimate Team first appear?", "o": ["FIFA 07", "FIFA 13", "FIFA 09", "FIFA 11"], "k": 2}, {"c": 4, "q": "What is the best-selling video game of all time?", "o": ["GTA V", "Wii Sports", "Minecraft", "Tetris"], "k": 2}, {"c": 0, "q": "Which Nintendo legend created both Mario and Zelda?", "o": ["Gunpei Yokoi", "Satoru Iwata", "Hideo Kojima", "Shigeru Miyamoto"], "k": 3}, {"c": 1, "q": "What is Master Chief's real name and number?", "o": ["John-118", "John-117", "Sam-034", "Kurt-051"], "k": 1}, {"c": 2, "q": "Which gang does CJ belong to in GTA San Andreas?", "o": ["Ballas", "Aztecas", "Vagos", "Grove Street Families"], "k": 3}, {"c": 3, "q": "Who was on the cover of FIFA 17?", "o": ["Lionel Messi", "Eden Hazard", "Cristiano Ronaldo", "Marco Reus"], "k": 3}, {"c": 4, "q": "About how much did GTA V earn in its first 3 days?", "o": ["$2 billion", "$1 billion", "$500 million", "$250 million"], "k": 1}, {"c": 0, "q": "What is the name of Link's fairy companion in Ocarina of Time?", "o": ["Navi", "Midna", "Tatl", "Fi"], "k": 0}, {"c": 1, "q": "In Counter-Strike 2, how much does the AWP cost?", "o": ["$3,700", "$4,750", "$4,200", "$5,000"], "k": 1}, {"c": 2, "q": "Who says \"Ah shit, here we go again\" in GTA San Andreas?", "o": ["Sweet", "CJ", "Big Smoke", "Ryder"], "k": 1}, {"c": 3, "q": "What was the story mode in FIFA 17 to 19 called?", "o": ["Career Story", "Road to Glory", "Be a Pro", "The Journey"], "k": 3}, {"c": 4, "q": "Which brothers co-founded Rockstar Games?", "o": ["Gabe and Jake Newell", "Sam and Dan Houser", "Tim and Mark Sweeney", "Hideo and Kenji Kojima"], "k": 1}, {"c": 0, "q": "Which piece of the Triforce does Link usually hold?", "o": ["Time", "Courage", "Power", "Wisdom"], "k": 1}, {"c": 1, "q": "Which Call of Duty first brought killstreaks like UAV, airstrike and helicopter?", "o": ["Black Ops", "Modern Warfare 2", "Call of Duty 4: Modern Warfare", "World at War"], "k": 2}, {"c": 2, "q": "What is Big Smoke's famous fast food order?", "o": ["One number 7 and a large soda", "Two number 45s with cheese", "Three number 6s with extra dip", "Two number 9s, a number 9 large..."], "k": 3}, {"c": 3, "q": "Who is the main character of FIFA's story mode The Journey?", "o": ["Gareth Walker", "Alex Hunter", "Danny Williams", "Jim Hunter"], "k": 1}, {"c": 4, "q": "What did Nintendo make when it was founded in 1889?", "o": ["Toys", "Vacuum cleaners", "Cameras", "Playing cards"], "k": 3}, {"c": 0, "q": "Which Pokémon was the very first one ever designed?", "o": ["Mew", "Pikachu", "Rhydon", "Bulbasaur"], "k": 2}, {"c": 1, "q": "What is the name of the controversial airport mission in Modern Warfare 2 (2009)?", "o": ["No Russian", "Contingency", "Loose Ends", "All Ghillied Up"], "k": 0}, {"c": 2, "q": "Who is the main character of GTA IV?", "o": ["Roman Bellic", "Johnny Klebitz", "Niko Bellic", "Luis Lopez"], "k": 2}, {"c": 3, "q": "In old PES games, which real club was called \"Man Red\"?", "o": ["Arsenal", "Manchester United", "Manchester City", "Liverpool"], "k": 1}, {"c": 4, "q": "In which year did Steam launch?", "o": ["2008", "2003", "2000", "2006"], "k": 1}, {"c": 0, "q": "Which Pokémon is #001 in the National Pokédex?", "o": ["Pikachu", "Charmander", "Bulbasaur", "Mew"], "k": 2}, {"c": 1, "q": "Which Call of Duty hero is famous for his mustache and boonie hat?", "o": ["Gaz", "Captain Price", "Ghost", "Soap MacTavish"], "k": 1}, {"c": 2, "q": "Who is the main character of GTA Vice City?", "o": ["Claude", "Victor Vance", "Toni Cipriani", "Tommy Vercetti"], "k": 3}, {"c": 3, "q": "In EA FC, what does TOTY stand for?", "o": ["Top of the Year", "Trophy of the Year", "Team of the Year", "Team of the Tournament"], "k": 2}, {"c": 4, "q": "What is Valve's 2020 VR Half-Life game called?", "o": ["Half-Life 3", "Half-Life: Alyx", "Half-Life: Gordon", "Black Mesa VR"], "k": 1}, {"c": 0, "q": "What was the big twist at the end of the original Metroid (1986)?", "o": ["Samus is a woman", "Ridley is Samus's father", "Samus is a clone", "Samus is a robot"], "k": 0}, {"c": 1, "q": "Which Valorant agent can revive a fallen teammate?", "o": ["Phoenix", "Jett", "Skye", "Sage"], "k": 3}, {"c": 2, "q": "What is the name of Arthur Morgan's gang in Red Dead Redemption 2?", "o": ["Lemoyne Raiders", "Del Lobo gang", "Van der Linde gang", "O'Driscoll Boys"], "k": 2}, {"c": 3, "q": "In EA FC, what does TOTS stand for?", "o": ["Top of the Season", "Trophy of the Season", "Team of the Season", "Team of the Stars"], "k": 2}, {"c": 4, "q": "Which company bought Mojang, the maker of Minecraft, in 2014?", "o": ["Sony", "Microsoft", "EA", "Google"], "k": 1}, {"c": 0, "q": "In Street Fighter II, which country is Blanka from?", "o": ["India", "Russia", "Thailand", "Brazil"], "k": 3}, {"c": 1, "q": "Which Overwatch hero's ultimate line is \"It's high noon\"?", "o": ["Ashe", "Cassidy", "Soldier: 76", "Reaper"], "k": 1}, {"c": 2, "q": "Which disease does Arthur Morgan catch in Red Dead Redemption 2?", "o": ["Tuberculosis", "Typhoid", "Cholera", "Malaria"], "k": 0}, {"c": 3, "q": "Which FIFA introduced the Volta street football mode?", "o": ["FIFA 19", "FIFA 21", "FIFA 18", "FIFA 20"], "k": 3}, {"c": 4, "q": "Who created Minecraft?", "o": ["Toby Fox", "Markus \"Notch\" Persson", "Gabe Newell", "Jens Bergensten"], "k": 1}, {"c": 0, "q": "Which Zora princess wants to marry Link in Ocarina of Time?", "o": ["Saria", "Mipha", "Midna", "Ruto"], "k": 3}, {"c": 1, "q": "Apex Legends is set in the universe of which game series?", "o": ["Titanfall", "Halo", "Borderlands", "Destiny"], "k": 0}, {"c": 2, "q": "Who is Geralt's adopted daughter in The Witcher 3?", "o": ["Ciri", "Keira", "Triss", "Yennefer"], "k": 0}, {"c": 3, "q": "What was the weekend competitive mode in FIFA Ultimate Team called?", "o": ["Draft Cup", "Weekend League", "Friday Cup", "Squad Battles"], "k": 1}, {"c": 4, "q": "What does DLC stand for?", "o": ["Digital Loot Crate", "Downloadable Content", "Daily Login Content", "Direct Level Code"], "k": 1}, {"c": 0, "q": "Which hedgehog rival of Sonic debuted in Sonic Adventure 2?", "o": ["Metal Sonic", "Shadow", "Knuckles", "Silver"], "k": 1}, {"c": 1, "q": "What is the hero of Doom (2016) called?", "o": ["The Butcher", "Doom Slayer", "Hell Walker", "Doom Marine"], "k": 1}, {"c": 2, "q": "What is the card game inside The Witcher 3 called?", "o": ["Triple Triad", "Gwent", "Hearthstone", "Pazaak"], "k": 1}, {"c": 3, "q": "Which studio developed Rocket League?", "o": ["Codemasters", "Criterion", "Psyonix", "Turn 10"], "k": 2}, {"c": 4, "q": "What does MMORPG stand for?", "o": ["Massive Mission Open Role Player Game", "Multi Mode Online Real Player Game", "Multiplayer Match Online Ranked Game", "Massively Multiplayer Online Role-Playing Game"], "k": 3}, {"c": 0, "q": "Which 1980 arcade game was first called \"Puck Man\" in Japan?", "o": ["Pac-Man", "Frogger", "Galaga", "Dig Dug"], "k": 0}, {"c": 1, "q": "How many playable classes are in Team Fortress 2?", "o": ["9", "12", "6", "8"], "k": 0}, {"c": 2, "q": "Finish the Skyrim guard's line: \"I used to be an adventurer like you, then...\"", "o": ["I lost my sword", "I took an arrow in the knee", "I joined the Thieves Guild", "I met a dragon"], "k": 1}, {"c": 3, "q": "What was the name of Rocket League's 2008 predecessor?", "o": ["Turbo Ball Arena", "Rocket Soccer", "Nitro Kick", "Supersonic Acrobatic Rocket-Powered Battle-Cars"], "k": 3}, {"c": 4, "q": "Which game engine is made by Epic Games?", "o": ["Unity", "Unreal Engine", "Frostbite", "RAGE"], "k": 1}, {"c": 0, "q": "What do you collect in Super Mario 64 to unlock new areas?", "o": ["Shine Sprites", "Star Coins", "Power Stars", "Power Moons"], "k": 2}, {"c": 1, "q": "Which rapper's 2020 Fortnite concert drew over 12 million players at once?", "o": ["Drake", "Marshmello", "Eminem", "Travis Scott"], "k": 3}, {"c": 2, "q": "What are the Dragonborn's dragon shouts called in Skyrim?", "o": ["Chakra", "Thu'um", "Mana", "Runes"], "k": 1}, {"c": 3, "q": "What is the blue shell's official name in Mario Kart?", "o": ["Blue Koopa Shell", "Super Shell", "Lightning Shell", "Spiny Shell"], "k": 3}, {"c": 4, "q": "What is the name of Rockstar's in-house game engine?", "o": ["id Tech", "RAGE", "Frostbite", "Source"], "k": 1}, {"c": 0, "q": "In Final Fantasy VII, who kills Aerith?", "o": ["Jenova", "Rufus", "Cloud", "Sephiroth"], "k": 3}, {"c": 1, "q": "In Rainbow Six Siege, what are the playable characters called?", "o": ["Legends", "Operators", "Agents", "Specialists"], "k": 1}, {"c": 2, "q": "Which Elden Ring boss is known as the Blade of Miquella?", "o": ["Godrick", "Radahn", "Rennala", "Malenia"], "k": 3}, {"c": 3, "q": "Which studio makes Gran Turismo?", "o": ["Polyphony Digital", "Turn 10", "Criterion", "Playground Games"], "k": 0}, {"c": 4, "q": "Which engine powers EA's Battlefield games?", "o": ["Unreal Engine", "RAGE", "Source", "Frostbite"], "k": 3}, {"c": 0, "q": "What is Final Fantasy's iconic yellow bird mount called?", "o": ["Cactuar", "Moogle", "Chocobo", "Tonberry"], "k": 2}, {"c": 1, "q": "Which Battlefield game is set in World War I?", "o": ["Battlefield V", "Battlefield 3", "Battlefield 1", "Battlefield 1942"], "k": 2}, {"c": 2, "q": "Who directed Dark Souls and Elden Ring?", "o": ["Yoko Taro", "Shinji Mikami", "Hideo Kojima", "Hidetaka Miyazaki"], "k": 3}, {"c": 3, "q": "Which studio makes Forza Horizon?", "o": ["Turn 10", "Polyphony Digital", "Codemasters", "Playground Games"], "k": 3}, {"c": 4, "q": "Which studio made both The Witcher 3 and Cyberpunk 2077?", "o": ["Ubisoft", "CD Projekt Red", "Bethesda", "BioWare"], "k": 1}, {"c": 0, "q": "Which Sega console went head to head with the Nintendo 64?", "o": ["Mega Drive", "Dreamcast", "Sega Saturn", "Game Gear"], "k": 2}, {"c": 1, "q": "In Destiny, what is the giant floating white sphere called?", "o": ["The Witness", "The Speaker", "The Darkness", "The Traveler"], "k": 3}, {"c": 2, "q": "What fungus causes the infection in The Last of Us?", "o": ["T-Virus", "Cordyceps", "Chimera", "Las Plagas"], "k": 1}, {"c": 3, "q": "Who is #1 on the Blacklist in Need for Speed: Most Wanted (2005)?", "o": ["Bull", "Earl", "Ronnie", "Razor"], "k": 3}, {"c": 4, "q": "Which studio, maker of Destiny, did Sony buy in 2022?", "o": ["Insomniac", "Respawn", "343 Industries", "Bungie"], "k": 3}, {"c": 0, "q": "Which Atari 2600 game hid one of the first video game Easter eggs?", "o": ["Adventure", "Combat", "Pong", "Pitfall!"], "k": 0}, {"c": 1, "q": "In Left 4 Dead, which special infected pulls you with its long tongue?", "o": ["Boomer", "Smoker", "Hunter", "Charger"], "k": 1}, {"c": 2, "q": "In God of War (2018), what other name is Atreus revealed to have?", "o": ["Thor", "Tyr", "Baldur", "Loki"], "k": 3}, {"c": 3, "q": "In which city is Need for Speed: Underground 2 set?", "o": ["Rockport", "Olympic City", "Bayview", "Palmont"], "k": 2}, {"c": 4, "q": "What was the Nintendo Wii's codename?", "o": ["NX", "Project Reality", "Dolphin", "Revolution"], "k": 3}, {"c": 0, "q": "Which fighting game series introduced the \"Fatality\"?", "o": ["Street Fighter", "Killer Instinct", "Mortal Kombat", "Tekken"], "k": 2}, {"c": 1, "q": "Who created the original Counter-Strike as a Half-Life mod?", "o": ["Gabe Newell", "Cliff Bleszinski", "Minh Le and Jess Cliffe", "John Romero"], "k": 2}, {"c": 2, "q": "Which block do you need to build a Nether portal in Minecraft?", "o": ["Obsidian", "Netherrack", "End Stone", "Bedrock"], "k": 0}, {"c": 3, "q": "In NBA 2K, which mode has you create a player and build his career?", "o": ["MyGM", "MyTeam", "MyCareer", "Blacktop"], "k": 2}, {"c": 4, "q": "What is Xbox's game subscription service called?", "o": ["Game Pass", "PS Plus", "Xbox Arcade", "Live Gold Pass"], "k": 0}, {"c": 0, "q": "In Resident Evil (1996), which special police team are you part of?", "o": ["S.T.A.R.S.", "BSAA", "Umbrella", "FOXHOUND"], "k": 0}, {"c": 1, "q": "What is the bomb called in Valorant?", "o": ["The Charge", "The Orb", "The Spike", "The Core"], "k": 2}, {"c": 2, "q": "What is the strongest gear material in modern Minecraft?", "o": ["Netherite", "Obsidian", "Emerald", "Diamond"], "k": 0}, {"c": 3, "q": "Which EA skateboarding series launched in 2007 as a rival to Tony Hawk?", "o": ["Shaun White Skateboarding", "Skater XL", "Skate", "Session"], "k": 2}, {"c": 4, "q": "What does RNG stand for?", "o": ["Ranked Next Game", "Random Number Generator", "Real Network Game", "Rapid New Gear"], "k": 1}, {"c": 0, "q": "Which 1982 Atari game was famously buried in a New Mexico landfill?", "o": ["Pitfall!", "Asteroids", "Space Invaders", "E.T. the Extra-Terrestrial"], "k": 3}, {"c": 1, "q": "In Gears of War, what is the famous chainsaw rifle called?", "o": ["Boltok", "Gnasher", "Hammerburst", "Lancer"], "k": 3}, {"c": 2, "q": "In Zelda: Breath of the Wild, what are the four giant machines called?", "o": ["Colossi", "Guardians", "Divine Beasts", "Titans"], "k": 2}, {"c": 3, "q": "What is the story mode in EA's F1 2021 called?", "o": ["Braking Point", "Drive to Survive", "Pole Position", "The Grid"], "k": 0}, {"c": 4, "q": "What does it mean when a game \"nerfs\" something?", "o": ["Makes it weaker", "Makes it stronger", "Makes it free", "Removes it"], "k": 0}, {"c": 0, "q": "In Half-Life, what is the name of the research facility?", "o": ["Aperture Science", "Rapture", "Black Mesa", "Umbrella Labs"], "k": 2}, {"c": 1, "q": "In BioShock, what is the name of the underwater city?", "o": ["Columbia", "Rapture", "Sevastopol", "Atlantis"], "k": 1}, {"c": 2, "q": "Which character does Keanu Reeves play in Cyberpunk 2077?", "o": ["Johnny Silverhand", "Jackie Welles", "Takemura", "Adam Smasher"], "k": 0}, {"c": 3, "q": "What is the best-selling Nintendo Switch game?", "o": ["Animal Crossing: New Horizons", "Mario Kart 8 Deluxe", "Zelda: Breath of the Wild", "Super Smash Bros. Ultimate"], "k": 1}, {"c": 4, "q": "Which one is the real Konami Code?", "o": ["Up Up Down Down Left Right Left Right B A", "Left Right Left Right Up Up Down Down B A", "Up Up Down Down Right Left Right Left A B", "Up Down Up Down Left Left Right Right A B"], "k": 0}, {"c": 5, "q": "In Metal Gear Solid, which boss reads your memory card?", "o": ["Revolver Ocelot", "Sniper Wolf", "Psycho Mantis", "Vulcan Raven"], "k": 2}, {"c": 5, "q": "Which famous glitch Pokémon appears off Cinnabar Island in Pokémon Red and Blue?", "o": ["MissingNo.", "Porygon", "Mew", "Ditto"], "k": 0}, {"c": 5, "q": "Which corrupt cop is voiced by Samuel L. Jackson in GTA San Andreas?", "o": ["Officer Pulaski", "Mike Toreno", "Officer Tenpenny", "Officer Hernandez"], "k": 2}, {"c": 5, "q": "What is the mysterious suited man in Half-Life called?", "o": ["Eli Vance", "The G-Man", "Dr. Breen", "Barney"], "k": 1}, {"c": 5, "q": "What is the first boss in Dark Souls, in the Undead Asylum?", "o": ["Asylum Demon", "Bell Gargoyles", "Capra Demon", "Taurus Demon"], "k": 0}, {"c": 5, "q": "Which Elden Ring boss holds the Great Rune in Stormveil Castle?", "o": ["Margit", "Rennala", "Radahn", "Godrick the Grafted"], "k": 3}, {"c": 5, "q": "What is Geralt's horse called in The Witcher 3?", "o": ["Epona", "Roach", "Kelpie", "Shadowmere"], "k": 1}, {"c": 5, "q": "What is Link's horse called in Ocarina of Time?", "o": ["Agro", "Epona", "Roach", "Shadowfax"], "k": 1}, {"c": 5, "q": "Which game has the famous Secret Cow Level?", "o": ["StarCraft", "Warcraft III", "Diablo II", "World of Warcraft"], "k": 2}, {"c": 5, "q": "What are the three races in StarCraft?", "o": ["Zerg, Elf, Undead", "Terran, Zerg, Protoss", "Terran, Covenant, Flood", "Human, Orc, Elf"], "k": 1}, {"c": 5, "q": "Besides Master Chief, which character do you play as in Halo 2?", "o": ["The Arbiter", "Sergeant Johnson", "Noble Six", "Cortana"], "k": 0}, {"c": 5, "q": "In Portal, what does the cake turn out to be?", "o": ["A lie", "Chocolate", "Real", "Poisoned"], "k": 0}, {"c": 5, "q": "What is John Marston's son called in Red Dead Redemption?", "o": ["Micah", "Charles", "Arthur", "Jack"], "k": 3}, {"c": 5, "q": "In BioShock, which phrase secretly controls the hero?", "o": ["Would you kindly", "Wake up, Mr. Freeman", "Stay awhile and listen", "Rise and shine"], "k": 0}, {"c": 5, "q": "Which Diablo character says \"Stay awhile and listen\"?", "o": ["Diablo", "Leah", "Deckard Cain", "Tyrael"], "k": 2}, {"c": 5, "q": "What is the hero of Mass Effect called?", "o": ["Garrus Vakarian", "Commander Shepard", "Saren", "Captain Anderson"], "k": 1}, {"c": 5, "q": "What does the merchant in Resident Evil 4 famously ask?", "o": ["Need a weapon?", "Hey, listen!", "Want some rum?", "What're ya buyin'?"], "k": 3}, {"c": 5, "q": "In Super Mario Bros. 3, which suit lets Mario turn into a statue?", "o": ["Hammer Suit", "Frog Suit", "Tanooki Suit", "Super Leaf"], "k": 2}, {"c": 5, "q": "What are the hidden pipe shortcuts in Super Mario Bros. called?", "o": ["Warp Zones", "Secret Pipes", "Minus Worlds", "Shortcut Worlds"], "k": 0}, {"c": 5, "q": "What was Minecraft's first working title?", "o": ["Mine Life", "Craft Mine", "Block World", "Cave Game"], "k": 3}]};
+const L="ABCD";
+const blank=()=>({cats:DEF.cats.slice(),qs:DEF.items.map(x=>({q:x.q,o:x.o.slice(),k:x.k})),done:[],players:[]});
+const empty=()=>({q:"",o:["","","",""],k:0});
+let st=blank(),cur=-1;
+try{const s=JSON.parse(localStorage.getItem("vgq_t3")||"null");if(s&&Array.isArray(s.qs)&&s.qs.length===120)st=Object.assign(blank(),s)}catch(e){}
+const save=()=>{try{localStorage.setItem("vgq_t3",JSON.stringify(st))}catch(e){}};
+const ci=i=>i<100?i%5:5;
+function legend(){$("legend").innerHTML=st.cats.map((c,k)=>`<span style="--c:var(${COL[k]})">${esc(c)}</span>`).join("")}
+function cats(){$("cats").innerHTML=st.cats.map((c,k)=>`<input style="--c:var(${COL[k]})" data-k="${k}" value="${esc(c)}" maxlength="24" aria-label="Category ${k+1} name">`).join("")}
+function board(){
+  $("play").innerHTML=st.qs.map((q,i)=>`<button class="t${st.done.includes(i)?" done":""}${q.q?"":" blank"}" style="--c:var(${COL[ci(i)]})" data-i="${i}" aria-label="Square ${i+1}, ${esc(st.cats[ci(i)])}${q.q?"":", empty"}">${ar(i+1)}</button>`).join("");
+  const f=st.qs.filter(q=>q.q).length,r=st.qs.filter((q,i)=>q.q&&!st.done.includes(i)).length;
+  $("left").textContent=f?`${f} of ${st.qs.length} questions written, ${r} not played yet`:"The board is empty. Tap any number to write a question";
+}
+function editing(on){$("ed").classList.toggle("on",on);$("cq").style.display=$("co").style.display=on?"none":"";$("show").parentElement.style.display=on?"none":"";$("ca").classList.remove("on");if(on){const q=st.qs[cur];$("eq").value=q.q;(q.o||["","","",""]).forEach((v,j)=>$("o"+j).value=v);$("ek").value=q.k||0;$("eq").focus()}}
+let gone=[];function opts(reveal){const q=st.qs[cur];$("co").innerHTML=(q.o||[]).map((v,j)=>v?`<div class="op${reveal&&j===q.k?" right":""}${reveal&&j!==q.k?" wrong":""}${gone.includes(j)?" gone":""}"><b>${L[j]}</b><span>${esc(v)}</span></div>`:"").join("")}
+function open(i){
+  cur=i;gone=[];$("j50").disabled=false;const q=st.qs[i];
+  $("card").style.setProperty("--c",`var(${COL[ci(i)]})`);
+  $("cc").textContent=st.cats[ci(i)];$("cn").textContent=`Question ${i+1}`;
+  $("cq").textContent=q.q;$("ca").textContent=q.o&&q.o[q.k]?`Answer: ${L[q.k]}. ${q.o[q.k]}`:"No answer written";opts(false);$("show").style.display="";
+  pts();$("ov").classList.add("on");
+  if(!q.q){editing(true);return}
+  editing(false);$("show").focus();
+  if(!st.done.includes(i)){st.done.push(i);save();board()}
+}
+function pts(){$("cpts").innerHTML=cur<0?"":st.players.map((p,j)=>`<button data-j="${j}" data-n="1"${p.dbl?' class="dbl"':""}>${esc(p.n)} +${p.dbl?2:1}</button>`).join("")}
+function close(){$("ov").classList.remove("on");cur=-1}
+function rand(){const r=st.qs.map((q,i)=>q.q&&!st.done.includes(i)?i:-1).filter(i=>i>=0);if(!r.length){close();board();$("left").textContent="No written questions left to play";return}open(r[Math.floor(Math.random()*r.length)])}
+function score(){
+  const s=st.players.map((p,j)=>({...p,j})).sort((a,b)=>b.s-a.s);
+  $("sc").innerHTML=s.map((p,k)=>`<li><span class="r">${ar(k+1)}</span><span class="n">${esc(p.n)}</span><button data-j="${p.j}" data-d="-1" aria-label="Minus one point">−</button><span class="s">${ar(p.s)}</span><button data-j="${p.j}" data-d="1" aria-label="Plus one point">+</button><div class="jk">${[["f","50/50"],["d","×2"],["x","Swap"]].map(([k,t])=>{const u=(p.jk||{})[k];return `<button data-j="${p.j}" data-jk="${k}" class="${u?"used":""}${k==="d"&&p.dbl?" live":""}" aria-pressed="${!!u}">${t}</button>`}).join("")}</div></li>`).join("");
+  $("empty").style.display=st.players.length?"none":"";pts();
+}
+function add(j,d){st.players[j].s=Math.max(0,st.players[j].s+d);save();score()}
+function calc(){
+  const f=+$("fee").value||0,n=+$("n").value||0,p=+$("prize").value||0,inc=f*n,net=inc-p,be=f?Math.ceil(p/f):0;
+  $("res").innerHTML=`<div><small>Total entry fees</small><b>${money(inc)}</b></div><div class="${net>=0?"good":"bad"}"><small>${net>=0?"Profit after prize":"Loss after prize"}</small><b>${money(Math.abs(net))}</b></div><div><small>Prize covered at</small><b>${f?ar(be)+" players":"—"}</b></div>`;
+}
+function confirmBtn(b,label,fn){if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Sure? Tap again";setTimeout(()=>{delete b.dataset.sure;b.textContent=label},3000);return}delete b.dataset.sure;b.textContent=label;fn()}
+$("play").onclick=e=>{const b=e.target.closest(".t");if(b)open(+b.dataset.i)};
+$("rand").onclick=rand;$("next").onclick=rand;$("close").onclick=close;
+$("ov").onclick=e=>{if(e.target.id==="ov")close()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+$("show").onclick=()=>{$("ca").classList.add("on");opts(true);$("show").style.display="none"};
+$("edit").onclick=()=>editing(true);
+$("esave").onclick=()=>{st.qs[cur]={q:$("eq").value.trim(),o:[0,1,2,3].map(j=>$("o"+j).value.trim()),k:+$("ek").value};save();board();if(!st.qs[cur].q){close();return}open(cur)};
+$("cpts").onclick=e=>{const b=e.target.closest("button");if(!b)return;const p=st.players[+b.dataset.j];let n=1;if(p.dbl){n=2;p.dbl=false}add(+b.dataset.j,n);b.disabled=true;b.textContent="✓ "+p.n+" +"+n};
+$("j50").onclick=()=>{const q=st.qs[cur];if(!q||!q.o)return;const w=[0,1,2,3].filter(j=>j!==q.k&&q.o[j]);for(let j=w.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[w[j],w[r]]=[w[r],w[j]]}gone=w.slice(0,2);$("j50").disabled=true;opts(false)};
+$("jsw").onclick=rand;
+$("reset").onclick=()=>confirmBtn($("reset"),"New board",()=>{st.done=[];st.players.forEach(p=>{p.s=0;p.jk={};p.dbl=false});save();board();score()});
+$("wipe").onclick=()=>confirmBtn($("wipe"),"Clear all questions",()=>{st.qs=st.qs.map(empty);st.done=[];save();board();$("msg").textContent="All questions cleared."});
+$("fill").onclick=()=>{const lines=$("paste").value.split("\n").map(l=>l.trim()).filter(Boolean);let k=0,put=0;
+  for(const l of lines){while(k<st.qs.length&&st.qs[k].q)k++;if(k>=st.qs.length)break;const p=l.split("|").map(x=>x.trim());const o=p.slice(1,5);while(o.length<4)o.push("");const c=o[0];for(let j=o.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[o[j],o[r]]=[o[r],o[j]]}st.qs[k]={q:p[0],o,k:Math.max(0,o.indexOf(c))};k++;put++}
+  save();board();$("paste").value="";$("msg").textContent=put?`${put} questions added to the board.`:"No empty squares, or nothing to add."};
+$("copy").onclick=async()=>{const t=st.qs.filter(q=>q.q).map(q=>[q.q,(q.o||[])[q.k||0],...(q.o||[]).filter((_,j)=>j!==(q.k||0))].filter(Boolean).join(" | ")).join("\n");
+  try{await navigator.clipboard.writeText(t);$("msg").textContent="Questions copied. Paste them anywhere."}catch(e){$("paste").value=t;$("paste").select();$("msg").textContent="Could not copy automatically. The questions are in the box above, copy them by hand."}};
+$("restore").onclick=()=>confirmBtn($("restore"),"Restore the 120 questions",()=>{const b=blank();st.qs=b.qs;st.cats=b.cats;st.done=[];save();cats();legend();board();$("msg").textContent="The 120 questions are back."});
+$("cats").oninput=e=>{const k=+e.target.dataset.k;st.cats[k]=e.target.value.trim()||`Category ${k+1}`;save();legend();board()};
+$("pf").onsubmit=e=>{e.preventDefault();const v=$("pname").value.trim();if(v){st.players.push({n:v,s:0,jk:{},dbl:false});$("pname").value="";save();score()}};
+$("sc").onclick=e=>{const b=e.target.closest("button");if(!b)return;const p=st.players[+b.dataset.j];if(b.dataset.jk){const k=b.dataset.jk;p.jk=p.jk||{};p.jk[k]=!p.jk[k];if(k==="d")p.dbl=p.jk[k];save();score();return}add(+b.dataset.j,+b.dataset.d)};
+["fee","n","prize"].forEach(id=>$(id).oninput=calc);
+legend();cats();board();score();calc();
+
+const GAMES={
+ questions:{t:"Quiz"},
+ fc:{t:"EA FC",mode:"score",lbl:"Goals",sub:"EA Sports FC tournament: 1 vs 1 matches. Record each player's goals. Standings go by wins, then total goals.",hint:"Pick the two players and enter their goals. Most goals wins."},
+ fight:{t:"Fighting",mode:"score",lbl:"Rounds won",sub:"Fighting game tournament (Tekken, Mortal Kombat, Street Fighter or any other): 1 vs 1, best of 3 or 5 rounds. Record the rounds each player won.",hint:"Pick the two players and enter the rounds each one won."},
+ race:{t:"Racing",mode:"place",lbl:"Place",sub:"Racing tournament (Mario Kart, Forza, Gran Turismo or any other): record each racer's finishing place. First place earns the most points.",hint:"Pick the racers and enter each one's place (1 = first)."},
+ custom:{t:"Other game",mode:"score",lbl:"Points",sub:"A general template for any other game: record each player's points every match, and the highest score wins the match.",hint:"Pick the players and enter each one's points. Highest points wins.",named:true}
+};
+let TS={};try{TS=JSON.parse(localStorage.getItem("vgq_g")||"{}")||{}}catch(e){TS={}}
+const tsave=()=>{try{localStorage.setItem("vgq_g",JSON.stringify(TS))}catch(e){}};
+let G="questions";
+const gs=()=>TS[G]||(TS[G]={players:[],matches:[],name:""});
+$("tabs").innerHTML=Object.entries(GAMES).map(([k,g])=>`<a href="#${k}" role="tab" data-k="${k}">${g.t}</a>`).join("");
+function route(){
+  const k=location.hash.slice(1);G=GAMES[k]?k:"questions";
+  document.querySelectorAll(".tabs a").forEach(a=>a.setAttribute("aria-selected",a.dataset.k===G));
+  $("p-questions").hidden=G!=="questions";$("p-t").hidden=G==="questions";
+  const g=GAMES[G];
+  $("ttl").textContent=G==="questions"?"Video game quiz":(g.named&&gs().name?gs().name:g.t)+" tournament";
+  if(G!=="questions")trender();
+}
+function trender(){
+  const g=GAMES[G],s=gs();
+  $("tsub").innerHTML=esc(g.sub)+(g.named?`<br><input id="gname" placeholder="Game name" maxlength="30" value="${esc(s.name)}" style="margin-top:8px;max-width:320px">`:"");
+  $("thint").textContent=g.hint;$("thpts").textContent=g.mode==="place"?"Points":g.lbl;
+  $("tplayers").innerHTML=s.players.map((p,i)=>`<button data-i="${i}" aria-label="Remove ${esc(p)}">${esc(p)}</button>`).join("");
+  $("tform").innerHTML=s.players.length?`<div class="pick" id="tpick">${s.players.map((p,i)=>`<label><input type="checkbox" data-i="${i}">${esc(p)}</label>`).join("")}</div><div class="rows" id="trows"></div>`:`<p class="empty">Add players first.</p>`;
+  $("tadd").disabled=!s.players.length;
+  stand();hist();
+}
+function rows(){const s=gs(),g=GAMES[G];const sel=[...document.querySelectorAll("#tpick input:checked")].map(x=>+x.dataset.i);
+  $("trows").innerHTML=sel.map(i=>`<div><span>${esc(s.players[i])}</span><input type="number" inputmode="numeric" data-i="${i}" placeholder="${g.lbl}" aria-label="${g.lbl} ${esc(s.players[i])}" min="0"></div>`).join("")}
+function mpts(m){ // returns {player:points}, winner list
+  const g=GAMES[G],n=m.r.length,o={};
+  m.r.forEach(([p,v])=>o[p]=g.mode==="place"?Math.max(0,n-v+1):v);
+  const best=g.mode==="place"?Math.min(...m.r.map(r=>r[1])):Math.max(...m.r.map(r=>r[1]));
+  return {o,w:m.r.filter(r=>r[1]===best).map(r=>r[0])};
+}
+function stand(){
+  const s=gs(),t={};s.players.forEach(p=>t[p]={p,g:0,w:0,s:0});
+  s.matches.forEach(m=>{const {o,w}=mpts(m);for(const p in o){if(!t[p])t[p]={p,g:0,w:0,s:0};t[p].g++;t[p].s+=o[p]}w.forEach(p=>t[p].w++)});
+  const L=Object.values(t).filter(x=>x.g).sort((a,b)=>b.w-a.w||b.s-a.s);
+  $("tstand").innerHTML=L.map((x,i)=>`<tr><td>${ar(i+1)}</td><td>${esc(x.p)}</td><td>${ar(x.g)}</td><td>${ar(x.w)}</td><td>${ar(x.s)}</td></tr>`).join("");
+  $("tempty").style.display=L.length?"none":"";
+}
+function hist(){const s=gs(),g=GAMES[G];
+  $("thist").innerHTML=s.matches.map((m,i)=>{const {w}=mpts(m);return `<li><b>Winner: ${esc(w.join(", "))}</b> · ${m.r.map(([p,v])=>`${esc(p)} ${g.mode==="place"?"#":""}${ar(v)}`).join(" · ")}<button data-i="${i}">Delete</button></li>`}).join("")||`<p class="empty">No matches yet.</p>`}
+$("tpf").onsubmit=e=>{e.preventDefault();const v=$("tname").value.trim(),s=gs();if(v&&!s.players.includes(v)){s.players.push(v);tsave();trender()}$("tname").value=""};
+$("tplayers").onclick=e=>{const b=e.target.closest("button");if(!b)return;gs().players.splice(+b.dataset.i,1);tsave();trender()};
+$("tform").onchange=e=>{if(e.target.closest("#tpick"))rows()};
+$("tadd").onclick=()=>{const s=gs(),ins=[...document.querySelectorAll("#trows input")];
+  if(ins.length<2){$("tmsg").textContent="Pick two or more players.";return}
+  if(ins.some(x=>x.value==="")){$("tmsg").textContent="Enter "+GAMES[G].lbl.toLowerCase()+" for every player.";return}
+  s.matches.push({r:ins.map(x=>[s.players[+x.dataset.i],+x.value])});tsave();trender();$("tmsg").textContent="Match saved.";};
+$("thist").onclick=e=>{const b=e.target.closest("button");if(!b)return;gs().matches.splice(+b.dataset.i,1);tsave();stand();hist()};
+$("treset").onclick=()=>confirmBtn($("treset"),"New tournament",()=>{gs().matches=[];tsave();trender()});
+$("tsub").oninput=e=>{if(e.target.id==="gname"){gs().name=e.target.value.trim();tsave();$("ttl").textContent=(gs().name||GAMES[G].t)+" tournament"}};
+addEventListener("hashchange",route);route();
+
+}
+</script>
+</body>
+</html>
