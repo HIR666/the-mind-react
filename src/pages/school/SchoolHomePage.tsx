@@ -1,61 +1,118 @@
-import { ExpandMoreRounded, ShieldRounded, WhatsApp } from '@mui/icons-material';
+import { ExpandMoreRounded, WhatsApp } from '@mui/icons-material';
 import { Accordion, AccordionDetails, AccordionSummary, Box, Button, Chip, Container, Stack, Typography } from '@mui/material';
-import { CTAButton, InfoCard, PageHero, PhotoGallery, PriceCard, SectionHeader } from '../../components';
+import { Link as RouterLink } from 'react-router-dom';
+import { CTAButton, NeonEyebrow, NightCard, NightSectionTitle } from '../../components';
 import { schoolContent } from '../../content/school';
-import { venueConfig } from '../../config';
+import { formatIqd, venueConfig } from '../../config';
+import { night } from '../../theme';
 import lanes from '../../assets/venue/lanes.png';
-import lounge from '../../assets/venue/lounge.png';
-import balls from '../../assets/venue/balls.png';
 
-const tones = ['mint', 'purple', 'yellow', 'peach'] as const;
+const { night: copy } = schoolContent;
+const price = `${formatIqd(venueConfig.school.pricePerStudent)} ${venueConfig.school.currency}`;
+const cellSx = { px: { xs: 1, md: 2.5 }, py: 1.6, borderTop: `1px solid ${night.line}`, fontSize: { xs: '.82rem', md: '.95rem' } } as const;
 
 export function SchoolHomePage() {
   return (
     <>
-      <PageHero {...schoolContent.hero} actions={<><CTAButton to="/school/book">اطلبوا موعد للصف</CTAButton><Button component="a" href="#package" variant="outlined">تفاصيل الباقة</Button></>} visual={<PhotoGallery photos={[{ src: lanes, alt: 'ممرات بولينج ذا مايند' }, { src: lounge, alt: 'منطقة جلوس الطلاب' }, { src: balls, alt: 'كرات البولينج المجهزة' }]} />} />
-
-      <Container maxWidth="lg" sx={{ mt: { xs: -4, md: -6 }, position: 'relative', zIndex: 1 }}>
-        <Stack direction={{ xs: 'column', md: 'row' }} spacing={1.5} sx={{ bgcolor: 'primary.main', color: 'primary.contrastText', borderRadius: 4, p: 2.5, justifyContent: 'space-around' }}>
-          <Chip icon={<ShieldRounded />} label="منطقة محجوزة وآمنة" sx={{ color: 'primary.contrastText', '& .MuiChip-icon': { color: 'accent.yellow' } }} />
-          <Chip label={venueConfig.school.hours} sx={{ color: 'primary.contrastText' }} />
-          <Chip label={venueConfig.school.days} sx={{ color: 'primary.contrastText' }} />
-        </Stack>
+      {/* Hero: full-width photo card with the text laid over a dark gradient. */}
+      <Container maxWidth="lg" sx={{ pt: { xs: 2, md: 3 } }}>
+        <Box sx={{ position: 'relative', overflow: 'hidden', borderRadius: { xs: '24px', md: '32px' }, border: `1px solid ${night.line}`, minHeight: { xs: 620, md: 600 }, display: 'flex', alignItems: 'flex-end' }}>
+          <Box component="img" src={lanes} alt="ممرات البولينج في ذا مايند" sx={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+          <Box aria-hidden sx={{ position: 'absolute', inset: 0, background: `linear-gradient(180deg, ${night.bg}1A 0%, ${night.bg}99 45%, ${night.bg}F2 100%), linear-gradient(270deg, #1B124799 0%, transparent 60%)` }} />
+          <Box sx={{ position: 'relative', p: { xs: 3, md: 5 }, width: '100%' }}>
+            <NeonEyebrow>{copy.kicker}</NeonEyebrow>
+            <Chip label={copy.badge} sx={{ bgcolor: '#FF4F9A1F', borderColor: '#FF4F9A66', color: night.pink, mb: 2 }} />
+            <Typography variant="h1" sx={{ fontSize: { xs: '3.1rem', sm: '4rem', md: '5.2rem' }, lineHeight: 1.05 }}>
+              {copy.titleLead}{' '}
+              <Box component="span" sx={{ color: night.neon, textShadow: night.textGlow }}>{copy.titleGlow}</Box>
+            </Typography>
+            <Typography sx={{ color: 'text.secondary', fontSize: { xs: '1.05rem', md: '1.2rem' }, mt: 1.5 }}>{copy.subtitle}</Typography>
+            <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1, mt: 3 }}>
+              <Chip label={venueConfig.school.days} />
+              <Chip label={venueConfig.school.hours} />
+              <Chip label="فرع زيونة" />
+              <Chip label={`${price} للطالب`} sx={{ bgcolor: night.pink, borderColor: night.pink, color: '#fff' }} />
+            </Stack>
+            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ mt: 4 }}>
+              <CTAButton to="/school/book" showArrow={false} size="large">احجزوا سفرة صفكم</CTAButton>
+              <Button component={RouterLink} to="/school/program" variant="outlined" size="large">البرنامج بالتفصيل</Button>
+            </Stack>
+          </Box>
+        </Box>
       </Container>
 
-      <Box sx={{ py: { xs: 9, md: 14 } }}>
-        <Container maxWidth="lg">
-          <SectionHeader eyebrow="مو بس طلعة" title="ليش البرنامج ينجح ويا الصف؟" description="صباح ممتع للطلاب، ومرتب وواضح للإدارة والكادر." />
-          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', lg: 'repeat(4, 1fr)' }, gap: 3 }}>
-            {schoolContent.benefits.map((item, index) => <InfoCard key={item.title} {...item} tone={tones[index]} />)}
-          </Box>
-        </Container>
-      </Box>
+      {/* The idea */}
+      <Container maxWidth="lg" sx={{ py: { xs: 8, md: 11 } }}>
+        <NightSectionTitle eyebrow={copy.ideaEyebrow} title={copy.ideaTitle} />
+        <Typography sx={{ color: 'text.secondary', fontSize: { xs: '1rem', md: '1.12rem' }, maxWidth: 760, mt: -1.5, mb: 4 }}>{copy.ideaBody}</Typography>
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: 'repeat(4, 1fr)' }, gap: 2 }}>
+          {copy.perks.map((item) => <NightCard key={item.title} {...item} />)}
+        </Box>
+      </Container>
 
-      <Box id="package" sx={{ py: { xs: 8, md: 12 }, bgcolor: 'accent.purpleSoft', scrollMarginTop: 100 }}>
-        <Container maxWidth="lg">
-          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '.8fr 1.2fr' }, gap: { xs: 5, md: 8 }, alignItems: 'center' }}>
-            <Box><Typography variant="h2" sx={{ fontSize: { xs: '2.2rem', md: '3.5rem' }, mb: 2 }}>كلشي محسوب من البداية.</Typography><Typography color="text.secondary" sx={{ mb: 3 }}>السعر والوقت والمحتويات واضحة، وتكدرون تشوفون البرنامج التفصيلي قبل تأكيد الموعد.</Typography><CTAButton to="/school/program" variant="outlined">البرنامج خطوة بخطوة</CTAButton></Box>
-            <PriceCard included={schoolContent.included} />
-          </Box>
-        </Container>
-      </Box>
+      {/* Price */}
+      <Container maxWidth="lg" id="package" sx={{ scrollMarginTop: 100 }}>
+        <Box sx={{ borderRadius: '28px', border: `1px solid ${night.neonDeep}`, p: { xs: 3, md: 5 }, background: `linear-gradient(110deg, ${night.neonDeep}CC 0%, #10201B 55%, #2A0F22 100%)` }}>
+          <Typography sx={{ color: 'text.secondary' }}>{copy.priceLabel}</Typography>
+          <Typography sx={{ fontWeight: 800, fontSize: { xs: '3.4rem', md: '5.5rem' }, lineHeight: 1.15, color: night.neon, textShadow: night.textGlow }}>{price}</Typography>
+          <Typography sx={{ color: night.pink }}>{copy.priceNote}</Typography>
+        </Box>
+      </Container>
 
-      <Box sx={{ py: { xs: 8, md: 12 } }}>
-        <Container maxWidth="lg">
-          <SectionHeader eyebrow="سلامة ولوجستيات" title="رحلة مريحة من أول اتصال" />
-          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 3, mb: 8 }}>
-            {schoolContent.logistics.map((item, index) => <InfoCard key={item.title} icon={['👩‍🏫','👟','🚌','🥪'][index]} title={item.title} body={item.body} tone={tones[index]} />)}
-          </Box>
-          <SectionHeader title="أسئلة تنسأل هواي" />
-          <Box sx={{ maxWidth: 850, mx: 'auto' }}>
-            {schoolContent.faqs.map((item) => <Accordion key={item.q}><AccordionSummary expandIcon={<ExpandMoreRounded />}><Typography variant="h6">{item.q}</Typography></AccordionSummary><AccordionDetails><Typography color="text.secondary">{item.a}</Typography></AccordionDetails></Accordion>)}
-          </Box>
-        </Container>
-      </Box>
+      {/* What each student gets */}
+      <Container maxWidth="lg" sx={{ py: { xs: 8, md: 10 } }}>
+        <NightSectionTitle title={copy.perStudentTitle} />
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: 'repeat(4, 1fr)' }, gap: 2 }}>
+          {copy.perStudent.map((item) => <NightCard key={item.title} {...item} />)}
+        </Box>
+      </Container>
 
-      <Box sx={{ bgcolor: 'accent.orange', py: { xs: 7, md: 9 } }}>
-        <Container maxWidth="md" sx={{ textAlign: 'center' }}><Typography variant="h2" sx={{ fontSize: { xs: '2.15rem', md: '3.5rem' } }}>جاهزين نرتّب صباح صفكم؟</Typography><Typography sx={{ my: 2 }}>أرسلوا التفاصيل، ونراجع وياكم اليوم والعدد على واتساب.</Typography><CTAButton to="/school/book" startIcon={<WhatsApp />}>ابدأوا طلب الحجز</CTAButton></Container>
-      </Box>
+      {/* Schedule table */}
+      <Container maxWidth="lg" sx={{ pb: { xs: 8, md: 11 } }}>
+        <NightSectionTitle title={copy.scheduleTitle} subtitle={copy.scheduleSubtitle} />
+        <Box sx={{ bgcolor: night.surface, border: `1px solid ${night.line}`, borderRadius: '20px', overflow: 'hidden' }}>
+          <Box role="table" aria-label={copy.scheduleTitle}>
+            <Box role="row" sx={{ display: 'grid', gridTemplateColumns: { xs: '56px repeat(3, 1fr)', md: '120px repeat(3, 1fr)' }, bgcolor: night.surfaceRaised }}>
+              {['الوقت', ...copy.groups].map((label) => <Box role="columnheader" key={label} sx={{ px: { xs: 1, md: 2.5 }, py: 1.8, color: night.neon, fontWeight: 800, fontSize: { xs: '.78rem', md: '.95rem' }, textAlign: label === 'الوقت' ? 'start' : 'center' }}>{label}</Box>)}
+            </Box>
+            {copy.schedule.map((row) => (
+              <Box role="row" key={row.time} sx={{ display: 'grid', gridTemplateColumns: { xs: '56px repeat(3, 1fr)', md: '120px repeat(3, 1fr)' }, bgcolor: 'all' in row ? `${night.neonDeep}33` : 'transparent' }}>
+                <Box role="cell" sx={{ ...cellSx, fontWeight: 800, color: 'all' in row ? 'text.primary' : night.neon }}>{row.time}</Box>
+                {'all' in row
+                  ? <Box role="cell" sx={{ ...cellSx, gridColumn: '2 / 5', textAlign: 'center' }}>{row.all}</Box>
+                  : row.groups.map((station, index) => <Box role="cell" key={index} sx={{ ...cellSx, textAlign: 'center' }}>{station}</Box>)}
+              </Box>
+            ))}
+          </Box>
+        </Box>
+        <Typography sx={{ color: 'text.secondary', fontSize: '.9rem', mt: 2 }}>{copy.scheduleNote}</Typography>
+      </Container>
+
+      {/* Logistics + FAQ */}
+      <Container maxWidth="lg" sx={{ pb: { xs: 8, md: 11 } }}>
+        <NightSectionTitle eyebrow="سلامة ولوجستيات" title="رحلة مريحة من أول اتصال" />
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 2, mb: { xs: 8, md: 10 } }}>
+          {schoolContent.logistics.map((item, index) => <NightCard key={item.title} icon={['👩‍🏫', '👟', '🚌', '🥪'][index]} title={item.title} body={item.body} />)}
+        </Box>
+        <NightSectionTitle title="أسئلة تنسأل هواي" />
+        <Box sx={{ maxWidth: 860 }}>
+          {schoolContent.faqs.map((item) => (
+            <Accordion key={item.q}>
+              <AccordionSummary expandIcon={<ExpandMoreRounded sx={{ color: night.neon }} />}><Typography variant="h6" sx={{ fontSize: '1.05rem' }}>{item.q}</Typography></AccordionSummary>
+              <AccordionDetails><Typography color="text.secondary">{item.a}</Typography></AccordionDetails>
+            </Accordion>
+          ))}
+        </Box>
+      </Container>
+
+      {/* Closing CTA */}
+      <Container maxWidth="lg" sx={{ pb: { xs: 8, md: 11 } }}>
+        <Box sx={{ textAlign: 'center', borderRadius: '28px', border: `1px solid ${night.line}`, bgcolor: night.surface, p: { xs: 4, md: 7 } }}>
+          <Typography variant="h2" sx={{ fontSize: { xs: '1.9rem', md: '2.8rem' } }}>جاهزين نرتّب صباح صفكم؟</Typography>
+          <Typography sx={{ color: 'text.secondary', my: 2 }}>أرسلوا التفاصيل، ونراجع وياكم اليوم والعدد على واتساب.</Typography>
+          <CTAButton to="/school/book" showArrow={false} startIcon={<WhatsApp />} size="large">ابدأوا طلب الحجز</CTAButton>
+        </Box>
+      </Container>
     </>
   );
 }

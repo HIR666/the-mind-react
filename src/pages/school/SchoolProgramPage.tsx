@@ -1,7 +1,7 @@
 import { ArrowForwardRounded, CheckCircleRounded } from '@mui/icons-material';
 import { Box, Button, Container, List, ListItem, ListItemIcon, ListItemText } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
-import { CTAButton, PageHero, SectionHeader, Timeline } from '../../components';
+import { CTAButton, PageHero, SectionHeader, Timeline, nightPanelSx } from '../../components';
 import { schoolContent } from '../../content/school';
 
 export function SchoolProgramPage() {
@@ -13,9 +13,9 @@ export function SchoolProgramPage() {
       </Box>
       <Box sx={{ pb: { xs: 8, md: 12 } }}>
         <Container maxWidth="md">
-          <Box sx={{ bgcolor: 'accent.yellowSoft', border: 3, borderColor: 'primary.main', borderRadius: 5, p: { xs: 3, md: 5 }, boxShadow: 4 }}>
+          <Box sx={nightPanelSx}>
             <SectionHeader align="right" eyebrow="قبل لا تجون" title="قائمة المدرسة السريعة" />
-            <List>{['تأكيد العدد النهائي قبل الرحلة','إرسال قائمة الحساسية الغذائية','توزيع موافقات أولياء الأمور','تأكيد وسيلة النقل ووقت الوصول'].map((item)=><ListItem key={item}><ListItemIcon sx={{ color: 'success.main' }}><CheckCircleRounded /></ListItemIcon><ListItemText primary={item} /></ListItem>)}</List>
+            <List>{['تأكيد العدد النهائي قبل الرحلة','إرسال قائمة الحساسية الغذائية','توزيع موافقات أولياء الأمور','تأكيد وسيلة النقل ووقت الوصول'].map((item)=><ListItem key={item}><ListItemIcon sx={{ color: 'primary.main' }}><CheckCircleRounded /></ListItemIcon><ListItemText primary={item} /></ListItem>)}</List>
           </Box>
         </Container>
       </Box>

@@ -1,7 +1,7 @@
 import { CheckCircleRounded, WhatsApp } from '@mui/icons-material';
 import { Alert, Box, Button, CircularProgress, Container, FormControl, FormHelperText, InputLabel, MenuItem, Select, Snackbar, TextField } from '@mui/material';
 import { type FormEvent, useState } from 'react';
-import { PageHero } from '../../components';
+import { PageHero, nightPanelSx } from '../../components';
 import { venueConfig } from '../../config';
 import { bookingWhatsAppUrl, saveSchoolBooking, type SchoolBookingPayload } from '../../services/booking';
 
@@ -48,7 +48,7 @@ export function SchoolBookingPage() {
       <PageHero eyebrow="خطوة واحدة" title="اطلبوا موعد للصف" description="عبّوا التفاصيل الأساسية. بعدها تنفتح رسالة واتساب جاهزة حتى نثبت الموعد وياكم." />
       <Box sx={{ py: { xs: 7, md: 10 } }}>
         <Container maxWidth="md">
-          <Box component="form" onSubmit={submit} noValidate sx={{ bgcolor: 'background.paper', border: 3, borderColor: 'primary.main', borderRadius: 5, p: { xs: 2.5, sm: 4, md: 6 }, boxShadow: 4 }}>
+          <Box component="form" onSubmit={submit} noValidate sx={nightPanelSx}>
             <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2.5 }}>
               <TextField label="اسم المدرسة" value={form.schoolName} onChange={(e)=>setField('schoolName',e.target.value)} error={!!errors.schoolName} helperText={errors.schoolName} required />
               <TextField label="مسؤول التواصل" value={form.contactPerson} onChange={(e)=>setField('contactPerson',e.target.value)} error={!!errors.contactPerson} helperText={errors.contactPerson} required />
@@ -59,7 +59,7 @@ export function SchoolBookingPage() {
               <TextField label="ملاحظات (حساسية، وقت، احتياج خاص)" multiline minRows={4} value={form.notes} onChange={(e)=>setField('notes',e.target.value)} sx={{ gridColumn: { sm: '1 / 3' } }} />
             </Box>
             <Alert icon={<CheckCircleRounded />} severity="info" sx={{ mt: 3 }}>إرسال الطلب ما يثبت الحجز تلقائياً. نؤكد اليوم والوقت وياكم على واتساب.</Alert>
-            <Button type="submit" variant="contained" size="large" fullWidth disabled={loading} startIcon={loading ? <CircularProgress size={20} color="inherit" /> : <WhatsApp />} sx={{ mt: 3, bgcolor: 'success.main' }}>{loading ? 'جاري تجهيز الرسالة...' : 'أرسل الطلب على واتساب'}</Button>
+            <Button type="submit" variant="contained" size="large" fullWidth disabled={loading} startIcon={loading ? <CircularProgress size={20} color="inherit" /> : <WhatsApp />} sx={{ mt: 3 }}>{loading ? 'جاري تجهيز الرسالة...' : 'أرسل الطلب على واتساب'}</Button>
           </Box>
         </Container>
       </Box>

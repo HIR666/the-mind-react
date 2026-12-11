@@ -33,10 +33,47 @@ export const radii = {
 export const shadows = {
   card: `0 8px 0 ${colors.ink}`,
   soft: '0 18px 50px rgba(24, 19, 63, 0.12)',
+  // Flyer-style solid offset shadows (RTL: the shadow falls to the left).
+  pop: `-6px 6px 0 ${colors.ink}`,
+  popSmall: `-3px 3px 0 ${colors.ink}`,
+  popLarge: `-10px 10px 0 ${colors.ink}`,
+} as const;
+
+export const borders = {
+  thin: `2px solid ${colors.ink}`,
+  thick: `3px solid ${colors.ink}`,
+} as const;
+
+export const fonts = {
+  display: '"Baloo Bhaijaan 2", Almarai, Arial, sans-serif',
+  body: 'Almarai, Arial, sans-serif',
+} as const;
+
+// Dotted "paper" texture for light sections.
+export const patterns = {
+  dots: `radial-gradient(${colors.ink}22 1.4px, transparent 1.7px) 0 0 / 22px 22px`,
 } as const;
 
 export const spacing = {
   sectionMobile: 8,
   sectionDesktop: 14,
   card: 3,
+} as const;
+
+// "Night" palette for the school-administration pages (/school/*):
+// dark venue mood with mint-green neon, per the A-night-schools reference.
+export const night = {
+  bg: '#0C0E10',
+  surface: '#14181A',
+  surfaceRaised: '#1A2023',
+  line: '#262E31',
+  neon: '#3CF0A6',
+  neonDeep: '#0F3B2C',
+  neonTint: 'rgba(60, 240, 166, 0.10)',
+  pink: '#FF4F9A',
+  text: '#F1F4F2',
+  textMuted: '#9BA6A2',
+  glow: '0 0 28px rgba(60, 240, 166, 0.45)',
+  textGlow: '0 0 24px rgba(60, 240, 166, 0.55)',
+  cardShadow: '0 18px 40px rgba(0, 0, 0, 0.35)',
 } as const;

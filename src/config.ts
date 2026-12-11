@@ -1,16 +1,16 @@
 export const venueConfig = {
   name: 'The Mind',
   nameAr: 'ذا مايند',
-  tagline: 'Cafe & Board Games',
+  tagline: 'Bowling · Cafe · Games',
   phoneDisplay: '0771 044 2207',
   whatsappNumber: '9647710442207',
-  address: 'زيونة، قرب الأُعظمية - بغداد',
-  mapLink: 'https://maps.google.com/?q=The+Mind+Baghdad',
+  address: 'فرع زيونة - بغداد',
+  mapLink: 'https://maps.google.com/?q=The+Mind+Zayouna+Baghdad',
   social: {
     instagram: 'https://instagram.com/',
   },
   school: {
-    pricePerStudent: 10_000,
+    pricePerStudent: 15_000,
     currency: 'د.ع',
     minGroupSize: 15,
     maxGroupSize: 60,

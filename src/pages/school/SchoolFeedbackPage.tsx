@@ -1,7 +1,7 @@
 import { CheckCircleRounded } from '@mui/icons-material';
 import { Alert, Box, Button, Container, Divider, Rating, TextField, Typography } from '@mui/material';
 import { type FormEvent, useState } from 'react';
-import { PageHero, PrintButton } from '../../components';
+import { PageHero, PrintButton, nightPanelSx } from '../../components';
 
 const categories = ['الاستقبال', 'الكابتن', 'الأكل', 'النظافة', 'تعامل الكادر ويه الطلاب'] as const;
 type Ratings = Record<(typeof categories)[number], number>;
@@ -28,7 +28,7 @@ export function SchoolFeedbackPage() {
       <PageHero eyebrow="بطاقة المعلمة" title="شلون كانت السفرة؟" description="ملاحظتكم تبقى للإدارة وتساعدنا نطوّر تجربة الصفوف الجاية." />
       <Box sx={{ py: { xs: 6, md: 9 } }}>
         <Container maxWidth="md">
-          <Box component="form" onSubmit={submit} className="print-page" sx={{ bgcolor: 'background.paper', border: 2, borderColor: 'primary.main', borderRadius: 4, p: { xs: 2.5, md: 5 }, boxShadow: 1 }}>
+          <Box component="form" onSubmit={submit} className="print-page" sx={nightPanelSx}>
             <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(3, 1fr)' }, gap: 2, mb: 4 }}>
               <TextField label="المدرسة" value={details.school} onChange={(e)=>setDetails({...details,school:e.target.value})} required />
               <TextField label="الصف" value={details.className} onChange={(e)=>setDetails({...details,className:e.target.value})} />
