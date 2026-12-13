@@ -77,3 +77,30 @@ export const night = {
   textGlow: '0 0 24px rgba(60, 240, 166, 0.55)',
   cardShadow: '0 18px 40px rgba(0, 0, 0, 0.35)',
 } as const;
+
+// Pastel accents for the student pages: the night frame, softened for kids.
+/** The Mind brand (Instagram + menu): moody dark, sage-cream type, forest green, warm gold. */
+export const brand = {
+  sage: '#D3E4D6',
+  sageTint: 'rgba(211, 228, 214, 0.10)',
+  forest: '#3E6B4F',
+  forestDeep: '#1E3A2A',
+  gold: '#E2B65E',
+  cream: '#EDE4D6',
+  glow: '0 0 22px rgba(211, 228, 214, 0.28)',
+  glowStrong: '0 0 34px rgba(211, 228, 214, 0.5)',
+  haze: '#4A3A1440',
+} as const;
+
+export const pastel = {
+  lilac: '#C9B8FF',
+  lilacTint: 'rgba(201, 184, 255, 0.12)',
+  lilacDeep: '#3B3360',
+  mint: '#A8F0D1',
+  pink: '#FFB3D1',
+  yellow: '#FFE58F',
+  sky: '#A9DEFF',
+  peach: '#FFCBA8',
+  glow: '0 0 26px rgba(201, 184, 255, 0.45)',
+  glowStrong: '0 0 36px rgba(201, 184, 255, 0.65)',
+} as const;

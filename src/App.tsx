@@ -3,7 +3,6 @@ import { PageShell } from './components/PageShell';
 import { HomePage } from './pages/HomePage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { SchoolBookingPage } from './pages/school/SchoolBookingPage';
-import { SchoolFeedbackPage } from './pages/school/SchoolFeedbackPage';
 import { SchoolHomePage } from './pages/school/SchoolHomePage';
 import { SchoolProgramPage } from './pages/school/SchoolProgramPage';
 import { PermissionPage } from './pages/student/PermissionPage';
@@ -18,7 +17,6 @@ const router = createBrowserRouter([
       { path: '/school', element: <SchoolHomePage /> },
       { path: '/school/program', element: <SchoolProgramPage /> },
       { path: '/school/book', element: <SchoolBookingPage /> },
-      { path: '/school/feedback', element: <SchoolFeedbackPage /> },
       { path: '/student', element: <StudentHomePage /> },
       { path: '/student/day', element: <StudentDayPage /> },
       { path: '/student/permission', element: <PermissionPage /> },

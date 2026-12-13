@@ -1,20 +1,30 @@
 import { Box, CssBaseline, ThemeProvider } from '@mui/material';
 import { Outlet, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
-import { nightTheme } from '../theme';
+import { brandTheme, kidsNightTheme, nightTheme } from '../theme';
 import { SiteHeader } from './SiteHeader';
 import { SiteFooter } from './SiteFooter';
 
-/** Home and school-administration pages use the dark "night" look; student pages stay playful. */
-const isNightRoute = (pathname: string) => pathname === '/' || pathname === '/school' || pathname.startsWith('/school/');
+/** Home: The Mind brand look. School: mint-neon night. Student: pastel night. */
+const isUnder = (pathname: string, base: string) => pathname === base || pathname.startsWith(`${base}/`);
+const themeFor = (pathname: string) => {
+  if (pathname === '/') return brandTheme;
+  return isUnder(pathname, '/student') ? kidsNightTheme : nightTheme;
+};
 
 export function PageShell() {
-  const { pathname } = useLocation();
+  const { pathname, hash, key } = useLocation();
   useEffect(() => {
+    // Links like "/#location" scroll to that section; other page changes start at the top.
+    if (hash) {
+      const id = decodeURIComponent(hash.slice(1));
+      const frame = window.requestAnimationFrame(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      return () => window.cancelAnimationFrame(frame);
+    }
     window.scrollTo({ top: 0, behavior: 'auto' });
-  }, [pathname]);
+  }, [pathname, hash, key]);
   const page = <><SiteHeader /><Box component="main"><Outlet /></Box><SiteFooter /></>;
-  return isNightRoute(pathname)
-    ? <ThemeProvider theme={nightTheme}><CssBaseline />{page}</ThemeProvider>
-    : page;
+  return <ThemeProvider theme={themeFor(pathname)}><CssBaseline />{page}</ThemeProvider>;
 }

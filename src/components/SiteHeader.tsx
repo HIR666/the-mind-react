@@ -1,10 +1,10 @@
 import { CloseRounded, MenuRounded } from '@mui/icons-material';
-import { AppBar, Box, Button, Container, Drawer, IconButton, Stack, Toolbar, Typography, useTheme } from '@mui/material';
+import { AppBar, Box, Button, Container, Drawer, IconButton, Stack, Toolbar, Typography, useTheme, type Theme } from '@mui/material';
 import { useState } from 'react';
 import { Link as RouterLink, NavLink } from 'react-router-dom';
 import { venueConfig } from '../config';
 import { borders, colors, fonts, night, shadows } from '../theme';
-import logo from '../assets/logo.png';
+import { LogoMark } from './LogoMark';
 
 const nav = [
   { label: 'الرئيسية', to: '/', end: true },
@@ -27,23 +27,18 @@ const navSx = {
     px: 2.2,
     minHeight: 40,
     '&:hover': { color: night.text, bgcolor: night.surfaceRaised },
-    '&.active': { bgcolor: night.neon, color: night.bg, boxShadow: night.glow },
+    '&.active': { bgcolor: 'primary.main', color: night.bg, boxShadow: (t: Theme) => `0 0 24px ${t.palette.primary.main}73` },
   },
 } as const;
 
 function Brand({ dark }: { dark: boolean }) {
   return (
     <Box component={RouterLink} to="/" sx={{ color: 'inherit', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 1.25 }}>
-      <Box
-        sx={dark
-          ? { bgcolor: night.text, borderRadius: 2.5, p: .5, display: 'grid', placeItems: 'center' }
-          : { bgcolor: 'accent.mint', border: borders.thin, borderRadius: 3, p: .6, display: 'grid', placeItems: 'center', boxShadow: shadows.popSmall, transform: 'rotate(-4deg)' }}
-      >
-        <Box component="img" src={logo} alt="" sx={{ height: { xs: 28, md: dark ? 32 : 36 }, display: 'block' }} />
-      </Box>
+      {/* The mark itself in the page accent, glowing like the buttons. */}
+      <LogoMark sx={{ height: { xs: 30, md: 36 } }} />
       <Box sx={{ lineHeight: 1 }}>
         <Typography sx={{ fontFamily: dark ? fonts.body : fonts.display, fontWeight: 800, fontSize: { xs: '1.15rem', md: '1.3rem' }, lineHeight: 1, letterSpacing: dark ? '.22em' : '.04em' }}>{venueConfig.name.toUpperCase()}</Typography>
-        <Typography sx={{ fontSize: '.62rem', letterSpacing: '.14em', color: dark ? night.neon : 'text.secondary', mt: .5, fontWeight: 700 }}>{venueConfig.tagline.toUpperCase()}</Typography>
+        <Typography sx={{ fontSize: '.62rem', letterSpacing: '.14em', color: dark ? 'primary.main' : 'text.secondary', mt: .5, fontWeight: 700 }}>{venueConfig.tagline.toUpperCase()}</Typography>
       </Box>
     </Box>
   );
