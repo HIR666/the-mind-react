@@ -1,5 +1,5 @@
 import { Box } from '@mui/material';
-import { borders } from '../theme';
+import { borders, radiusPx } from '../theme';
 
 export interface PhotoItem { src: string; alt: string }
 
@@ -7,7 +7,7 @@ const tilts = ['-1.5deg', '2deg', '-2.5deg'];
 
 export function PhotoGallery({ photos }: { photos: readonly PhotoItem[] }) {
   return (
-    <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr 1fr', md: '1.5fr 1fr 1fr' }, gridTemplateRows: { xs: '160px 140px', md: '220px 180px' }, gap: { xs: 2, md: 2.5 }, p: 1.5 }}>
+    <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr 1fr', md: '1.5fr 1fr 1fr' }, gridTemplateRows: { xs: '160px 140px', md: '220px 180px' }, gap: { xs: 2, md: 3 }, p: 1.5 }}>
       {photos.map((photo, index) => (
         <Box
           key={photo.src}
@@ -19,7 +19,7 @@ export function PhotoGallery({ photos }: { photos: readonly PhotoItem[] }) {
             width: '100%',
             height: '100%',
             objectFit: 'cover',
-            borderRadius: '26px',
+            borderRadius: radiusPx.lg,
             border: borders.thick,
             boxShadow: 4,
             transform: `rotate(${tilts[index % tilts.length]})`,

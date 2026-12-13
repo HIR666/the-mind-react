@@ -1,5 +1,5 @@
 import { createTheme, responsiveFontSizes, type Theme } from '@mui/material/styles';
-import { borders, colors, fonts, patterns, radii, shadows } from './tokens';
+import { borders, colors, fonts, patterns, radius, shadows } from './tokens';
 
 declare module '@mui/material/styles' {
   interface Palette {
@@ -53,9 +53,9 @@ let theme = createTheme({
   },
   typography: {
     fontFamily: fonts.body,
-    h1: { fontFamily: fonts.display, fontWeight: 800, lineHeight: 1.1, letterSpacing: 0 },
-    h2: { fontFamily: fonts.display, fontWeight: 800, lineHeight: 1.15, letterSpacing: 0 },
-    h3: { fontFamily: fonts.display, fontWeight: 800, lineHeight: 1.25 },
+    h1: { fontFamily: fonts.display, fontSize: '5.4rem', fontWeight: 800, lineHeight: 1.1, letterSpacing: 0 },
+    h2: { fontFamily: fonts.display, fontSize: '3.375rem', fontWeight: 800, lineHeight: 1.15, letterSpacing: 0 },
+    h3: { fontFamily: fonts.display, fontSize: '2.7rem', fontWeight: 800, lineHeight: 1.25 },
     h4: { fontFamily: fonts.display, fontWeight: 800, lineHeight: 1.3 },
     h5: { fontFamily: fonts.display, fontWeight: 700 },
     h6: { fontFamily: fonts.display, fontWeight: 700 },
@@ -63,7 +63,7 @@ let theme = createTheme({
     body2: { lineHeight: 1.8 },
     button: { fontFamily: fonts.display, fontWeight: 700, fontSize: '1rem', textTransform: 'none' },
   },
-  shape: { borderRadius: radii.medium },
+  shape: { borderRadius: radius.md },
   // 1 = soft (print-safe), 2-3 = small pop, 4-7 = pop, 8+ = large pop.
   shadows: [
     'none', shadows.soft, shadows.popSmall, shadows.popSmall,
@@ -93,7 +93,7 @@ let theme = createTheme({
     MuiButton: {
       styleOverrides: {
         root: {
-          borderRadius: radii.pill,
+          borderRadius: radius.pill,
           minHeight: 50,
           paddingInline: 26,
           boxShadow: 'none',
@@ -115,14 +115,14 @@ let theme = createTheme({
     },
     MuiChip: {
       styleOverrides: {
-        root: { fontFamily: fonts.display, fontWeight: 700, border: borders.thin, height: 34, paddingInline: 4 },
+        root: { borderRadius: radius.pill, fontFamily: fonts.display, fontWeight: 700, border: borders.thin, height: 34, paddingInline: 4 },
         filled: { boxShadow: shadows.popSmall },
       },
     },
     MuiCard: {
       styleOverrides: {
         root: {
-          borderRadius: radii.large,
+          borderRadius: radius.lg,
           transition: 'transform .2s ease, box-shadow .2s ease',
           '@media (hover: hover)': { '&:hover': { transform: 'translate(3px, -3px) rotate(-.4deg)', boxShadow: shadows.popLarge } },
         },
@@ -132,7 +132,7 @@ let theme = createTheme({
     MuiOutlinedInput: {
       styleOverrides: {
         root: {
-          borderRadius: radii.small,
+          borderRadius: radius.md,
           backgroundColor: colors.surface,
           '& .MuiOutlinedInput-notchedOutline': { borderColor: colors.inkSoft },
           '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: colors.ink },
@@ -143,7 +143,7 @@ let theme = createTheme({
       styleOverrides: {
         root: {
           border: borders.thin,
-          borderRadius: `${radii.medium}px !important`,
+          borderRadius: `${radius.lg}px !important`,
           boxShadow: shadows.popSmall,
           marginBottom: 12,
           overflow: 'hidden',

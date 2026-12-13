@@ -8,10 +8,10 @@ export function SchoolProgramPage() {
   return (
     <>
       <PageHero eyebrow="من 9 للـ 12:30" title="برنامج صباح الصف" description="كل مرحلة إلها وقتها، وفريقنا يبقى ويا المجموعة حتى نهاية اليوم." actions={<><Button component={RouterLink} to="/school" variant="outlined" startIcon={<ArrowForwardRounded />}>رجوع للتفاصيل</Button><CTAButton to="/school/book">اطلبوا الموعد</CTAButton></>} />
-      <Box sx={{ py: { xs: 8, md: 12 } }}>
+      <Box sx={{ py: { xs: 6, md: 8 } }}>
         <Container maxWidth="md"><Timeline items={schoolContent.timeline} /></Container>
       </Box>
-      <Box sx={{ pb: { xs: 8, md: 12 } }}>
+      <Box sx={{ pb: { xs: 6, md: 8 } }}>
         <Container maxWidth="md">
           <Box sx={nightPanelSx}>
             <SectionHeader align="right" eyebrow="قبل لا تجون" title="قائمة المدرسة السريعة" />

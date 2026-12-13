@@ -10,7 +10,7 @@ export function PriceCard({ included }: { included: readonly string[] }) {
       <CardContent sx={{ p: { xs: 3, md: 5 } }}>
         <Chip label="باقة الصف" sx={{ bgcolor: 'accent.yellow', color: 'primary.main', fontWeight: 800, mb: 2 }} />
         <Box sx={{ display: 'flex', alignItems: 'baseline', gap: 1, flexWrap: 'wrap', mb: 1 }}>
-          <Typography variant="h2" sx={{ fontSize: { xs: '2.5rem', md: '4rem' }, color: 'accent.yellow' }}>{formatIqd(school.pricePerStudent)}</Typography>
+          <Typography variant="h2" sx={{ fontSize: { xs: '2.25rem', md: '3.6rem' }, color: 'accent.yellow' }}>{formatIqd(school.pricePerStudent)}</Typography>
           <Typography variant="h5">{school.currency} / للطالب</Typography>
         </Box>
         <Typography sx={{ opacity: .85, mb: 3 }}>من {school.minGroupSize} إلى {school.maxGroupSize} طالب · {school.includedTeachers}</Typography>

@@ -1,15 +1,14 @@
 import { CloseRounded, MenuRounded } from '@mui/icons-material';
-import { AppBar, Box, Button, Container, Drawer, IconButton, Stack, Toolbar, Typography, useTheme, type Theme } from '@mui/material';
+import { AppBar, Box, Button, Container, Divider, Drawer, IconButton, Link, Stack, Toolbar, Typography, useTheme, type Theme } from '@mui/material';
 import { useState } from 'react';
 import { Link as RouterLink, NavLink } from 'react-router-dom';
 import { venueConfig } from '../config';
 import { borders, colors, fonts, night, shadows } from '../theme';
 import { LogoMark } from './LogoMark';
+import { SocialLinks } from './SocialLinks';
 
 const nav = [
   { label: 'الرئيسية', to: '/', end: true },
-  { label: 'للمدارس', to: '/school' },
-  { label: 'للطلاب', to: '/student' },
 ];
 
 // Playful (light) and night (dark, school pages) looks for the nav pills.
@@ -31,6 +30,9 @@ const navSx = {
   },
 } as const;
 
+/** Drawer links: full width, centered, a touch larger than the desktop pills. */
+const drawerLinkSx = { justifyContent: 'center', textAlign: 'center', fontSize: '1.15rem' } as const;
+
 function Brand({ dark }: { dark: boolean }) {
   return (
     <Box component={RouterLink} to="/" sx={{ color: 'inherit', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 1.25 }}>
@@ -46,6 +48,7 @@ function Brand({ dark }: { dark: boolean }) {
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
   const dark = useTheme().palette.mode === 'dark';
   const pill = dark ? navSx.dark : navSx.light;
   const ctaSx = dark ? {} : { bgcolor: 'accent.orange', color: colors.ink, '&:hover': { bgcolor: 'accent.yellow' } };
@@ -83,15 +86,23 @@ export function SiteHeader() {
         open={open}
         onClose={() => setOpen(false)}
         PaperProps={{ sx: dark
-          ? { width: 'min(86vw, 360px)', bgcolor: night.surface, color: night.text, p: 3, borderInlineEnd: `1px solid ${night.line}` }
-          : { width: 'min(86vw, 360px)', bgcolor: colors.paper, color: colors.ink, p: 3, borderInlineEnd: borders.thick } }}
+          ? { width: 'min(86vw, 360px)', bgcolor: night.surface, color: night.text, px: 3, py: 3, display: 'flex', flexDirection: 'column', borderInlineEnd: `1px solid ${night.line}` }
+          : { width: 'min(86vw, 360px)', bgcolor: colors.paper, color: colors.ink, px: 3, py: 3, display: 'flex', flexDirection: 'column', borderInlineEnd: borders.thick } }}
       >
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 5 }}><Brand dark={dark} /><IconButton onClick={() => setOpen(false)} aria-label="اغلق القائمة" sx={{ color: 'inherit' }}><CloseRounded /></IconButton></Box>
-        <Stack spacing={1.25}>
-          {nav.map((item) => <Button key={item.to} component={NavLink} to={item.to} end={item.end} onClick={() => setOpen(false)} size="large" sx={{ ...pill, justifyContent: 'flex-start', fontSize: '1.15rem' }}>{item.label}</Button>)}
-          <Button component={RouterLink} to="/#location" onClick={() => setOpen(false)} size="large" sx={{ ...pill, justifyContent: 'flex-start', fontSize: '1.15rem' }}>الموقع</Button>
-          <Button component={RouterLink} to="/school/book" onClick={() => setOpen(false)} variant="contained" sx={{ mt: 2, ...ctaSx }}>احجز رحلة</Button>
+        {/* Centered links and CTA, then the same social buttons as the footer, then a quiet contact line. */}
+        <Stack spacing={1}>
+          {nav.map((item) => <Button key={item.to} component={NavLink} to={item.to} end={item.end} onClick={close} size="large" fullWidth sx={{ ...pill, ...drawerLinkSx }}>{item.label}</Button>)}
+          <Button component={RouterLink} to="/#location" onClick={close} size="large" fullWidth sx={{ ...pill, ...drawerLinkSx }}>الموقع</Button>
         </Stack>
+        <Button component={RouterLink} to="/school/book" onClick={close} variant="contained" fullWidth sx={{ mt: 2, ...ctaSx }}>احجز رحلة</Button>
+        <Divider sx={{ my: 3, borderColor: dark ? night.line : colors.divider }} />
+        <Typography sx={{ textAlign: 'center', color: 'text.secondary', fontSize: '.8rem', fontWeight: 800, letterSpacing: '.22em', mb: 1.5 }}>تابعونا</Typography>
+        <SocialLinks justify="center" onNavigate={close} />
+        <Typography component="div" sx={{ textAlign: 'center', color: 'text.secondary', fontSize: '.85rem', mt: 2, lineHeight: 1.8 }}>
+          <Link href={`tel:+${venueConfig.whatsappNumber}`} dir="ltr" sx={{ color: 'inherit', textDecoration: 'none', '&:hover, &:focus-visible': { color: 'primary.main' } }}>{venueConfig.phoneDisplay}</Link>
+          <Box>{venueConfig.address}</Box>
+        </Typography>
       </Drawer>
     </AppBar>
   );

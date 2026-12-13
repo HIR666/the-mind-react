@@ -10,3 +10,4 @@ export * from './Doodles';
 export * from './HeroPhoto';
 export * from './Night';
 export * from './nightStyles';
+export * from './SocialLinks';

@@ -1,20 +1,14 @@
-import { Instagram, LocationOnRounded, MenuBookRounded, PhoneRounded, WhatsApp } from '@mui/icons-material';
-import { Box, Container, Divider, IconButton, Link, Stack, Tooltip, Typography, useTheme } from '@mui/material';
+import { Instagram, LocationOnRounded, PhoneRounded } from '@mui/icons-material';
+import { Box, Container, Divider, Link, Stack, Typography, useTheme } from '@mui/material';
 import type { ReactNode } from 'react';
 import { Link as RouterLink } from 'react-router-dom';
 import { venueConfig } from '../config';
 import { colors, night } from '../theme';
 import { LogoMark } from './LogoMark';
+import { SocialLinks } from './SocialLinks';
 
 const external = { target: '_blank', rel: 'noreferrer' } as const;
 const phoneHref = `tel:+${venueConfig.whatsappNumber}`;
-
-const socials = [
-  { label: 'إنستغرام', href: venueConfig.social.instagram, icon: <Instagram /> },
-  { label: 'واتساب', href: `https://wa.me/${venueConfig.whatsappNumber}`, icon: <WhatsApp /> },
-  { label: 'المنيو', href: venueConfig.social.menu, icon: <MenuBookRounded /> },
-  { label: 'الموقع على الخريطة', href: venueConfig.mapLink, icon: <LocationOnRounded /> },
-];
 
 const linkSx = { color: 'text.secondary', textDecoration: 'none', fontSize: '1rem', transition: 'color .2s ease', '&:hover, &:focus-visible': { color: 'primary.main' } } as const;
 
@@ -41,15 +35,7 @@ export function SiteFooter() {
               <Typography sx={{ fontWeight: 800, fontSize: '1.3rem', letterSpacing: '.22em' }}>{venueConfig.name.toUpperCase()}</Typography>
             </Box>
             <Typography sx={{ color: 'text.secondary', maxWidth: 360, mb: 3 }}>مكان للّعب، القعدة، وصناعة ذكريات حلوة ببغداد. بولينج، ألعاب طاولة، وكوفي.</Typography>
-            <Stack direction="row" spacing={1.5}>
-              {socials.map((s) => (
-                <Tooltip key={s.label} title={s.label}>
-                  <IconButton href={s.href} {...external} aria-label={s.label} sx={{ width: 48, height: 48, bgcolor: dark ? night.surfaceRaised : colors.inkSoft, color: 'text.primary', border: `1px solid ${line}`, transition: 'all .2s ease', '&:hover, &:focus-visible': { bgcolor: dark ? night.surfaceRaised : colors.inkSoft, color: 'primary.main', borderColor: 'primary.main', boxShadow: (t) => `0 0 16px ${t.palette.primary.main}55` } }}>
-                    {s.icon}
-                  </IconButton>
-                </Tooltip>
-              ))}
-            </Stack>
+            <SocialLinks />
           </Box>
 
           <Column title="روابط سريعة">

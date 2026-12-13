@@ -21,21 +21,21 @@ export function SchoolFeedbackPage() {
     setSubmitted(true);
   };
 
-  if (submitted) return <Container maxWidth="sm" sx={{ py: 14, textAlign: 'center' }}><CheckCircleRounded color="success" sx={{ fontSize: 84 }} /><Typography variant="h2" sx={{ my: 2 }}>شكراً لرأيكم!</Typography><Typography color="text.secondary">انحفظت الملاحظة على هذا الجهاز. رأيكم يساعدنا نخلي السفرة الجاية أحسن.</Typography><Button onClick={()=>setSubmitted(false)} variant="outlined" sx={{ mt: 4 }}>اكتب ملاحظة ثانية</Button></Container>;
+  if (submitted) return <Container maxWidth="sm" sx={{ py: { xs: 8, md: 10 }, textAlign: 'center' }}><CheckCircleRounded color="success" sx={{ fontSize: 84 }} /><Typography variant="h2" sx={{ my: 2 }}>شكراً لرأيكم!</Typography><Typography color="text.secondary">انحفظت الملاحظة على هذا الجهاز. رأيكم يساعدنا نخلي السفرة الجاية أحسن.</Typography><Button onClick={()=>setSubmitted(false)} variant="outlined" sx={{ mt: 4 }}>اكتب ملاحظة ثانية</Button></Container>;
 
   return (
     <>
       <PageHero eyebrow="بطاقة المعلمة" title="شلون كانت السفرة؟" description="ملاحظتكم تبقى للإدارة وتساعدنا نطوّر تجربة الصفوف الجاية." />
-      <Box sx={{ py: { xs: 6, md: 9 } }}>
+      <Box sx={{ py: { xs: 6, md: 8 } }}>
         <Container maxWidth="md">
           <Box component="form" onSubmit={submit} className="print-page" sx={nightPanelSx}>
-            <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(3, 1fr)' }, gap: 2, mb: 4 }}>
+            <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(3, 1fr)' }, gap: { xs: 2, md: 3 }, mb: 4 }}>
               <TextField label="المدرسة" value={details.school} onChange={(e)=>setDetails({...details,school:e.target.value})} required />
               <TextField label="الصف" value={details.className} onChange={(e)=>setDetails({...details,className:e.target.value})} />
               <TextField label="التاريخ" type="date" value={details.date} onChange={(e)=>setDetails({...details,date:e.target.value})} slotProps={{ inputLabel: { shrink: true } }} />
             </Box>
             <Divider sx={{ mb: 3 }} />
-            <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 3 }}>
+            <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: { xs: 2, md: 3 } }}>
               {categories.map((category)=><Box key={category}><Typography variant="h6" sx={{ mb: 1 }}>{category}</Typography><Rating name={category} value={ratings[category]} onChange={(_,value)=>setRatings({...ratings,[category]:value??0})} size="large" /></Box>)}
             </Box>
             <TextField label="ملاحظتكم: شنو عجبكم، وشنو نكدر نحسّنه؟" multiline minRows={5} value={comments} onChange={(e)=>setComments(e.target.value)} sx={{ mt: 4 }} />

@@ -23,11 +23,20 @@ export const colors = {
   black: '#101010',
 } as const;
 
-export const radii = {
-  small: 12,
-  medium: 20,
-  large: 30,
+/** One corner scale for the whole site: lg for cards, panels and photo frames; md/sm for inner tiles and inputs; pill for buttons and chips. */
+export const radius = {
+  sm: 10,
+  md: 14,
+  lg: 20,
   pill: 999,
+} as const;
+
+/** The same scale as CSS lengths, for sx props (a bare number there is multiplied by theme.shape.borderRadius). */
+export const radiusPx = {
+  sm: `${radius.sm}px`,
+  md: `${radius.md}px`,
+  lg: `${radius.lg}px`,
+  pill: `${radius.pill}px`,
 } as const;
 
 export const shadows = {

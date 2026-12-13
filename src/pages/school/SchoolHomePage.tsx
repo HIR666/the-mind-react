@@ -4,7 +4,7 @@ import { Link as RouterLink } from 'react-router-dom';
 import { CTAButton, NeonEyebrow, NightCard, NightSectionTitle } from '../../components';
 import { schoolContent } from '../../content/school';
 import { formatIqd, venueConfig } from '../../config';
-import { night } from '../../theme';
+import { night, radiusPx } from '../../theme';
 import lanes from '../../assets/venue/lanes.png';
 
 const { night: copy } = schoolContent;
@@ -16,13 +16,13 @@ export function SchoolHomePage() {
     <>
       {/* Hero: full-width photo card with the text laid over a dark gradient. */}
       <Container maxWidth="lg" sx={{ pt: { xs: 2, md: 3 } }}>
-        <Box sx={{ position: 'relative', overflow: 'hidden', borderRadius: { xs: '24px', md: '32px' }, border: `1px solid ${night.line}`, minHeight: { xs: 620, md: 600 }, display: 'flex', alignItems: 'flex-end' }}>
+        <Box sx={{ position: 'relative', overflow: 'hidden', borderRadius: radiusPx.lg, border: `1px solid ${night.line}`, minHeight: { xs: 540, md: 520 }, display: 'flex', alignItems: 'flex-end' }}>
           <Box component="img" src={lanes} alt="ممرات البولينج في ذا مايند" sx={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
           <Box aria-hidden sx={{ position: 'absolute', inset: 0, background: `linear-gradient(180deg, ${night.bg}1A 0%, ${night.bg}99 45%, ${night.bg}F2 100%), linear-gradient(270deg, #1B124799 0%, transparent 60%)` }} />
-          <Box sx={{ position: 'relative', p: { xs: 3, md: 5 }, width: '100%' }}>
+          <Box sx={{ position: 'relative', p: { xs: 2.5, md: 4 }, width: '100%' }}>
             <NeonEyebrow>{copy.kicker}</NeonEyebrow>
             <Chip label={copy.badge} sx={{ bgcolor: '#FF4F9A1F', borderColor: '#FF4F9A66', color: night.pink, mb: 2 }} />
-            <Typography variant="h1" sx={{ fontSize: { xs: '3.1rem', sm: '4rem', md: '5.2rem' }, lineHeight: 1.05 }}>
+            <Typography variant="h1" sx={{ fontSize: { xs: '2.8rem', sm: '3.6rem', md: '4.7rem' }, lineHeight: 1.05 }}>
               {copy.titleLead}{' '}
               <Box component="span" sx={{ color: night.neon, textShadow: night.textGlow }}>{copy.titleGlow}</Box>
             </Typography>
@@ -33,7 +33,7 @@ export function SchoolHomePage() {
               <Chip label="فرع زيونة" />
               <Chip label={`${price} للطالب`} sx={{ bgcolor: night.pink, borderColor: night.pink, color: '#fff' }} />
             </Stack>
-            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ mt: 4 }}>
+            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ mt: 3 }}>
               <CTAButton to="/school/book" showArrow={false} size="large">احجزوا سفرة صفكم</CTAButton>
               <Button component={RouterLink} to="/school/program" variant="outlined" size="large">البرنامج بالتفصيل</Button>
             </Stack>
@@ -42,35 +42,35 @@ export function SchoolHomePage() {
       </Container>
 
       {/* The idea */}
-      <Container maxWidth="lg" sx={{ py: { xs: 8, md: 11 } }}>
+      <Container maxWidth="lg" sx={{ py: { xs: 6, md: 8 } }}>
         <NightSectionTitle eyebrow={copy.ideaEyebrow} title={copy.ideaTitle} />
         <Typography sx={{ color: 'text.secondary', fontSize: { xs: '1rem', md: '1.12rem' }, maxWidth: 760, mt: -1.5, mb: 4 }}>{copy.ideaBody}</Typography>
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: 'repeat(4, 1fr)' }, gap: 2 }}>
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: 'repeat(4, 1fr)' }, gap: { xs: 2, md: 3 } }}>
           {copy.perks.map((item) => <NightCard key={item.title} {...item} />)}
         </Box>
       </Container>
 
       {/* Price */}
       <Container maxWidth="lg" id="package" sx={{ scrollMarginTop: 100 }}>
-        <Box sx={{ borderRadius: '28px', border: `1px solid ${night.neonDeep}`, p: { xs: 3, md: 5 }, background: `linear-gradient(110deg, ${night.neonDeep}CC 0%, #10201B 55%, #2A0F22 100%)` }}>
+        <Box sx={{ borderRadius: radiusPx.lg, border: `1px solid ${night.neonDeep}`, p: { xs: 3, md: 5 }, background: `linear-gradient(110deg, ${night.neonDeep}CC 0%, #10201B 55%, #2A0F22 100%)` }}>
           <Typography sx={{ color: 'text.secondary' }}>{copy.priceLabel}</Typography>
-          <Typography sx={{ fontWeight: 800, fontSize: { xs: '3.4rem', md: '5.5rem' }, lineHeight: 1.15, color: night.neon, textShadow: night.textGlow }}>{price}</Typography>
+          <Typography sx={{ fontWeight: 800, fontSize: { xs: '3.05rem', md: '4.95rem' }, lineHeight: 1.15, color: night.neon, textShadow: night.textGlow }}>{price}</Typography>
           <Typography sx={{ color: night.pink }}>{copy.priceNote}</Typography>
         </Box>
       </Container>
 
       {/* What each student gets */}
-      <Container maxWidth="lg" sx={{ py: { xs: 8, md: 10 } }}>
+      <Container maxWidth="lg" sx={{ py: { xs: 6, md: 8 } }}>
         <NightSectionTitle title={copy.perStudentTitle} />
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: 'repeat(4, 1fr)' }, gap: 2 }}>
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: 'repeat(4, 1fr)' }, gap: { xs: 2, md: 3 } }}>
           {copy.perStudent.map((item) => <NightCard key={item.title} {...item} />)}
         </Box>
       </Container>
 
       {/* Schedule table */}
-      <Container maxWidth="lg" sx={{ pb: { xs: 8, md: 11 } }}>
+      <Container maxWidth="lg" sx={{ pb: { xs: 6, md: 8 } }}>
         <NightSectionTitle title={copy.scheduleTitle} subtitle={copy.scheduleSubtitle} />
-        <Box sx={{ bgcolor: night.surface, border: `1px solid ${night.line}`, borderRadius: '20px', overflow: 'hidden' }}>
+        <Box sx={{ bgcolor: night.surface, border: `1px solid ${night.line}`, borderRadius: radiusPx.lg, overflow: 'hidden' }}>
           <Box role="table" aria-label={copy.scheduleTitle}>
             <Box role="row" sx={{ display: 'grid', gridTemplateColumns: { xs: '56px repeat(3, 1fr)', md: '120px repeat(3, 1fr)' }, bgcolor: night.surfaceRaised }}>
               {['الوقت', ...copy.groups].map((label) => <Box role="columnheader" key={label} sx={{ px: { xs: 1, md: 2.5 }, py: 1.8, color: night.neon, fontWeight: 800, fontSize: { xs: '.78rem', md: '.95rem' }, textAlign: label === 'الوقت' ? 'start' : 'center' }}>{label}</Box>)}
@@ -89,9 +89,9 @@ export function SchoolHomePage() {
       </Container>
 
       {/* Logistics + FAQ */}
-      <Container maxWidth="lg" sx={{ pb: { xs: 8, md: 11 } }}>
+      <Container maxWidth="lg" sx={{ pb: { xs: 6, md: 8 } }}>
         <NightSectionTitle eyebrow="سلامة ولوجستيات" title="رحلة مريحة من أول اتصال" />
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 2, mb: { xs: 8, md: 10 } }}>
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: { xs: 2, md: 3 }, mb: { xs: 6, md: 8 } }}>
           {schoolContent.logistics.map((item, index) => <NightCard key={item.title} icon={['👩‍🏫', '👟', '🚌', '🥪'][index]} title={item.title} body={item.body} />)}
         </Box>
         <NightSectionTitle title="أسئلة تنسأل هواي" />
@@ -106,9 +106,9 @@ export function SchoolHomePage() {
       </Container>
 
       {/* Closing CTA */}
-      <Container maxWidth="lg" sx={{ pb: { xs: 8, md: 11 } }}>
-        <Box sx={{ textAlign: 'center', borderRadius: '28px', border: `1px solid ${night.line}`, bgcolor: night.surface, p: { xs: 4, md: 7 } }}>
-          <Typography variant="h2" sx={{ fontSize: { xs: '1.9rem', md: '2.8rem' } }}>جاهزين نرتّب صباح صفكم؟</Typography>
+      <Container maxWidth="lg" sx={{ pb: { xs: 6, md: 8 } }}>
+        <Box sx={{ textAlign: 'center', borderRadius: radiusPx.lg, border: `1px solid ${night.line}`, bgcolor: night.surface, p: { xs: 3, md: 5 } }}>
+          <Typography variant="h2" sx={{ fontSize: { xs: '1.75rem', md: '2.5rem' } }}>جاهزين نرتّب صباح صفكم؟</Typography>
           <Typography sx={{ color: 'text.secondary', my: 2 }}>أرسلوا التفاصيل، ونراجع وياكم اليوم والعدد على واتساب.</Typography>
           <CTAButton to="/school/book" showArrow={false} startIcon={<WhatsApp />} size="large">ابدأوا طلب الحجز</CTAButton>
         </Box>

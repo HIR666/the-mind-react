@@ -1,5 +1,5 @@
 import { createTheme, responsiveFontSizes, type Theme } from '@mui/material/styles';
-import { brand, colors, fonts, night, pastel, radii } from './tokens';
+import { brand, colors, fonts, night, pastel, radius } from './tokens';
 
 /**
  * Dark "night" theme for the school-administration pages.
@@ -51,9 +51,9 @@ function buildNightTheme(o: NightOptions) {
   },
   typography: {
     fontFamily: fonts.body,
-    h1: { fontFamily: o.headingFont, fontWeight: 800, lineHeight: 1.15, letterSpacing: '-0.02em' },
-    h2: { fontFamily: o.headingFont, fontWeight: 800, lineHeight: 1.2, letterSpacing: '-0.01em' },
-    h3: { fontFamily: o.headingFont, fontWeight: 800, lineHeight: 1.25 },
+    h1: { fontFamily: o.headingFont, fontSize: '5.4rem', fontWeight: 800, lineHeight: 1.15, letterSpacing: '-0.02em' },
+    h2: { fontFamily: o.headingFont, fontSize: '3.375rem', fontWeight: 800, lineHeight: 1.2, letterSpacing: '-0.01em' },
+    h3: { fontFamily: o.headingFont, fontSize: '2.7rem', fontWeight: 800, lineHeight: 1.25 },
     h4: { fontFamily: o.headingFont, fontWeight: 800, lineHeight: 1.3 },
     h5: { fontFamily: o.headingFont, fontWeight: 800 },
     h6: { fontFamily: o.headingFont, fontWeight: 800 },
@@ -61,7 +61,7 @@ function buildNightTheme(o: NightOptions) {
     body2: { lineHeight: 1.8 },
     button: { fontFamily: fonts.body, fontWeight: 800, textTransform: 'none' },
   },
-  shape: { borderRadius: radii.medium },
+  shape: { borderRadius: radius.md },
   shadows: ['none', ...Array<string>(24).fill(night.cardShadow)] as unknown as Theme['shadows'],
   components: {
     MuiCssBaseline: {
@@ -86,7 +86,7 @@ function buildNightTheme(o: NightOptions) {
     },
     MuiButton: {
       styleOverrides: {
-        root: { borderRadius: radii.pill, minHeight: 50, paddingInline: 26, boxShadow: 'none', transition: 'box-shadow .2s ease, transform .2s ease' },
+        root: { borderRadius: radius.pill, minHeight: 50, paddingInline: 26, boxShadow: 'none', transition: 'box-shadow .2s ease, transform .2s ease' },
         contained: {
           boxShadow: o.glow,
           '&:hover': { boxShadow: o.glowStrong, transform: 'translateY(-1px)' },
@@ -101,12 +101,12 @@ function buildNightTheme(o: NightOptions) {
     },
     MuiChip: {
       styleOverrides: {
-        root: { fontWeight: 700, height: 36, paddingInline: 6, border: `1px solid ${night.line}`, backgroundColor: night.surfaceRaised, color: night.text },
+        root: { borderRadius: radius.pill, fontWeight: 700, height: 36, paddingInline: 6, border: `1px solid ${night.line}`, backgroundColor: night.surfaceRaised, color: night.text },
       },
     },
     MuiCard: {
       styleOverrides: {
-        root: { borderRadius: radii.medium, backgroundImage: 'none', backgroundColor: night.surface, border: `1px solid ${night.line}`, boxShadow: 'none' },
+        root: { borderRadius: radius.lg, backgroundImage: 'none', backgroundColor: night.surface, border: `1px solid ${night.line}`, boxShadow: 'none' },
       },
     },
     MuiPaper: { styleOverrides: { root: { backgroundImage: 'none' } } },
@@ -114,7 +114,7 @@ function buildNightTheme(o: NightOptions) {
     MuiOutlinedInput: {
       styleOverrides: {
         root: {
-          borderRadius: radii.small,
+          borderRadius: radius.md,
           backgroundColor: night.bg,
           '& .MuiOutlinedInput-notchedOutline': { borderColor: night.line },
           '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: night.textMuted },
@@ -129,7 +129,7 @@ function buildNightTheme(o: NightOptions) {
         root: {
           backgroundColor: night.surface,
           border: `1px solid ${night.line}`,
-          borderRadius: `${radii.medium}px !important`,
+          borderRadius: `${radius.lg}px !important`,
           boxShadow: 'none',
           marginBottom: 12,
           overflow: 'hidden',
