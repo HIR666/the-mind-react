@@ -1,8 +1,7 @@
 /// <reference types="vite/client" />
 
 interface ImportMetaEnv {
-  readonly VITE_LARAVEL_URL?: string;
-  readonly VITE_USE_BOOKING_API?: string;
+  readonly VITE_API_BASE_URL?: string;
 }
 
 interface ImportMeta {

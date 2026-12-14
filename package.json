@@ -17,6 +17,7 @@
     "@fontsource/baloo-bhaijaan-2": "^5.3.1",
     "@mui/icons-material": "^6.4.12",
     "@mui/material": "^6.4.12",
+    "axios": "^1.22.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.30.1",

@@ -1,91 +1,101 @@
-# The Mind - Venue & School Bowling Morning
+# The Mind — venue website and team workspace
 
-Arabic-first, responsive website for **The Mind** venue, including a complete school bowling trip flow and a playful student area.
+React 18, TypeScript, Vite and MUI. The public website is Arabic/RTL.
+The admin workspace is dark-first, Arabic/English, with RTL/LTR switching scoped
+only to `/admin/*`. It reuses the site's night theme, fonts, logo and design tokens.
 
-## Stack
+## Local setup
 
-- React 18 + TypeScript + Vite
-- MUI v6 with Emotion
-- Full RTL via `stylis-plugin-rtl`
-- React Router v6
-- Optional Laravel API integration
-
-## Run locally
-
-```bash
+```sh
 npm install
 npm run dev
 ```
 
-The Vite app runs at `http://localhost:5173`. During development, `/api` requests proxy to `http://localhost:8000` by default.
+Open `http://localhost:5180` for the public site. Admin routes automatically redirect locally to `http://the-mind-laravel.test:5180/admin/login` so the browser can send the API session cookie. Run Laragon with the Laravel project available at
+`http://the-mind-laravel.test` (PHP 8.4 and MySQL database `the-mind`). Vite proxies
+`/api` to that host, so authenticated requests use same-origin cookies. Restart
+Vite after changing proxy or environment settings.
 
-## Configuration
+The school booking form always posts to the backend. On success it shows a receipt
+and booking reference. It displays Laravel field errors and never opens WhatsApp.
+A booking is a request, not an automatic confirmation. Staff review it separately.
 
-All editable venue data lives in [`src/config.ts`](src/config.ts):
+## Admin workspace
 
-- venue name and address
-- WhatsApp number
-- school package price and group sizes
-- default trip date
-- map URL
+- `/admin/login`: email/password sign-in for existing `admin` or `staff` accounts.
+- `/admin/`: totals, pending requests, confirmed visits and recent submissions.
+- `/admin/bookings`: searchable, paginated submissions with status/date filters.
+- Detail drawer: contact information, school and internal notes, pricing,
+  confirmation date/time, decline with reason, complete/cancel and filtered CSV export.
+- The language switcher persists Arabic/English on this browser. Direction and
+  document language reset to Arabic/RTL when leaving the admin area. Numbers use 0–9.
+- Mobile uses booking cards and compact navigation; desktop uses a sidebar and table.
 
-Copy `.env.example` to `.env.local` to change the Laravel URL or enable booking persistence:
+Create the first account in the **Laravel folder** with PHP 8.4:
 
-```env
-VITE_LARAVEL_URL=http://localhost:8000
-VITE_USE_BOOKING_API=false
+```sh
+php artisan staff:create your@email.com --name="Your name" --role=admin
 ```
 
-When enabled, the booking form sends `POST /api/school-bookings` before opening the prepared WhatsApp message. With it disabled, the static site still provides the complete WhatsApp booking flow.
+The command securely prompts for a strong password. No default account or password
+is shipped. Tests create temporary accounts only and clean them up afterward.
+The existing Filament panel is still available separately on the Laravel host;
+the new React workspace is on the frontend origin at `/admin/`.
 
-Editable Arabic copy is in:
+## API configuration
 
-- `src/content/general.ts`
-- `src/content/school.ts`
-- `src/content/student.ts`
+All application requests use `src/services/axiosClient.ts`. The client unwraps
+successful response bodies and dispatches the existing `tdelta:api-response` event.
+The client base URL is hardcoded to `http://the-mind-laravel.test/api`. The local admin frontend uses the same hostname on port 5180; Laravel CORS must allow `http://the-mind-laravel.test:5180`. `src/services/admin.ts` owns session bootstrap, login/logout,
+booking queries, updates and CSV export. Authentication uses Laravel HTTP-only
+session cookies and CSRF tokens kept in memory. No login token/password is stored
+in localStorage or sessionStorage. Login is rate-limited server-side, and all
+private endpoints enforce staff roles. Expired sessions return to login.
 
-Design tokens are centralized under `src/theme/`. Components do not contain literal color values.
+For production, change the client base URL to `/api` and proxy `/api/*` from the frontend origin to Laravel, including
+cookies and headers, **before** the SPA fallback. This is the recommended setup
+for session auth, including if the frontend is hosted on Vercel/Netlify. The
+checked-in SPA fallback alone is insufficient to proxy a production backend.
+Alternatively set the client base URL to `https://api.YOUR_DOMAIN/api` on a same-site
+API subdomain and configure exact CORS origins, HTTPS and credential cookies on
+Laravel. A frontend and API on unrelated sites may have cookies blocked by browsers.
+Never bake the local `.test` hostname into a production build.
 
-## Routes
+## Venue configuration and routes
+
+Editable venue details live in `src/config.ts`; Arabic copy is under `src/content/`.
+School prices, group sizes and grades are validated independently on Laravel.
 
 | Route | Purpose |
 | --- | --- |
-| `/` | General venue landing page |
+| `/` | Venue landing page |
 | `/school` | School program overview |
-| `/school/program` | Detailed morning timeline |
-| `/school/book` | Validated booking + WhatsApp flow |
-| `/school/feedback` | Local teacher feedback card |
-| `/student` | Student landing + countdown |
+| `/school/program` | Morning timeline |
+| `/school/book` | Backend booking form and receipt |
+| `/student` | Student landing/countdown |
 | `/student/day` | Student day timeline |
-| `/student/permission` | Printable A4 permission slip |
+| `/student/permission` | Printable permission slip |
+| `/admin/login` | Team sign-in |
+| `/admin/` | Team dashboard |
+| `/admin/bookings` | Submissions and booking management |
 
-Use `/student?date=2027-03-01` to override the countdown date.
+## Verification
 
-## Build and deploy
-
-```bash
+```sh
+npx tsc -b
+npm run lint
 npm run build
-npm run preview
 ```
 
-Deploy the generated `dist/` directory. SPA fallbacks are included for both Netlify (`public/_redirects`) and Vercel (`vercel.json`).
+Backend: run `php artisan test` in the Laravel folder. The suite covers login,
+logout, staff authorization, rate limits, booking validation, search/filtering,
+pagination, lifecycle changes, CSV content, notifications and privacy cleanup.
+Real browser verification covers public validation/receipt, authenticated list,
+confirmation, staff notes, CSV download, search, session reload, logout and Arabic/
+English direction changes at desktop/mobile sizes. Synthetic browser data is removed.
 
-## Print
+Deploy `dist/` after configuring the API proxy. `public/_redirects` and `vercel.json`
+provide SPA fallbacks for direct frontend routes, including `/admin/login`.
 
-The parent permission slip and teacher feedback card have dedicated A4 print rules. Open the relevant route and use the on-page print button.
 
-## Laravel endpoint shape (optional)
-
-If booking persistence is enabled, accept JSON at `POST /api/school-bookings` with:
-
-```json
-{
-  "schoolName": "...",
-  "contactPerson": "...",
-  "phone": "...",
-  "date": "YYYY-MM-DD",
-  "students": 30,
-  "grade": "...",
-  "notes": "..."
-}
-```
+Local admin login uses http://the-mind-laravel.test:5180/admin/login with the direct Laravel API URL. Vite explicitly allows this hostname; session cookies remain HttpOnly and SameSite=Lax. The dev-only redirect preserves the requested admin path.

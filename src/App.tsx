@@ -8,8 +8,23 @@ import { SchoolProgramPage } from './pages/school/SchoolProgramPage';
 import { PermissionPage } from './pages/student/PermissionPage';
 import { StudentDayPage } from './pages/student/StudentDayPage';
 import { StudentHomePage } from './pages/student/StudentHomePage';
+import { AdminArea } from './pages/admin/AdminContext';
+import { ensureAdminOrigin } from './pages/admin/adminOrigin';
+import { AdminLayout } from './pages/admin/AdminLayout';
+import { AdminLoginPage } from './pages/admin/AdminLoginPage';
+import { AdminDashboardPage } from './pages/admin/AdminDashboardPage';
 
 const router = createBrowserRouter([
+  {
+    path: '/admin', loader: ensureAdminOrigin, element: <AdminArea />,
+    children: [
+      { path: 'login', element: <AdminLoginPage /> },
+      { element: <AdminLayout />, children: [
+        { index: true, element: <AdminDashboardPage key="overview" /> },
+        { path: 'bookings', element: <AdminDashboardPage key="bookings" all /> },
+      ] },
+    ],
+  },
   {
     element: <PageShell />,
     children: [

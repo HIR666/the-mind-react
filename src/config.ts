@@ -22,10 +22,6 @@ export const venueConfig = {
     hours: 'من 9:00 صباحاً إلى 1:00 ظهراً',
     defaultTripDate: '2027-02-15',
   },
-  api: {
-    baseUrl: import.meta.env.VITE_LARAVEL_URL ?? '',
-    useBookingApi: import.meta.env.VITE_USE_BOOKING_API === 'true',
-  },
 } as const;
 
 export const formatIqd = (amount: number) =>

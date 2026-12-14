@@ -1,4 +1,5 @@
-import { venueConfig } from '../config';
+import { isAxiosError } from 'axios';
+import { axiosClient } from './axiosClient';
 
 export interface SchoolBookingPayload {
   schoolName: string;
@@ -10,27 +11,25 @@ export interface SchoolBookingPayload {
   notes: string;
 }
 
-export async function saveSchoolBooking(payload: SchoolBookingPayload) {
-  if (!venueConfig.api.useBookingApi) return { queued: false };
-  const response = await fetch(`${venueConfig.api.baseUrl}/api/school-bookings`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify(payload),
-  });
-  if (!response.ok) throw new Error('تعذر حفظ الطلب على الخادم');
-  return response.json() as Promise<unknown>;
+export class BookingApiError extends Error {
+  constructor(message: string, public fieldErrors: Partial<Record<keyof SchoolBookingPayload, string>> = {}) {
+    super(message);
+  }
 }
 
-export function bookingWhatsAppUrl(payload: SchoolBookingPayload) {
-  const message = [
-    'مرحباً The Mind، نريد نحجز صباح بولينج للمدرسة 🎳',
-    `المدرسة: ${payload.schoolName}`,
-    `مسؤول التواصل: ${payload.contactPerson}`,
-    `رقم الهاتف: ${payload.phone}`,
-    `التاريخ المقترح: ${payload.date}`,
-    `عدد الطلاب: ${payload.students}`,
-    `الصف: ${payload.grade}`,
-    `ملاحظات: ${payload.notes || 'لا توجد'}`,
-  ].join('\n');
-  return `https://wa.me/${venueConfig.whatsappNumber}?text=${encodeURIComponent(message)}`;
+export async function saveSchoolBooking(payload: SchoolBookingPayload): Promise<{ reference: string; id: number; status: string }> {
+  try {
+    const result = await axiosClient.post<unknown, { reference: string; id: number; status: string }>('/school-bookings', payload);
+    if (!Number.isSafeInteger(result.id) || result.id < 1 || !/^TM-\d{4}-\d{4,}$/.test(result.reference)) {
+      throw new BookingApiError('تعذر تأكيد حفظ الطلب. حدثوا الصفحة وحاولوا مرة ثانية.');
+    }
+    return result;
+  } catch (error) {
+    if (isAxiosError<{ message?: string; errors?: Record<string, string[]> }>(error)) {
+      const body = error.response?.data;
+      const fields = Object.fromEntries(Object.entries(body?.errors ?? {}).map(([key, messages]) => [key, messages[0]]));
+      throw new BookingApiError(error.response?.status === 429 ? 'طلبات كثيرة، انتظروا قليلاً وحاولوا مرة أخرى' : body?.message ?? 'تعذر حفظ الطلب على الخادم', fields);
+    }
+    throw error;
+  }
 }
