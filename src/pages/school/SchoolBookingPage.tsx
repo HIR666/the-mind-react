@@ -2,7 +2,7 @@ import { CheckCircleRounded, CheckRounded, ContentCopyRounded, SendRounded } fro
 import { Alert, Box, Button, Chip, CircularProgress, Container, Divider, FormControl, FormHelperText, IconButton, InputLabel, MenuItem, Select, Snackbar, TextField, Tooltip, Typography } from '@mui/material';
 import { type FormEvent, useState } from 'react';
 import { nightPanelSx } from '../../components';
-import { night } from '../../theme';
+import { ink as night } from '../../theme/moods';
 import { venueConfig } from '../../config';
 import { BookingApiError, saveSchoolBooking, type SchoolBookingPayload } from '../../services/booking';
 

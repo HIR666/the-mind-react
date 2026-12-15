@@ -1,109 +1,39 @@
 import { CloseRounded, MenuRounded } from '@mui/icons-material';
-import { AppBar, Box, Button, Container, Divider, Drawer, IconButton, Link, Stack, Toolbar, Typography, useTheme, type Theme } from '@mui/material';
+import { AppBar, Box, Button, Container, Divider, Drawer, IconButton, Stack, Toolbar, Typography } from '@mui/material';
 import { useState } from 'react';
 import { Link as RouterLink, NavLink } from 'react-router-dom';
 import { venueConfig } from '../config';
-import { borders, colors, fonts, night, shadows } from '../theme';
 import { LogoMark } from './LogoMark';
 import { SocialLinks } from './SocialLinks';
-
 const nav = [
   { label: 'الرئيسية', to: '/', end: true },
+  { label: 'المنيو', to: '/menu', end: false },
+  { label: 'BOARD GAMES', to: '/boardgames', end: false },
+  { label: 'بولينج', to: '/bowling', end: false },
+  { label: 'المدارس', to: '/school', end: false },
+  { label: 'الطلاب', to: '/student', end: false },
 ];
-
-// Playful (light) and night (dark, school pages) looks for the nav pills.
-const navSx = {
-  light: {
-    color: colors.ink,
-    px: 2.2,
-    minHeight: 42,
-    border: '2px solid transparent',
-    '&:hover': { bgcolor: 'accent.yellowSoft', borderColor: colors.ink },
-    '&.active': { bgcolor: 'accent.yellow', borderColor: colors.ink, boxShadow: shadows.popSmall },
-  },
-  dark: {
-    color: night.textMuted,
-    px: 2.2,
-    minHeight: 40,
-    '&:hover': { color: night.text, bgcolor: night.surfaceRaised },
-    '&.active': { bgcolor: 'primary.main', color: night.bg, boxShadow: (t: Theme) => `0 0 24px ${t.palette.primary.main}73` },
-  },
-} as const;
-
-/** Drawer links: full width, centered, a touch larger than the desktop pills. */
-const drawerLinkSx = { justifyContent: 'center', textAlign: 'center', fontSize: '1.15rem' } as const;
-
-function Brand({ dark }: { dark: boolean }) {
-  return (
-    <Box component={RouterLink} to="/" sx={{ color: 'inherit', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 1.25 }}>
-      {/* The mark itself in the page accent, glowing like the buttons. */}
-      <LogoMark sx={{ height: { xs: 30, md: 36 } }} />
-      <Box sx={{ lineHeight: 1 }}>
-        <Typography sx={{ fontFamily: dark ? fonts.body : fonts.display, fontWeight: 800, fontSize: { xs: '1.15rem', md: '1.3rem' }, lineHeight: 1, letterSpacing: dark ? '.22em' : '.04em' }}>{venueConfig.name.toUpperCase()}</Typography>
-        <Typography sx={{ fontSize: '.62rem', letterSpacing: '.14em', color: dark ? 'primary.main' : 'text.secondary', mt: .5, fontWeight: 700 }}>{venueConfig.tagline.toUpperCase()}</Typography>
-      </Box>
-    </Box>
-  );
+const navSx = { color: 'text.secondary', px: 1.5, minHeight: 44, fontSize: '.83rem', borderRadius: 0, borderBottom: '2px solid transparent', '&:hover': { color: 'primary.main', borderBottomColor: 'primary.main', bgcolor: 'transparent' }, '&.active': { color: 'text.primary', borderBottomColor: 'primary.main' } };
+function Brand() {
+  return <Box component={RouterLink} to="/" aria-label="ذا مايند — الرئيسية" sx={{ color: 'inherit', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 1.5, flexShrink: 0 }}>
+    <LogoMark sx={{ height: { xs: 30, md: 38 } }} /><Box dir="ltr"><Typography sx={{ fontWeight: 800, fontSize: '1.15rem', letterSpacing: '.14em', lineHeight: 1.2 }}>THE MIND</Typography><Typography sx={{ fontSize: '.52rem', letterSpacing: '.12em', color: 'text.secondary', mt: .5 }}>{venueConfig.tagline.toUpperCase()}</Typography></Box>
+  </Box>;
 }
-
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
-  const dark = useTheme().palette.mode === 'dark';
-  const pill = dark ? navSx.dark : navSx.light;
-  const ctaSx = dark ? {} : { bgcolor: 'accent.orange', color: colors.ink, '&:hover': { bgcolor: 'accent.yellow' } };
-  const barSx = dark
-    ? { bgcolor: `${night.bg}E6`, backdropFilter: 'blur(12px)', color: night.text, borderBottom: `1px solid ${night.line}` }
-    : { bgcolor: colors.paper, color: colors.ink, borderBottom: borders.thick };
-
-  return (
-    <AppBar position="sticky" elevation={0} className="no-print" sx={barSx}>
-      <Container maxWidth="xl">
-        <Toolbar disableGutters sx={{ minHeight: { xs: 70, md: 80 }, justifyContent: 'space-between', gap: 3 }}>
-          <Brand dark={dark} />
-          <Stack direction="row" spacing={1} sx={{ display: { xs: 'none', md: 'flex' } }}>
-            {nav.map((item) => (
-              <Button key={item.to} component={NavLink} to={item.to} end={item.end} sx={pill}>{item.label}</Button>
-            ))}
-            <Button component={RouterLink} to="/#location" sx={pill}>الموقع</Button>
-          </Stack>
-          <Button component={RouterLink} to="/school/book" variant="contained" sx={{ display: { xs: 'none', md: 'inline-flex' }, ...ctaSx }}>
-            احجز رحلة
-          </Button>
-          <IconButton
-            onClick={() => setOpen(true)}
-            aria-label="افتح القائمة"
-            sx={dark
-              ? { display: { md: 'none' }, color: night.text, border: `1px solid ${night.line}` }
-              : { display: { md: 'none' }, color: colors.ink, border: borders.thin, boxShadow: shadows.popSmall, bgcolor: 'accent.yellow', '&:hover': { bgcolor: 'accent.yellow' } }}
-          >
-            <MenuRounded />
-          </IconButton>
-        </Toolbar>
-      </Container>
-      <Drawer
-        anchor="right"
-        open={open}
-        onClose={() => setOpen(false)}
-        PaperProps={{ sx: dark
-          ? { width: 'min(86vw, 360px)', bgcolor: night.surface, color: night.text, px: 3, py: 3, display: 'flex', flexDirection: 'column', borderInlineEnd: `1px solid ${night.line}` }
-          : { width: 'min(86vw, 360px)', bgcolor: colors.paper, color: colors.ink, px: 3, py: 3, display: 'flex', flexDirection: 'column', borderInlineEnd: borders.thick } }}
-      >
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 5 }}><Brand dark={dark} /><IconButton onClick={() => setOpen(false)} aria-label="اغلق القائمة" sx={{ color: 'inherit' }}><CloseRounded /></IconButton></Box>
-        {/* Centered links and CTA, then the same social buttons as the footer, then a quiet contact line. */}
-        <Stack spacing={1}>
-          {nav.map((item) => <Button key={item.to} component={NavLink} to={item.to} end={item.end} onClick={close} size="large" fullWidth sx={{ ...pill, ...drawerLinkSx }}>{item.label}</Button>)}
-          <Button component={RouterLink} to="/#location" onClick={close} size="large" fullWidth sx={{ ...pill, ...drawerLinkSx }}>الموقع</Button>
-        </Stack>
-        <Button component={RouterLink} to="/school/book" onClick={close} variant="contained" fullWidth sx={{ mt: 2, ...ctaSx }}>احجز رحلة</Button>
-        <Divider sx={{ my: 3, borderColor: dark ? night.line : colors.divider }} />
-        <Typography sx={{ textAlign: 'center', color: 'text.secondary', fontSize: '.8rem', fontWeight: 800, letterSpacing: '.22em', mb: 1.5 }}>تابعونا</Typography>
-        <SocialLinks justify="center" onNavigate={close} />
-        <Typography component="div" sx={{ textAlign: 'center', color: 'text.secondary', fontSize: '.85rem', mt: 2, lineHeight: 1.8 }}>
-          <Link href={`tel:+${venueConfig.whatsappNumber}`} dir="ltr" sx={{ color: 'inherit', textDecoration: 'none', '&:hover, &:focus-visible': { color: 'primary.main' } }}>{venueConfig.phoneDisplay}</Link>
-          <Box>{venueConfig.address}</Box>
-        </Typography>
-      </Drawer>
-    </AppBar>
-  );
+  return <AppBar position="sticky" elevation={0} className="no-print" sx={{ bgcolor: 'background.default', color: 'text.primary', borderBottom: '1px solid', borderColor: 'divider' }}>
+    <Box component="a" href="#main-content" sx={{ position: 'absolute', top: -100, p: 2, bgcolor: 'primary.main', color: 'primary.contrastText', '&:focus': { top: 8 }, zIndex: 1400 }}>انتقل إلى المحتوى</Box>
+    <Container maxWidth="xl"><Toolbar disableGutters sx={{ minHeight: { xs: 'calc(var(--mind-header-height) - 1px)', sm: 'calc(var(--mind-header-height) - 1px)', lg: 'calc(var(--mind-header-height) - 1px)' }, justifyContent: 'space-between', gap: 2 }}>
+      <Brand />
+      <Stack component="nav" aria-label="القائمة الرئيسية" direction="row" spacing={.5} sx={{ display: { xs: 'none', lg: 'flex' } }}>{nav.map(item => <Button key={item.to} component={NavLink} {...item} sx={navSx}>{item.label}</Button>)}<Button component={RouterLink} to="/#location" sx={navSx}>الموقع</Button></Stack>
+      <Button component={RouterLink} to="/school/book" variant="contained" sx={{ display: { xs: 'none', lg: 'inline-flex' } }}>احجز رحلة</Button>
+      <IconButton onClick={() => setOpen(true)} aria-label="افتح القائمة" aria-expanded={open} aria-controls={open ? 'mobile-navigation' : undefined} sx={{ display: { lg: 'none' }, color: 'text.primary', border: '1px solid', borderColor: 'divider' }}><MenuRounded /></IconButton>
+    </Toolbar></Container>
+    <Drawer anchor="right" open={open} onClose={close} PaperProps={{ sx: { width: 'min(88vw, 380px)', p: 3, bgcolor: 'background.default' } }}>
+      <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 4 }}><Brand /><IconButton onClick={close} aria-label="اغلق القائمة"><CloseRounded /></IconButton></Stack>
+      <Stack component="nav" id="mobile-navigation" aria-label="قائمة الهاتف" gap={1}>{nav.map(item => <Button key={item.to} component={NavLink} {...item} onClick={close} sx={{ ...navSx, justifyContent: 'flex-start' }}>{item.label}</Button>)}<Button component={RouterLink} to="/#location" onClick={close} sx={navSx}>الموقع</Button><Button component={RouterLink} to="/school/book" variant="contained" onClick={close}>احجز رحلة</Button></Stack>
+      <Divider sx={{ my: 3 }} /><SocialLinks justify="center" onNavigate={close} /><Typography variant="body2" color="text.secondary" sx={{ mt: 3, textAlign: 'center' }}>{venueConfig.address} · <bdi>{venueConfig.phoneDisplay}</bdi></Typography>
+    </Drawer>
+  </AppBar>;
 }

@@ -1,9 +1,5 @@
-import { night, radiusPx } from '../theme';
-
-/** Dark panel look for forms and lists on the school pages. */
+/** Shared printed-stock panel for forms, lists and permission sheets. */
 export const nightPanelSx = {
-  bgcolor: night.surface,
-  border: `1px solid ${night.line}`,
-  borderRadius: radiusPx.lg,
-  p: { xs: 2.5, md: 4 },
+  bgcolor: 'background.paper', border: '1.5px solid var(--mind-borderStrong)',
+  borderRadius: '5px 5px 12px 5px', boxShadow: 'var(--mind-shadow)', p: { xs: 2.5, md: 4 },
 } as const;

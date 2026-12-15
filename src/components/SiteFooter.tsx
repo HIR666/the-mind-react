@@ -1,9 +1,9 @@
 import { Instagram, LocationOnRounded, PhoneRounded } from '@mui/icons-material';
-import { Box, Container, Divider, Link, Stack, Typography, useTheme } from '@mui/material';
+import { Box, Container, Divider, Link, Stack, Typography } from '@mui/material';
 import type { ReactNode } from 'react';
 import { Link as RouterLink } from 'react-router-dom';
 import { venueConfig } from '../config';
-import { colors, night } from '../theme';
+import { ink as night } from '../theme/moods';
 import { LogoMark } from './LogoMark';
 import { SocialLinks } from './SocialLinks';
 
@@ -22,10 +22,9 @@ function Column({ title, children }: { title: string; children: ReactNode }) {
 }
 
 export function SiteFooter() {
-  const dark = useTheme().palette.mode === 'dark';
-  const line = dark ? night.line : colors.inkSoft;
+  const line = night.line;
   return (
-    <Box component="footer" className="no-print" sx={{ bgcolor: dark ? night.surface : colors.ink, color: dark ? night.text : colors.surface, borderTop: `1px solid ${line}`, pt: { xs: 6, md: 8 }, pb: 4 }}>
+    <Box component="footer" className="no-print" sx={{ bgcolor: 'background.paper', color: 'text.primary', borderTop: `1px solid ${line}`, pt: { xs: 6, md: 8 }, pb: 4 }}>
       <Container maxWidth="lg">
         <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: '2fr 1fr 1fr' }, gap: { xs: 5, md: 6 } }}>
           {/* Brand: glowing mark, one line about the place, round social buttons. */}
@@ -40,6 +39,9 @@ export function SiteFooter() {
 
           <Column title="روابط سريعة">
             <Link component={RouterLink} to="/" sx={linkSx}>الرئيسية</Link>
+            <Link component={RouterLink} to="/menu" sx={linkSx}>المنيو</Link>
+            <Link component={RouterLink} to="/boardgames" sx={linkSx}>ألعاب الطاولة</Link>
+            <Link component={RouterLink} to="/bowling" sx={linkSx}>بولينج</Link>
             <Link component={RouterLink} to="/school" sx={linkSx}>برنامج المدارس</Link>
             <Link component={RouterLink} to="/school/book" sx={linkSx}>احجز رحلة</Link>
             <Link component={RouterLink} to="/student" sx={linkSx}>صفحة الطلاب</Link>

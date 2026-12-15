@@ -1,9 +1,11 @@
 import axios from "axios";
 
+// Swap these lines to test against Laragon instead. An environment override takes priority.
+const defaultApiBaseUrl = 'https://rb.minders-cafe.com/api';
+// const defaultApiBaseUrl = 'http://the-mind-laravel.test/api';
+
 export const axiosClient = axios.create({
-  baseURL: import.meta.env.PROD
-    ? 'https://rb.minders-cafe.com/api'
-    : 'http://the-mind-laravel.test/api',
+  baseURL: import.meta.env.VITE_API_BASE_URL?.trim() || defaultApiBaseUrl,
   withCredentials: true,
   timeout: 60000 * 15,
   headers: { Accept: "application/json" },

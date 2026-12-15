@@ -1,7 +1,8 @@
 import { Instagram, LocationOnRounded, MenuBookRounded, WhatsApp } from '@mui/icons-material';
-import { IconButton, Stack, Tooltip, useTheme } from '@mui/material';
+import { IconButton, Stack, Tooltip } from '@mui/material';
+import { Link as RouterLink } from 'react-router-dom';
 import { venueConfig } from '../config';
-import { colors, night } from '../theme';
+import { ink as night } from '../theme/moods';
 
 const external = { target: '_blank', rel: 'noreferrer' } as const;
 
@@ -20,13 +21,12 @@ interface SocialLinksProps {
 
 /** Round social buttons (Instagram, WhatsApp, menu, map) that glow in the page accent; used in the footer and the mobile drawer. */
 export function SocialLinks({ justify = 'flex-start', onNavigate }: SocialLinksProps) {
-  const dark = useTheme().palette.mode === 'dark';
-  const line = dark ? night.line : colors.inkSoft;
+  const line = night.line;
   return (
     <Stack direction="row" spacing={1.5} sx={{ justifyContent: justify }}>
       {socials.map((s) => (
         <Tooltip key={s.label} title={s.label}>
-          <IconButton href={s.href} {...external} aria-label={s.label} onClick={onNavigate} sx={{ width: 48, height: 48, bgcolor: dark ? night.surfaceRaised : colors.inkSoft, color: 'text.primary', border: `1px solid ${line}`, transition: 'all .2s ease', '&:hover, &:focus-visible': { bgcolor: dark ? night.surfaceRaised : colors.inkSoft, color: 'primary.main', borderColor: 'primary.main', boxShadow: (t) => `0 0 16px ${t.palette.primary.main}55` } }}>
+          <IconButton {...(s.href === '/menu' ? { component: RouterLink, to: '/menu' } : { href: s.href, ...external })} aria-label={s.label} onClick={onNavigate} sx={{ width: 48, height: 48, bgcolor: 'background.paper', color: 'text.primary', border: `1px solid ${line}`, transition: 'all .2s ease', '&:hover, &:focus-visible': { bgcolor: 'background.paper', color: 'primary.main', borderColor: 'primary.main', boxShadow: 'var(--mind-glow)' } }}>
             {s.icon}
           </IconButton>
         </Tooltip>

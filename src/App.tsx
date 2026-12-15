@@ -1,6 +1,9 @@
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { PageShell } from './components/PageShell';
+import { MenuPage } from './pages/MenuPage';
 import { HomePage } from './pages/HomePage';
+import { BoardGamesPage } from './pages/BoardGamesPage';
+import { BowlingPage } from './pages/BowlingPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { SchoolBookingPage } from './pages/school/SchoolBookingPage';
 import { SchoolHomePage } from './pages/school/SchoolHomePage';
@@ -29,6 +32,9 @@ const router = createBrowserRouter([
     element: <PageShell />,
     children: [
       { path: '/', element: <HomePage /> },
+      { path: '/menu', element: <MenuPage /> },
+      { path: '/boardgames', element: <BoardGamesPage /> },
+      { path: '/bowling', element: <BowlingPage /> },
       { path: '/school', element: <SchoolHomePage /> },
       { path: '/school/program', element: <SchoolProgramPage /> },
       { path: '/school/book', element: <SchoolBookingPage /> },

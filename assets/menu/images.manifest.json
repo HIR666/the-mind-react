@@ -1,0 +1,1195 @@
+{
+  "source_url": "https://mindmenu1.netlify.app/menu",
+  "exported_at": "2026-12-15T17:43:09.705Z",
+  "image_count": 132,
+  "images": [
+    {
+      "filename": "brain.png",
+      "path": "/assets/menu/brain.png",
+      "source_url": "https://mindmenu1.netlify.app/img/brain.png",
+      "embedded_in_source": false,
+      "content_type": "image/png",
+      "bytes": 79808,
+      "sha256": "595459aef93d1badd3a7c5faffbf9c4333d13264414c77135e60b98b00e4654d"
+    },
+    {
+      "filename": "brainW.png",
+      "path": "/assets/menu/brainW.png",
+      "source_url": "https://mindmenu1.netlify.app/img/brainW.png",
+      "embedded_in_source": false,
+      "content_type": "image/png",
+      "bytes": 36681,
+      "sha256": "f7970ea3537ef3e4aff4504e04b91823b5ab2c66b812f8e2845ab42c1f2fbaeb"
+    },
+    {
+      "filename": "cup.png",
+      "path": "/assets/menu/cup.png",
+      "source_url": "https://mindmenu1.netlify.app/img/cup.png",
+      "embedded_in_source": false,
+      "content_type": "image/png",
+      "bytes": 15122,
+      "sha256": "af20d9275aa410488ec9e355bd2d81f8591eeab26680f3d671fbfc1f00057b0e"
+    },
+    {
+      "filename": "cupW.png",
+      "path": "/assets/menu/cupW.png",
+      "source_url": "https://mindmenu1.netlify.app/img/cupW.png",
+      "embedded_in_source": false,
+      "content_type": "image/png",
+      "bytes": 6190,
+      "sha256": "40a0b987bd088685a68354f7792e4f7356d5bfd4e78af003a0fcb4afab2ebeb4"
+    },
+    {
+      "filename": "fill-1.png",
+      "path": "/assets/menu/fill-1.png",
+      "source_url": null,
+      "embedded_in_source": true,
+      "content_type": "image/png",
+      "bytes": 11185,
+      "sha256": "94b32b74ffdd1091bccf46973cb9277a58cd6e007a53aa1b94c03277f8dc7ce1"
+    },
+    {
+      "filename": "fill-2.png",
+      "path": "/assets/menu/fill-2.png",
+      "source_url": null,
+      "embedded_in_source": true,
+      "content_type": "image/png",
+      "bytes": 11219,
+      "sha256": "054d397dc97fe7ca251a2e1a8a8c61e94aed6814823fa2f5471cd0f220a8a444"
+    },
+    {
+      "filename": "fill-3.png",
+      "path": "/assets/menu/fill-3.png",
+      "source_url": null,
+      "embedded_in_source": true,
+      "content_type": "image/png",
+      "bytes": 11552,
+      "sha256": "ef1cc35a22fc654615d9d05a533347c615a3403e344a6b1f489f767a9ff560af"
+    },
+    {
+      "filename": "fill-4.png",
+      "path": "/assets/menu/fill-4.png",
+      "source_url": null,
+      "embedded_in_source": true,
+      "content_type": "image/png",
+      "bytes": 11463,
+      "sha256": "c9cca6f8d27895c2da1f50464b56bd93b30a33f30496bbe2ffc0fbe262244e28"
+    },
+    {
+      "filename": "HK-BB.webp",
+      "path": "/assets/menu/HK-BB.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/HK-BB.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 12094,
+      "sha256": "cc1054b3bdae0657df5e255edec364250513621ecb9ab18070932eed6aba579e"
+    },
+    {
+      "filename": "HK-EN.webp",
+      "path": "/assets/menu/HK-EN.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/HK-EN.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 12094,
+      "sha256": "cc1054b3bdae0657df5e255edec364250513621ecb9ab18070932eed6aba579e"
+    },
+    {
+      "filename": "HK-GM.webp",
+      "path": "/assets/menu/HK-GM.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/HK-GM.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 12094,
+      "sha256": "cc1054b3bdae0657df5e255edec364250513621ecb9ab18070932eed6aba579e"
+    },
+    {
+      "filename": "HK-JM.webp",
+      "path": "/assets/menu/HK-JM.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/HK-JM.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 12094,
+      "sha256": "cc1054b3bdae0657df5e255edec364250513621ecb9ab18070932eed6aba579e"
+    },
+    {
+      "filename": "HK-LC.webp",
+      "path": "/assets/menu/HK-LC.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/HK-LC.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 12094,
+      "sha256": "cc1054b3bdae0657df5e255edec364250513621ecb9ab18070932eed6aba579e"
+    },
+    {
+      "filename": "logo.png",
+      "path": "/assets/menu/logo.png",
+      "source_url": "https://mindmenu1.netlify.app/img/logo.png",
+      "embedded_in_source": false,
+      "content_type": "image/png",
+      "bytes": 62550,
+      "sha256": "60c4111fd0f44dad9b79d7454d8a04e05e406d2df10c72d60b78417c13a473f5"
+    },
+    {
+      "filename": "logoW.png",
+      "path": "/assets/menu/logoW.png",
+      "source_url": "https://mindmenu1.netlify.app/img/logoW.png",
+      "embedded_in_source": false,
+      "content_type": "image/png",
+      "bytes": 25669,
+      "sha256": "62451aa44fe8627ec0d780c094cc6542e84b159ca7a17dcccb8602111701e056"
+    },
+    {
+      "filename": "P-001.webp",
+      "path": "/assets/menu/P-001.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-001.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 26040,
+      "sha256": "7eae2e0f08eee0fb5d68d9d20f4fa902883404c1845f1648e1869acdfce7353a"
+    },
+    {
+      "filename": "P-002.webp",
+      "path": "/assets/menu/P-002.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-002.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 22334,
+      "sha256": "726b18e7767d914e891e9d29ed64f6103f4ff685de1851814b7ac30351939375"
+    },
+    {
+      "filename": "P-003.webp",
+      "path": "/assets/menu/P-003.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-003.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 30448,
+      "sha256": "4ae648fca74c4bdb2b9e62b7cd15238b722a24c48e79e2784e4fd2c06d822d23"
+    },
+    {
+      "filename": "P-004.webp",
+      "path": "/assets/menu/P-004.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-004.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 27650,
+      "sha256": "79512e319a1f6d7e51c1c49f3557d2957f20b630e164421b8bbec6c2248727a7"
+    },
+    {
+      "filename": "P-005.webp",
+      "path": "/assets/menu/P-005.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-005.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 25566,
+      "sha256": "5c6e2edbd7d0f521cb8c5373a0beec29e016ba0607ac854b8bb19ddea2a1c5e6"
+    },
+    {
+      "filename": "P-006.webp",
+      "path": "/assets/menu/P-006.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-006.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 21984,
+      "sha256": "687d28f64c17b43893b0a975fb87528e89152e5fae333b1b7628f65c04abf075"
+    },
+    {
+      "filename": "P-008.webp",
+      "path": "/assets/menu/P-008.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-008.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 30956,
+      "sha256": "2639569a85d39ebad6f137edd4d6a235f06b0b4721a18b25d204643cf2987f8c"
+    },
+    {
+      "filename": "P-009.webp",
+      "path": "/assets/menu/P-009.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-009.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 33002,
+      "sha256": "64e0a5976f7a47341506ea9787dd5fb56f1598648fba03b3d417614587ba86c2"
+    },
+    {
+      "filename": "P-010.webp",
+      "path": "/assets/menu/P-010.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-010.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 28064,
+      "sha256": "53db51caafee742cf70655faae490220db0d6918a81488dcdf4885f3659ec61f"
+    },
+    {
+      "filename": "P-011.webp",
+      "path": "/assets/menu/P-011.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-011.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 23558,
+      "sha256": "1b05201278cdfa09b7cbc3e0bc63c0edbccd86c93d2d1a6a212cf187e5a7d606"
+    },
+    {
+      "filename": "P-012.webp",
+      "path": "/assets/menu/P-012.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-012.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 29486,
+      "sha256": "151f0c844b656d9f440d308cefa732c87e56c1626633d5b25a5a204c77b9645a"
+    },
+    {
+      "filename": "P-013.webp",
+      "path": "/assets/menu/P-013.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-013.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 33888,
+      "sha256": "8254ab857bb78301b927520768495f0c272f06a4aa153068d479a10aea3acf64"
+    },
+    {
+      "filename": "P-014.webp",
+      "path": "/assets/menu/P-014.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-014.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 20984,
+      "sha256": "b5d09af1f436749825fc900907ced92dae9d0c05e420b38d6f8b3751b5e60963"
+    },
+    {
+      "filename": "P-015.webp",
+      "path": "/assets/menu/P-015.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-015.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 20396,
+      "sha256": "03b84d3ea1f9224bfdc4027f569e66230a2a885693d85e3a3ee844470afa7cfe"
+    },
+    {
+      "filename": "P-016.webp",
+      "path": "/assets/menu/P-016.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-016.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 18302,
+      "sha256": "e9e327e667d6d3f6a44bfe4fe7886097118c197a01d4afb8587b282216a44be4"
+    },
+    {
+      "filename": "P-017.webp",
+      "path": "/assets/menu/P-017.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-017.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 18980,
+      "sha256": "baff6fa94d371458df14f592ab0d18172a303fce4026ab4d47907491413645f8"
+    },
+    {
+      "filename": "P-018.webp",
+      "path": "/assets/menu/P-018.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-018.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 21478,
+      "sha256": "2006226466f5e6b159c85b4e914f2714b3aaf4adb3eaae65f0e6af17d4328403"
+    },
+    {
+      "filename": "P-019.webp",
+      "path": "/assets/menu/P-019.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-019.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 24320,
+      "sha256": "0b45e518d1393e8eb3968a86c987f3f10a6c125db1e66f1570c135843cb9999e"
+    },
+    {
+      "filename": "P-020.webp",
+      "path": "/assets/menu/P-020.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-020.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 24662,
+      "sha256": "a51f425e4eadfbedd72be06144e6c382afd1e240581320a1539a96a595ae34f5"
+    },
+    {
+      "filename": "P-021.webp",
+      "path": "/assets/menu/P-021.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-021.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 23524,
+      "sha256": "83b51b562c42e08f8145a1f05567a2c24b5880fbe74d61c5b698f44b91980b6a"
+    },
+    {
+      "filename": "P-022.webp",
+      "path": "/assets/menu/P-022.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-022.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 24546,
+      "sha256": "d9fb900b8b976a5d60825e3df72eb0c8369ab3092c3dcb59243a2ff6abfdc674"
+    },
+    {
+      "filename": "P-023.webp",
+      "path": "/assets/menu/P-023.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-023.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 23020,
+      "sha256": "90296505eccf16660dae012d93decd1a0f5948c01192ea8a00b881ce4cbfbbaa"
+    },
+    {
+      "filename": "P-024.webp",
+      "path": "/assets/menu/P-024.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-024.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 24958,
+      "sha256": "7c8e527bd9c09805361c2d4eac57a3ee068f6ceeb0c07149a72493980b3ddb19"
+    },
+    {
+      "filename": "P-025.webp",
+      "path": "/assets/menu/P-025.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-025.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 21166,
+      "sha256": "45d03d7251b76bf20de74062ea5d1cf5eec4ac1e372a2bfd07610f143acdc736"
+    },
+    {
+      "filename": "P-026.webp",
+      "path": "/assets/menu/P-026.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-026.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 19894,
+      "sha256": "f19ca33e2d131037797bbf88613f6a296db2a61d75a6ed0e4cc0843a8be4ecf6"
+    },
+    {
+      "filename": "P-027.webp",
+      "path": "/assets/menu/P-027.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-027.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 31598,
+      "sha256": "c4b5127565757b5fb561b0947f8ceaedb25bb37b358b863810443ac4ebd47b61"
+    },
+    {
+      "filename": "P-028.webp",
+      "path": "/assets/menu/P-028.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-028.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 28270,
+      "sha256": "42cd08f339da6f08d6f5f20570195d6970fca2c59d392d70b3746f503a5e995f"
+    },
+    {
+      "filename": "P-029.webp",
+      "path": "/assets/menu/P-029.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-029.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 27288,
+      "sha256": "770560a5d8442f644cd17d0800180d8141aa35195bf07e57daf08da33aaf7c30"
+    },
+    {
+      "filename": "P-030.webp",
+      "path": "/assets/menu/P-030.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-030.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 29426,
+      "sha256": "96ea152f223618b3645d1a836db5da0f1bcf62140ad98b38f73453aca33b4e82"
+    },
+    {
+      "filename": "P-031.webp",
+      "path": "/assets/menu/P-031.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-031.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 26084,
+      "sha256": "10b4c545cd2cc844a5532b3a8886385c556b25b387194a28e617703b2dc13061"
+    },
+    {
+      "filename": "P-032.webp",
+      "path": "/assets/menu/P-032.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-032.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 22064,
+      "sha256": "001e318a985b8c8e5930afe20fcc37aee23733becf766f71d25942b4b7cc1337"
+    },
+    {
+      "filename": "P-033.webp",
+      "path": "/assets/menu/P-033.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-033.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 27944,
+      "sha256": "67a781b56a5631b2ba05b4bfc12a3b048184998f3bcc6f62a60bad609e5bf401"
+    },
+    {
+      "filename": "P-034.webp",
+      "path": "/assets/menu/P-034.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-034.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 19762,
+      "sha256": "4563c4ea1aaac3febd0b2d76b7d168911aa1c4805100f263802544eec1d09663"
+    },
+    {
+      "filename": "P-035.webp",
+      "path": "/assets/menu/P-035.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-035.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 16642,
+      "sha256": "d5c1d26c3fad35915858362ffeba560b0b4cbb45bb4be9124b1b356fff406958"
+    },
+    {
+      "filename": "P-036.webp",
+      "path": "/assets/menu/P-036.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-036.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 19184,
+      "sha256": "a69b9f9f36a79db42d180a9101e76bf9d302058adc69c5c777842637dc74f4cb"
+    },
+    {
+      "filename": "P-037.webp",
+      "path": "/assets/menu/P-037.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-037.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 17292,
+      "sha256": "5f674dad9178d4bca661e2a7b955f4ef8e09eed2c0f6a7a426d1e02b0b7459c1"
+    },
+    {
+      "filename": "P-038.webp",
+      "path": "/assets/menu/P-038.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-038.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 31388,
+      "sha256": "79118b05107716bcd4483dd3d2d43daaa9731b8ac64974d9b89dec8a10f99e7a"
+    },
+    {
+      "filename": "P-039.webp",
+      "path": "/assets/menu/P-039.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-039.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 32440,
+      "sha256": "3aaeb3db6604e8b17019e51cfd81eed7c8113179b7fba79131eb3d0ee5c603b4"
+    },
+    {
+      "filename": "P-040.webp",
+      "path": "/assets/menu/P-040.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-040.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 20996,
+      "sha256": "3c0baf57255f3d3d45a4f576d2ce9eb825ef40d61ac11cbc09ef3b04bf78d6db"
+    },
+    {
+      "filename": "P-041.webp",
+      "path": "/assets/menu/P-041.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-041.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 20194,
+      "sha256": "d78b00bb9c8707febf1180ba54037e2ea5659247a4844e48afc9f93330789458"
+    },
+    {
+      "filename": "P-042.webp",
+      "path": "/assets/menu/P-042.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-042.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 20282,
+      "sha256": "900a63a2c485f2c5071a9bcaeef39b693a6911ee598605b4218e209d5ecba617"
+    },
+    {
+      "filename": "P-043.webp",
+      "path": "/assets/menu/P-043.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-043.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 19866,
+      "sha256": "689a3228825f42ce018dabe1e5721779c130bd2ae9f3885a514802ece1047e83"
+    },
+    {
+      "filename": "P-044.webp",
+      "path": "/assets/menu/P-044.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-044.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 21322,
+      "sha256": "c06158e2c60a488a706bcbd37173464286c198fb6cda5650ea51f6b10ed48e65"
+    },
+    {
+      "filename": "P-045.webp",
+      "path": "/assets/menu/P-045.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-045.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 15336,
+      "sha256": "df6bc2f0b7c8435af578e99798b317df3ce2d5d0f28a41821248a2772579bf0e"
+    },
+    {
+      "filename": "P-046.webp",
+      "path": "/assets/menu/P-046.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-046.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 15222,
+      "sha256": "2449434de78acf724b1d94b6689ec0990860d237c95b8dc7f716452d3c999910"
+    },
+    {
+      "filename": "P-047.webp",
+      "path": "/assets/menu/P-047.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-047.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 15422,
+      "sha256": "6241d758a0267ee3cb199349b55cfd95d3fc034b5559853411b7b908a8a878a8"
+    },
+    {
+      "filename": "P-048.webp",
+      "path": "/assets/menu/P-048.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-048.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 15776,
+      "sha256": "22d79556a0f30cff2346110f1b285386408f9851d8a73afef26cbaa32746dd66"
+    },
+    {
+      "filename": "P-049.webp",
+      "path": "/assets/menu/P-049.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-049.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 14734,
+      "sha256": "8b78d3f53c716cb6429df56f420851e7ec52b092c8abfde262a7acec1c8392a1"
+    },
+    {
+      "filename": "P-050.webp",
+      "path": "/assets/menu/P-050.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-050.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 13898,
+      "sha256": "5e9acf58f87e2cda5e0b2a37dcc539df08889671dba2e4ecb5f64b6997d9436e"
+    },
+    {
+      "filename": "P-051.webp",
+      "path": "/assets/menu/P-051.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-051.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 12962,
+      "sha256": "15e986acbcafe3271bd11fe03ccfd1c9443837db89e92e8044a617caa3a1a62f"
+    },
+    {
+      "filename": "P-052.webp",
+      "path": "/assets/menu/P-052.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-052.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 15908,
+      "sha256": "f8a20a621c51d4b7172d18d59cbec4a33d269d2048b49f7a43361146aac2aa01"
+    },
+    {
+      "filename": "P-053.webp",
+      "path": "/assets/menu/P-053.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-053.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 14990,
+      "sha256": "323ef8ea88f7109976c53d3be8aaa328fd7c6d4887d83e4f0ad7bff68d4cc152"
+    },
+    {
+      "filename": "P-054.webp",
+      "path": "/assets/menu/P-054.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-054.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 12606,
+      "sha256": "e402568688b1fec80130fb93b3c8432d48706cfee96e852777d7d6158a0ce909"
+    },
+    {
+      "filename": "P-055.webp",
+      "path": "/assets/menu/P-055.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-055.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 15632,
+      "sha256": "3ad69de975fb7202a24004b2b05c28128485f57018370c8e63ee3ad3722b099f"
+    },
+    {
+      "filename": "P-056.webp",
+      "path": "/assets/menu/P-056.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-056.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 16166,
+      "sha256": "b77f2c89b08fc6a5ddde07dbbcba6a149b26805a2761081f1b2bd592f9d576a0"
+    },
+    {
+      "filename": "P-057.webp",
+      "path": "/assets/menu/P-057.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-057.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 14474,
+      "sha256": "fcad20ecfaced2cced21f83217e1e5bbede024e12ef896d3f37a65e2cf9577c5"
+    },
+    {
+      "filename": "P-058.webp",
+      "path": "/assets/menu/P-058.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-058.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 15002,
+      "sha256": "7094fa90affa6cb169e93dc4e2e2670e4a970feba07a21b5fb125ee0a510a0be"
+    },
+    {
+      "filename": "P-059.webp",
+      "path": "/assets/menu/P-059.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-059.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 14574,
+      "sha256": "17fd9f607854f3e2902b8f023485093125ad96b80999e66b71bc62176a94c31f"
+    },
+    {
+      "filename": "P-060.webp",
+      "path": "/assets/menu/P-060.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-060.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 14076,
+      "sha256": "33f02c7f4603f5694eb97deffff4b80307d943a758201d737ee1e5efcb089250"
+    },
+    {
+      "filename": "P-061.webp",
+      "path": "/assets/menu/P-061.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-061.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 13126,
+      "sha256": "3119e08feb81ac34747fd81df4173022f7dce1bf36856a22b54369d0d9f425b6"
+    },
+    {
+      "filename": "P-062.webp",
+      "path": "/assets/menu/P-062.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-062.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 10748,
+      "sha256": "025e645821ddd6130f454cb5b686661cf23d1b066bf93b664836cb54bb7bea19"
+    },
+    {
+      "filename": "P-063.webp",
+      "path": "/assets/menu/P-063.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-063.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 11736,
+      "sha256": "6525c1dca3382590760bc73bb56747c8c472ff9ca8dcabe4318491704fc2dccd"
+    },
+    {
+      "filename": "P-064.webp",
+      "path": "/assets/menu/P-064.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-064.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 10676,
+      "sha256": "833cfd729c0133ec6ca7d6c1451abd1ba56a456afe68b1d76874cce9593a05a0"
+    },
+    {
+      "filename": "P-065.webp",
+      "path": "/assets/menu/P-065.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-065.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 15774,
+      "sha256": "b58fe54caff5c7179e940b6e324582459682d44d35752744fa38332246111cbd"
+    },
+    {
+      "filename": "P-066.webp",
+      "path": "/assets/menu/P-066.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-066.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 11644,
+      "sha256": "e04335cbd0b5f1fb1b5a16ea01219dd938b8c0a318d60022aaa64135a884fada"
+    },
+    {
+      "filename": "P-067.webp",
+      "path": "/assets/menu/P-067.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-067.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 12626,
+      "sha256": "56e7d3fe5c54a029cac7fb617ae0fa4c7e76367b89a506c6b7bcc3f491e1142d"
+    },
+    {
+      "filename": "P-068.webp",
+      "path": "/assets/menu/P-068.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-068.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 11436,
+      "sha256": "5ac1f556f5ccbc7095e78c2b1a4a1117843b0f12b88dcc6d09ef1c6fbe03e582"
+    },
+    {
+      "filename": "P-069.webp",
+      "path": "/assets/menu/P-069.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-069.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 10804,
+      "sha256": "def4e3a48f15d4db1997c77a356a7c63314761cec30cedcf07e4c8353f2d9fe2"
+    },
+    {
+      "filename": "P-070.webp",
+      "path": "/assets/menu/P-070.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-070.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 12208,
+      "sha256": "f89e7c0e0b916352dbc660feec1374ddc55285d0873bf63aa189d2a86f39c580"
+    },
+    {
+      "filename": "P-071.webp",
+      "path": "/assets/menu/P-071.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-071.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 14076,
+      "sha256": "33f02c7f4603f5694eb97deffff4b80307d943a758201d737ee1e5efcb089250"
+    },
+    {
+      "filename": "P-072.webp",
+      "path": "/assets/menu/P-072.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-072.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 11592,
+      "sha256": "76e937094b371f115e57780f7b66bbdf1620ffca388d6f03f8ae31ddd2425982"
+    },
+    {
+      "filename": "P-073.webp",
+      "path": "/assets/menu/P-073.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-073.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 13578,
+      "sha256": "072d634c4812b88ed8097f56491b2a5a46e2b1a04c41c7c7608adf20894e6acc"
+    },
+    {
+      "filename": "P-074.webp",
+      "path": "/assets/menu/P-074.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-074.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 12972,
+      "sha256": "76f098098b7b8e7d0aba1f3824ba9fc53e34f25fa75ef686793e01f96c438937"
+    },
+    {
+      "filename": "P-075.webp",
+      "path": "/assets/menu/P-075.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-075.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 12006,
+      "sha256": "034c53d479074e2cb02e457394948d1e226ba526c53e71117c9a08faad62ce4a"
+    },
+    {
+      "filename": "P-076.webp",
+      "path": "/assets/menu/P-076.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-076.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 13120,
+      "sha256": "34b8db559d35f4e526028c414217e676cde4712971cdc07f79bbc802db800a50"
+    },
+    {
+      "filename": "P-077.webp",
+      "path": "/assets/menu/P-077.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-077.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 13390,
+      "sha256": "be65090022f431d0b9da77e1fe0a999b07d278fc5fb0e9b6d3ca7e4cebd8b0b6"
+    },
+    {
+      "filename": "P-078.webp",
+      "path": "/assets/menu/P-078.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-078.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 14748,
+      "sha256": "816dde730fe4f5ffb67f71e7afb80329d93d9a86cd714a934ba30566a78b1690"
+    },
+    {
+      "filename": "P-079.webp",
+      "path": "/assets/menu/P-079.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-079.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 13878,
+      "sha256": "00f1502877c2b9768f8a73e81b2311a4803e1831c6247d6c806437a782d0f7c5"
+    },
+    {
+      "filename": "P-080.webp",
+      "path": "/assets/menu/P-080.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-080.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 12464,
+      "sha256": "701e65bd1a5cf7083bd0b3a0029d8847ca107b95489f03e631c9decd4bea4706"
+    },
+    {
+      "filename": "P-081.webp",
+      "path": "/assets/menu/P-081.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-081.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 15002,
+      "sha256": "78bf2c50631469489faa42ccc24788338a552c228eb26587a7bb2a32f2a86e1b"
+    },
+    {
+      "filename": "P-082.webp",
+      "path": "/assets/menu/P-082.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-082.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 17722,
+      "sha256": "a33c8d86deb0b27766a1c43d4c4bd9f3064dbb337effd959ae9da939efa554e2"
+    },
+    {
+      "filename": "P-083.webp",
+      "path": "/assets/menu/P-083.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-083.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 17194,
+      "sha256": "8168411d5c41845c18f289691c6a3829d588daf24a9359ef0c2987d9bdf3a87e"
+    },
+    {
+      "filename": "P-084.webp",
+      "path": "/assets/menu/P-084.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-084.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 16848,
+      "sha256": "44945c750c9f3c7e12f467a8cb1c5349511612cd391092536fba29e4689bbafd"
+    },
+    {
+      "filename": "P-085.webp",
+      "path": "/assets/menu/P-085.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-085.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 17444,
+      "sha256": "857ef0f29252bb14931ff8e9a5cba73584d56b39092a7b0914517eca425263d9"
+    },
+    {
+      "filename": "P-087.webp",
+      "path": "/assets/menu/P-087.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-087.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 22802,
+      "sha256": "f76f5a76b27299e650a7e2fd99ff9c79a4676c4becbc7399542c3b27bc55107c"
+    },
+    {
+      "filename": "P-088.webp",
+      "path": "/assets/menu/P-088.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-088.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 22168,
+      "sha256": "93703fd5a2b956d2c3fe977b48ed08374781cc66059b8779766e25e6408313f1"
+    },
+    {
+      "filename": "P-089.webp",
+      "path": "/assets/menu/P-089.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-089.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 34156,
+      "sha256": "9f8da7ca3fecc5144941f0191023ec9823004bd97911774bc048a6e4db834701"
+    },
+    {
+      "filename": "P-090.webp",
+      "path": "/assets/menu/P-090.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-090.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 22484,
+      "sha256": "af6165663923b1d2aab99d9859f9088d59ed6ad74d652933b4339396f7fb2306"
+    },
+    {
+      "filename": "P-091.webp",
+      "path": "/assets/menu/P-091.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-091.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 26916,
+      "sha256": "5a1a3444f15db8ca4a2a54e61b464db36b8939ee1e23dbbef4c95d2fa534f29f"
+    },
+    {
+      "filename": "P-093.webp",
+      "path": "/assets/menu/P-093.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-093.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 16210,
+      "sha256": "97f06b871871f9a37c94bd8a97aa5becade674b5327a27239b7c008cba3232e7"
+    },
+    {
+      "filename": "P-094.webp",
+      "path": "/assets/menu/P-094.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-094.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 16430,
+      "sha256": "0074c3d6ea1cff3d16fb8b148b5482c309f7bcb56f22037cc3b749d33abc96db"
+    },
+    {
+      "filename": "P-095.webp",
+      "path": "/assets/menu/P-095.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-095.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 17392,
+      "sha256": "67624bb40da76c6ccc079328a91584ced46ed9630618b8343d510e06858c898a"
+    },
+    {
+      "filename": "P-096.webp",
+      "path": "/assets/menu/P-096.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-096.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 12188,
+      "sha256": "26eb341857ea3100731f27c1c0b1c620df3fcdeba299b73033e6d05b175f7852"
+    },
+    {
+      "filename": "P-097.webp",
+      "path": "/assets/menu/P-097.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-097.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 17486,
+      "sha256": "7f7d651d8854219035c5b76d5421668d534b5077599ffb694ffd60a6e5781ba2"
+    },
+    {
+      "filename": "P-098.webp",
+      "path": "/assets/menu/P-098.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-098.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 10348,
+      "sha256": "968f5d7681cfb2e8fae51180f951dcd40e310522be29bc46b4f1ec7de7847e49"
+    },
+    {
+      "filename": "P-101.webp",
+      "path": "/assets/menu/P-101.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-101.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 33806,
+      "sha256": "8c0c1ea1d817b877bbd9693cc23f0d50bec39f0ebebb197ad0e7d7a01f850db4"
+    },
+    {
+      "filename": "P-102.webp",
+      "path": "/assets/menu/P-102.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-102.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 31214,
+      "sha256": "3c5b22c6bb701d0f13fb5689ddd14c926a98b4576cc044c14c4bd8ddac765f90"
+    },
+    {
+      "filename": "P-103.webp",
+      "path": "/assets/menu/P-103.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-103.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 30046,
+      "sha256": "86be7befed1cf45d415eda75d1b2a2c0ff2347718e5382f79f80b900cb21fbed"
+    },
+    {
+      "filename": "P-104.webp",
+      "path": "/assets/menu/P-104.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-104.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 24992,
+      "sha256": "b3c9e82307a2f7098e37faea9c02a6656cd310e768fa42c86a8abee806df4076"
+    },
+    {
+      "filename": "P-105.webp",
+      "path": "/assets/menu/P-105.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-105.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 31598,
+      "sha256": "c4b5127565757b5fb561b0947f8ceaedb25bb37b358b863810443ac4ebd47b61"
+    },
+    {
+      "filename": "P-108.webp",
+      "path": "/assets/menu/P-108.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-108.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 19140,
+      "sha256": "bc297cf9e3ae18bade78929ce29c0a97cf85f26443d0e9f7cd3a296b714cac58"
+    },
+    {
+      "filename": "P-112.webp",
+      "path": "/assets/menu/P-112.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-112.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 12094,
+      "sha256": "cc1054b3bdae0657df5e255edec364250513621ecb9ab18070932eed6aba579e"
+    },
+    {
+      "filename": "P-113.webp",
+      "path": "/assets/menu/P-113.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-113.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 12094,
+      "sha256": "cc1054b3bdae0657df5e255edec364250513621ecb9ab18070932eed6aba579e"
+    },
+    {
+      "filename": "P-114.webp",
+      "path": "/assets/menu/P-114.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-114.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 12094,
+      "sha256": "cc1054b3bdae0657df5e255edec364250513621ecb9ab18070932eed6aba579e"
+    },
+    {
+      "filename": "P-115.webp",
+      "path": "/assets/menu/P-115.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-115.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 12094,
+      "sha256": "cc1054b3bdae0657df5e255edec364250513621ecb9ab18070932eed6aba579e"
+    },
+    {
+      "filename": "P-116.webp",
+      "path": "/assets/menu/P-116.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-116.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 12094,
+      "sha256": "cc1054b3bdae0657df5e255edec364250513621ecb9ab18070932eed6aba579e"
+    },
+    {
+      "filename": "P-117.webp",
+      "path": "/assets/menu/P-117.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-117.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 12094,
+      "sha256": "cc1054b3bdae0657df5e255edec364250513621ecb9ab18070932eed6aba579e"
+    },
+    {
+      "filename": "P-118.webp",
+      "path": "/assets/menu/P-118.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-118.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 12094,
+      "sha256": "cc1054b3bdae0657df5e255edec364250513621ecb9ab18070932eed6aba579e"
+    },
+    {
+      "filename": "P-119.webp",
+      "path": "/assets/menu/P-119.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-119.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 12094,
+      "sha256": "cc1054b3bdae0657df5e255edec364250513621ecb9ab18070932eed6aba579e"
+    },
+    {
+      "filename": "P-123.webp",
+      "path": "/assets/menu/P-123.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-123.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 30358,
+      "sha256": "b9f269b281fc43d9835962f6fdb6623e376e4677fcab535caa9d8df697ec959a"
+    },
+    {
+      "filename": "P-129.webp",
+      "path": "/assets/menu/P-129.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-129.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 16680,
+      "sha256": "491b4e02de7a2f7556d24c71bd87ab724511888920d5673d1e2a163966115282"
+    },
+    {
+      "filename": "P-130.webp",
+      "path": "/assets/menu/P-130.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-130.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 16112,
+      "sha256": "b7c9398a8174e2de5520b1a0fbdac4157049870797188c7e4fcf63fe4623fa62"
+    },
+    {
+      "filename": "P-131.webp",
+      "path": "/assets/menu/P-131.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-131.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 16686,
+      "sha256": "867dc07847befb615fce6264e5eaa94b30ffa5a9d70b17d15d73a052ca8896c0"
+    },
+    {
+      "filename": "P-132.webp",
+      "path": "/assets/menu/P-132.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-132.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 15546,
+      "sha256": "a125a0574fd3e5b0c115e4dbb887d1927105475f3ae074be8d51f0036779a2cb"
+    },
+    {
+      "filename": "P-133.webp",
+      "path": "/assets/menu/P-133.webp",
+      "source_url": "https://mindmenu1.netlify.app/img/P-133.webp",
+      "embedded_in_source": false,
+      "content_type": "image/webp",
+      "bytes": 16036,
+      "sha256": "cd2ff286355080efaa33871e7b28e6ca1930ba0d8601ca83c658f206930ff487"
+    },
+    {
+      "filename": "patB.png",
+      "path": "/assets/menu/patB.png",
+      "source_url": "https://mindmenu1.netlify.app/img/patB.png",
+      "embedded_in_source": false,
+      "content_type": "image/png",
+      "bytes": 25503,
+      "sha256": "2a7ac798daa52c83bb0e831b9c122530fe576e9786d4c5f5d9c226a2d4e82839"
+    },
+    {
+      "filename": "patW.png",
+      "path": "/assets/menu/patW.png",
+      "source_url": "https://mindmenu1.netlify.app/img/patW.png",
+      "embedded_in_source": false,
+      "content_type": "image/png",
+      "bytes": 13660,
+      "sha256": "5933a3fc08f2b33fd10b3daed225572a5c65f288917d043d56becee03795c3a1"
+    }
+  ]
+}

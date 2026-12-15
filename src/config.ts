@@ -10,7 +10,7 @@ export const venueConfig = {
   social: {
     instagram: 'https://www.instagram.com/themind_iraq/',
     instagramHandle: '@themind_iraq',
-    menu: 'https://mindmenu1.netlify.app/menu',
+    menu: '/menu',
   },
   school: {
     pricePerStudent: 15_000,

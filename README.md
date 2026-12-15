@@ -11,10 +11,15 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5180` for the public site. Admin routes automatically redirect locally to `http://the-mind-laravel.test:5180/admin/login` so the browser can send the API session cookie. Run Laragon with the Laravel project available at
-`http://the-mind-laravel.test` (PHP 8.4 and MySQL database `the-mind`). Vite proxies
-`/api` to that host, so authenticated requests use same-origin cookies. Restart
-Vite after changing proxy or environment settings.
+Open `http://localhost:5180` for the public site. Development uses the production
+API by default, including the public menu. To use Laragon, swap the commented URL
+lines in `src/services/axiosClient.ts` or set
+`VITE_API_BASE_URL=http://the-mind-laravel.test/api` in `.env.local`. Restart Vite
+after changing environment files. With the Laragon URL selected, admin routes
+redirect to `http://the-mind-laravel.test:5180/admin/login` for local cookie
+authentication. Run Laragon at `http://the-mind-laravel.test` (PHP 8.4, MySQL
+database `the-mind`). The optional relative `/api` override uses Vite's local
+Laragon proxy; it does not select the production API.
 
 The school booking form always posts to the backend. On success it shows a receipt
 and booking reference. It displays Laravel field errors and never opens WhatsApp.
@@ -46,7 +51,15 @@ the new React workspace is on the frontend origin at `/admin/`.
 
 All application requests use `src/services/axiosClient.ts`. The client unwraps
 successful response bodies and dispatches the existing `tdelta:api-response` event.
-The client automatically uses `https://rb.minders-cafe.com/api` in production builds and `http://the-mind-laravel.test/api` during local development. The local admin frontend uses the same hostname on port 5180; Laravel CORS must allow `http://the-mind-laravel.test:5180`. `src/services/admin.ts` owns session bootstrap, login/logout,
+The client uses `https://rb.minders-cafe.com/api` in both development and production.
+`VITE_API_BASE_URL` overrides the selected URL at Vite startup/build time, including
+in production builds. Leave it unset to switch between the production and local
+URL lines by commenting them in `src/services/axiosClient.ts`. Public menu and
+booking requests explicitly omit credentials. Staff authentication uses the
+configured backend's session policy; use the deployed frontend for production
+staff sessions. With Laragon selected, the local admin frontend uses the same
+hostname on port 5180 and Laravel CORS must allow
+`http://the-mind-laravel.test:5180`. `src/services/admin.ts` owns session bootstrap, login/logout,
 booking queries, updates and CSV export. Authentication uses Laravel HTTP-only
 session cookies and CSRF tokens kept in memory. No login token/password is stored
 in localStorage or sessionStorage. Login is rate-limited server-side, and all

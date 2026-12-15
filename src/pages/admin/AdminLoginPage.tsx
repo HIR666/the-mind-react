@@ -4,7 +4,7 @@ import { ArrowForwardRounded, LockOutlined, VisibilityOffOutlined, VisibilityOut
 import { Navigate, Link, useLocation, useNavigate } from 'react-router-dom';
 import { isAxiosError } from 'axios';
 import { LogoMark } from '../../components/LogoMark';
-import { night } from '../../theme';
+import { ink as night } from '../../theme/moods';
 import { useAdmin } from './AdminContext';
 import { LanguageSwitcher } from './AdminLayout';
 
@@ -28,10 +28,10 @@ export function AdminLoginPage() {
     <Stack direction="row" justifyContent="space-between" alignItems="center"><Stack direction="row" spacing={1.5} alignItems="center" component={Link} to="/" sx={{ textDecoration: 'none', color: 'text.primary' }}><LogoMark sx={{ width: 50 }} /><Typography fontWeight={800}>The Mind.</Typography></Stack><LanguageSwitcher /></Stack>
     <Box sx={{ width: '100%', maxWidth: 1100, mx: 'auto', flex: 1, display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, alignItems: 'center', gap: { xs: 3, md: 10 }, py: 6 }}>
       <Box sx={{ display: { xs: 'none', md: 'block' } }}><Typography color="primary" fontSize={12} fontWeight={800} sx={{ letterSpacing: 2, mb: 3 }}>{t('workspace')}</Typography><Typography component="h1" variant="h3" sx={{ lineHeight: 1.4, maxWidth: 500 }}>{t('loginIntro')}</Typography><Typography color="text.secondary" sx={{ mt: 3, maxWidth: 420 }}>{t('loginBody')}</Typography>
-        <Box sx={{ mt: 5, p: 3, borderRadius: '20px', border: `1px solid ${night.line}`, background: `linear-gradient(135deg, ${night.neonDeep}66, ${night.surface})`, maxWidth: 380 }}><CalendarMonthRounded sx={{ color: 'primary.main', fontSize: 36 }} /><Typography sx={{ mt: 2, fontWeight: 700 }}>{t('introChip')}</Typography><Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 2, color: 'text.secondary' }}><CheckCircleOutlineRounded sx={{ fontSize: 16, color: 'primary.main' }} /><Typography variant="body2">{t('loginSubtitle')}</Typography></Stack></Box>
+        <Box sx={{ mt: 5, p: 3, borderRadius: '5px 5px 12px 5px', border: `1px solid ${night.line}`, background: `linear-gradient(135deg, color-mix(in srgb, ${night.neonDeep} 40%, transparent), ${night.surface})`, maxWidth: 380 }}><CalendarMonthRounded sx={{ color: 'primary.main', fontSize: 36 }} /><Typography sx={{ mt: 2, fontWeight: 700 }}>{t('introChip')}</Typography><Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 2, color: 'text.secondary' }}><CheckCircleOutlineRounded sx={{ fontSize: 16, color: 'primary.main' }} /><Typography variant="body2">{t('loginSubtitle')}</Typography></Stack></Box>
       </Box>
-      <Box component="form" onSubmit={submit} sx={{ p: { xs: 3, sm: 5 }, bgcolor: 'background.paper', border: `1px solid ${night.line}`, borderRadius: '24px', width: '100%', maxWidth: 480, mx: 'auto', boxShadow: night.cardShadow }}>
-        <Box sx={{ width: 48, height: 48, borderRadius: '14px', bgcolor: night.neonTint, color: 'primary.main', display: 'grid', placeItems: 'center', mb: 3 }}><LockOutlined /></Box>
+      <Box component="form" onSubmit={submit} sx={{ p: { xs: 3, sm: 5 }, bgcolor: 'background.paper', border: `1px solid ${night.line}`, borderRadius: '5px 5px 12px 5px', width: '100%', maxWidth: 480, mx: 'auto', boxShadow: night.cardShadow }}>
+        <Box sx={{ width: 48, height: 48, borderRadius: '5px 5px 12px 5px', bgcolor: night.neonTint, color: 'primary.main', display: 'grid', placeItems: 'center', mb: 3 }}><LockOutlined /></Box>
         <Typography component="h1" variant="h4">{t('loginTitle')}</Typography><Typography color="text.secondary" variant="body2" sx={{ mt: 1, mb: 4 }}>{t('loginSubtitle')}</Typography>
         {error && <Alert severity="error" sx={{ mb: 3 }}>{t(error as 'invalidLogin' | 'rateLimited' | 'connectionError')}</Alert>}
         <Stack spacing={3}><TextField label={t('email')} type="email" autoComplete="username" name="email" required value={email} onChange={event => setEmail(event.target.value)} slotProps={{ inputLabel: { shrink: true }, htmlInput: { dir: 'ltr' } }} placeholder="you@themind.com" />

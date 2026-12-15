@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Isolated test harness"></head>
+<body><div id="root"></div><script type="module">
+// Development-only browser harness. The production entry never imports this file.
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import { createMemoryRouter, RouterProvider } from 'react-router-dom';
+import { AppThemeProvider } from '/src/theme/AppThemeProvider';
+import { PageShell } from '/src/components/PageShell';
+import { MenuPage } from '/src/pages/MenuPage';
+import { axiosClient } from '/src/services/axiosClient';
+import { menuFixture } from '/tests/fixtures/menu';
+import '@fontsource/almarai/400.css';
+import '@fontsource/almarai/700.css';
+import '@fontsource/almarai/800.css';
+import '@fontsource/baloo-bhaijaan-2/arabic-800.css';
+let calls = 0;
+const mode = new URLSearchParams(location.search).get('mode');
+axiosClient.defaults.adapter = async config => {
+  calls++;
+  if (config.url !== '/menu' || config.withCredentials !== false) throw new Error('Invalid public menu request');
+  await new Promise(resolve => setTimeout(resolve, mode === 'loading' ? 8000 : 150));
+  if (mode === 'error' || (mode === 'retry' && calls === 1)) throw new Error('Test request failure');
+  const data = mode === 'empty' ? { data: [], meta: { currency: 'IQD', category_count: 0, item_count: 0 } } : mode === 'invalid' ? { data: null } : menuFixture;
+  return { data, status: 200, statusText: 'OK', headers: {}, config };
+};
+const router = createMemoryRouter([{ element: React.createElement(PageShell), children: [{ path: '/menu', element: React.createElement(MenuPage) }] }], { initialEntries: ['/menu'] });
+createRoot(document.getElementById('root')).render(React.createElement(AppThemeProvider, null, React.createElement(RouterProvider, { router })));
+</script></body></html>

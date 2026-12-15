@@ -3,7 +3,7 @@ import { Alert, Box, Button, Chip, CircularProgress, Dialog, DialogActions, Dial
 import { CloseRounded, CheckRounded, EventAvailableRounded } from '@mui/icons-material';
 import { isAxiosError } from 'axios';
 import { updateBooking, type Booking, type BookingStatus } from '../../services/admin';
-import { night } from '../../theme';
+import { ink as night } from '../../theme/moods';
 import { useAdmin } from './AdminContext';
 import type { MessageKey } from './translations';
 

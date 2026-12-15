@@ -1,10 +1,12 @@
+import { MoodScope } from '../../components/Mind';
 import { ExpandMoreRounded, WhatsApp } from '@mui/icons-material';
 import { Accordion, AccordionDetails, AccordionSummary, Box, Button, Chip, Container, Stack, Typography } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
 import { CTAButton, NeonEyebrow, NightCard, NightSectionTitle } from '../../components';
 import { schoolContent } from '../../content/school';
 import { formatIqd, venueConfig } from '../../config';
-import { night, radiusPx } from '../../theme';
+import { radiusPx } from '../../theme';
+import { ink as night } from '../../theme/moods';
 import lanes from '../../assets/venue/lanes.png';
 
 const { night: copy } = schoolContent;
@@ -15,13 +17,13 @@ export function SchoolHomePage() {
   return (
     <>
       {/* Hero: full-width photo card with the text laid over a dark gradient. */}
-      <Container maxWidth="lg" sx={{ pt: { xs: 2, md: 3 } }}>
+      <MoodScope mood="bowling"><Container maxWidth="lg" sx={{ pt: { xs: 2, md: 3 } }}>
         <Box sx={{ position: 'relative', overflow: 'hidden', borderRadius: radiusPx.lg, border: `1px solid ${night.line}`, minHeight: { xs: 540, md: 520 }, display: 'flex', alignItems: 'flex-end' }}>
           <Box component="img" src={lanes} alt="ممرات البولينج في ذا مايند" sx={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
-          <Box aria-hidden sx={{ position: 'absolute', inset: 0, background: `linear-gradient(180deg, ${night.bg}1A 0%, ${night.bg}99 45%, ${night.bg}F2 100%), linear-gradient(270deg, #1B124799 0%, transparent 60%)` }} />
+          <Box aria-hidden sx={{ position: 'absolute', inset: 0, background: `linear-gradient(180deg, color-mix(in srgb, ${night.bg} 10%, transparent) 0%, color-mix(in srgb, ${night.bg} 60%, transparent) 45%, color-mix(in srgb, ${night.bg} 95%, transparent) 100%), linear-gradient(270deg, #1B124799 0%, transparent 60%)` }} />
           <Box sx={{ position: 'relative', p: { xs: 2.5, md: 4 }, width: '100%' }}>
             <NeonEyebrow>{copy.kicker}</NeonEyebrow>
-            <Chip label={copy.badge} sx={{ bgcolor: '#FF4F9A1F', borderColor: '#FF4F9A66', color: night.pink, mb: 2 }} />
+            <Chip label={copy.badge} sx={{ bgcolor: 'background.paper', borderColor: 'secondary.main', color: night.pink, mb: 2 }} />
             <Typography variant="h1" sx={{ fontSize: { xs: '2.8rem', sm: '3.6rem', md: '4.7rem' }, lineHeight: 1.05 }}>
               {copy.titleLead}{' '}
               <Box component="span" sx={{ color: night.neon, textShadow: night.textGlow }}>{copy.titleGlow}</Box>
@@ -31,7 +33,7 @@ export function SchoolHomePage() {
               <Chip label={venueConfig.school.days} />
               <Chip label={venueConfig.school.hours} />
               <Chip label="فرع زيونة" />
-              <Chip label={`${price} للطالب`} sx={{ bgcolor: night.pink, borderColor: night.pink, color: '#fff' }} />
+              <Chip label={`${price} للطالب`} sx={{ bgcolor: night.pink, borderColor: night.pink, color: 'primary.contrastText' }} />
             </Stack>
             <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ mt: 3 }}>
               <CTAButton to="/school/book" showArrow={false} size="large">احجزوا سفرة صفكم</CTAButton>
@@ -39,7 +41,7 @@ export function SchoolHomePage() {
             </Stack>
           </Box>
         </Box>
-      </Container>
+      </Container></MoodScope>
 
       {/* The idea */}
       <Container maxWidth="lg" sx={{ py: { xs: 6, md: 8 } }}>
@@ -52,7 +54,7 @@ export function SchoolHomePage() {
 
       {/* Price */}
       <Container maxWidth="lg" id="package" sx={{ scrollMarginTop: 100 }}>
-        <Box sx={{ borderRadius: radiusPx.lg, border: `1px solid ${night.neonDeep}`, p: { xs: 3, md: 5 }, background: `linear-gradient(110deg, ${night.neonDeep}CC 0%, #10201B 55%, #2A0F22 100%)` }}>
+        <Box sx={{ borderRadius: radiusPx.lg, border: `1px solid ${night.neonDeep}`, p: { xs: 3, md: 5 }, background: 'var(--mind-elevated)' }}>
           <Typography sx={{ color: 'text.secondary' }}>{copy.priceLabel}</Typography>
           <Typography sx={{ fontWeight: 800, fontSize: { xs: '3.05rem', md: '4.95rem' }, lineHeight: 1.15, color: night.neon, textShadow: night.textGlow }}>{price}</Typography>
           <Typography sx={{ color: night.pink }}>{copy.priceNote}</Typography>
@@ -76,7 +78,7 @@ export function SchoolHomePage() {
               {['الوقت', ...copy.groups].map((label) => <Box role="columnheader" key={label} sx={{ px: { xs: 1, md: 2.5 }, py: 1.8, color: night.neon, fontWeight: 800, fontSize: { xs: '.78rem', md: '.95rem' }, textAlign: label === 'الوقت' ? 'start' : 'center' }}>{label}</Box>)}
             </Box>
             {copy.schedule.map((row) => (
-              <Box role="row" key={row.time} sx={{ display: 'grid', gridTemplateColumns: { xs: '56px repeat(3, 1fr)', md: '120px repeat(3, 1fr)' }, bgcolor: 'all' in row ? `${night.neonDeep}33` : 'transparent' }}>
+              <Box role="row" key={row.time} sx={{ display: 'grid', gridTemplateColumns: { xs: '56px repeat(3, 1fr)', md: '120px repeat(3, 1fr)' }, bgcolor: 'all' in row ? `color-mix(in srgb, ${night.neonDeep} 20%, transparent)` : 'transparent' }}>
                 <Box role="cell" sx={{ ...cellSx, fontWeight: 800, color: 'all' in row ? 'text.primary' : night.neon }}>{row.time}</Box>
                 {'all' in row
                   ? <Box role="cell" sx={{ ...cellSx, gridColumn: '2 / 5', textAlign: 'center' }}>{row.all}</Box>
