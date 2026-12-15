@@ -19,7 +19,7 @@ export class BookingApiError extends Error {
 
 export async function saveSchoolBooking(payload: SchoolBookingPayload): Promise<{ reference: string; id: number; status: string }> {
   try {
-    const result = await axiosClient.post<unknown, { reference: string; id: number; status: string }>('/school-bookings', payload);
+    const result = await axiosClient.post<unknown, { reference: string; id: number; status: string }>('/school-bookings', payload, { withCredentials: false });
     if (!Number.isSafeInteger(result.id) || result.id < 1 || !/^TM-\d{4}-\d{4,}$/.test(result.reference)) {
       throw new BookingApiError('تعذر تأكيد حفظ الطلب. حدثوا الصفحة وحاولوا مرة ثانية.');
     }

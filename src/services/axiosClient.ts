@@ -1,7 +1,9 @@
 import axios from "axios";
 
 export const axiosClient = axios.create({
-  baseURL: 'http://the-mind-laravel.test/api',
+  baseURL: import.meta.env.PROD
+    ? 'https://rb.minders-cafe.com/api'
+    : 'http://the-mind-laravel.test/api',
   withCredentials: true,
   timeout: 60000 * 15,
   headers: { Accept: "application/json" },

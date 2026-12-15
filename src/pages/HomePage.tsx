@@ -50,8 +50,8 @@ export function HomePage() {
       {/* Hero: one big moody photo, sage-cream headline, glowing logo mark — the Instagram look. */}
       <Container maxWidth="lg" sx={{ pt: { xs: 2, md: 3 } }}>
         <Box sx={{ position: 'relative', overflow: 'hidden', borderRadius: radiusPx.lg, border: `1px solid ${night.line}`, minHeight: { xs: 540, md: 540 }, display: 'flex', alignItems: 'flex-end' }}>
-          <Box component="img" src={bowlingWide} alt="صالة البولينج في ذا مايند" sx={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', filter: 'saturate(.45) sepia(.35) brightness(.85)' }} />
-          <Box aria-hidden sx={{ position: 'absolute', inset: 0, background: `linear-gradient(180deg, ${night.bg}33 0%, ${night.bg}99 45%, ${night.bg}F5 100%), linear-gradient(270deg, ${brand.forestDeep}AA 0%, transparent 65%)` }} />
+          <Box component="img" src={bowlingWide} alt="صالة البولينج في ذا مايند" sx={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+          <Box aria-hidden sx={{ position: 'absolute', inset: 0, background: `linear-gradient(180deg, ${night.bg}1A 0%, ${night.bg}99 45%, ${night.bg}F2 100%), linear-gradient(270deg, ${brand.forestDeep}99 0%, transparent 60%)` }} />
           <Box sx={{ position: 'relative', p: { xs: 2.5, md: 4 }, width: '100%' }}>
             <LogoMark label="شعار ذا مايند" sx={{ mb: 2.5, height: { xs: 52, md: 68 } }} />
             <Kicker>The Mind · Café & Board Games</Kicker>

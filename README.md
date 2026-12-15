@@ -46,20 +46,29 @@ the new React workspace is on the frontend origin at `/admin/`.
 
 All application requests use `src/services/axiosClient.ts`. The client unwraps
 successful response bodies and dispatches the existing `tdelta:api-response` event.
-The client base URL is hardcoded to `http://the-mind-laravel.test/api`. The local admin frontend uses the same hostname on port 5180; Laravel CORS must allow `http://the-mind-laravel.test:5180`. `src/services/admin.ts` owns session bootstrap, login/logout,
+The client automatically uses `https://rb.minders-cafe.com/api` in production builds and `http://the-mind-laravel.test/api` during local development. The local admin frontend uses the same hostname on port 5180; Laravel CORS must allow `http://the-mind-laravel.test:5180`. `src/services/admin.ts` owns session bootstrap, login/logout,
 booking queries, updates and CSV export. Authentication uses Laravel HTTP-only
 session cookies and CSRF tokens kept in memory. No login token/password is stored
 in localStorage or sessionStorage. Login is rate-limited server-side, and all
 private endpoints enforce staff roles. Expired sessions return to login.
 
-For production, change the client base URL to `/api` and proxy `/api/*` from the frontend origin to Laravel, including
-cookies and headers, **before** the SPA fallback. This is the recommended setup
-for session auth, including if the frontend is hosted on Vercel/Netlify. The
-checked-in SPA fallback alone is insufficient to proxy a production backend.
-Alternatively set the client base URL to `https://api.YOUR_DOMAIN/api` on a same-site
-API subdomain and configure exact CORS origins, HTTPS and credential cookies on
-Laravel. A frontend and API on unrelated sites may have cookies blocked by browsers.
-Never bake the local `.test` hostname into a production build.
+For production, run `npm ci` and `npm run build`, then deploy **the contents of
+`dist/`** at `https://minders-cafe.com` (optionally also `https://www.minders-cafe.com`).
+The production API is `https://rb.minders-cafe.com/api`; the admin login is
+`https://minders-cafe.com/admin/login`. No API reverse proxy or frontend environment
+variable is needed. Both frontend and API must use HTTPS for session authentication.
+The local admin hostname redirect is disabled in production builds.
+
+On Laravel, use `deploy/production.env.example` as the server `.env` template and
+follow `deploy/PRODUCTION.md` in the backend project. It includes exact apex/www
+CORS origins, Secure/HttpOnly session cookies, database/SMTP setup, migrations,
+asset publishing, a queue worker, scheduler and first-admin creation. Preserve
+the server's APP_KEY on later deployments; keep local Laragon settings local.
+
+The frontend build includes `.htaccess` for Apache/LiteSpeed SPA routing. Include
+that hidden file when uploading `dist/` so `/admin/login` works on direct visits.
+Netlify `_redirects` and Vercel's SPA rewrite are also retained. The backend
+subdomain keeps its Laravel `public/` document root and its own `.htaccess`.
 
 ## Venue configuration and routes
 
