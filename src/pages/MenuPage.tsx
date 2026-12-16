@@ -9,7 +9,15 @@ import { useMenu } from '../hooks/useMenu';
 import { searchMenu } from '../services/menuData';
 import type { MenuItem } from '../types/menu';
 
-const gridSx = { display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', sm: 'repeat(2, minmax(0, 1fr))', md: 'repeat(4, minmax(0, 1fr))' }, gap: { xs: 2.5, md: 3 } } as const;
+const gridSx = {
+  display: 'grid',
+  gridTemplateColumns: {
+    xs: 'repeat(2, minmax(0, 1fr))',
+    sm: 'repeat(3, minmax(0, 1fr))',
+    lg: 'repeat(4, minmax(0, 1fr))',
+  },
+  gap: { xs: 1.5, sm: 2, md: 3 },
+} as const;
 function MenuSkeleton() {
   return <Box role="status" aria-label="جاري تحميل المنيو" aria-busy="true"><Typography color="text.secondary" sx={{ mb: 3 }}>نحضّر لكم المنيو…</Typography><Box sx={gridSx}>{Array.from({ length: 8 }, (_, index) => <MindCard key={index} aria-hidden="true"><Skeleton variant="rectangular" sx={{ aspectRatio: '4 / 3', height: 'auto' }} /><Skeleton width="75%" height={48} /><Skeleton width="45%" /><Skeleton width="90%" /></MindCard>)}</Box></Box>;
 }

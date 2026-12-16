@@ -22,13 +22,13 @@ export function MenuItemCard({ item, onSelect }: { item: MenuItem; onSelect: (it
   return <MindCard component="article" sx={{ padding: '0 !important', overflow: 'hidden' }}>
     <CardActionArea onClick={() => onSelect(item)} aria-label={`تفاصيل ${item.name} — ${menuPrice(item)}`} sx={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'stretch', '&.Mui-focusVisible': { outline: '3px solid', outlineColor: 'primary.main', outlineOffset: -4 } }}>
       <MenuImage item={item} />
-      <Box sx={{ p: { xs: 2, md: 2.5 }, display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
-        <Stack direction="row" alignItems="baseline" justifyContent="space-between" gap={2}><Typography component="h3" variant="h5" sx={{ fontSize: '1.5rem', minWidth: 0, flex: 1 }}>{item.name}</Typography><Typography sx={{ fontSize: '1rem', fontWeight: 800, color: 'primary.main', flexShrink: 0 }}><bdi>{menuPrice(item)}</bdi></Typography></Stack>
-        {item.name_en && <Typography component="p" dir="ltr" sx={{ textAlign: 'start', fontSize: '.8rem', color: 'text.secondary', mt: .5 }}>{item.name_en}</Typography>}
-        {item.description && <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{item.description}</Typography>}
-        <Stack direction="row" alignItems="center" justifyContent="space-between" gap={1} sx={{ mt: 'auto', pt: 2 }}>
-          {!item.available_now ? <Chip size="small" label={availabilityLabel(item)} sx={{ color: 'error.main', fontSize: '.7rem', maxWidth: '100%', '& .MuiChip-label': { whiteSpace: 'normal' } }} /> : <Typography variant="caption" color="text.secondary">عرض التفاصيل ←</Typography>}
-          <Typography variant="caption" color="text.secondary"><bdi>{item.code}</bdi></Typography>
+      <Box sx={{ px: { xs: 1.25, sm: 2, lg: 2.5 }, pt: { xs: .75, sm: 1, lg: 1.25 }, pb: 1.25, display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
+        <Stack direction={{ xs: 'column', lg: 'row' }} alignItems={{ xs: 'flex-start', lg: 'baseline' }} justifyContent="space-between" gap={{ xs: .25, lg: 2 }}><Typography component="h3" variant="h5" sx={{ fontSize: { xs: '1.1rem', sm: '1.35rem', lg: '1.5rem' }, lineHeight: 1.25, minWidth: 0, flex: 1 }}>{item.name}</Typography><Typography sx={{ fontSize: { xs: '.85rem', sm: '.95rem', lg: '1rem' }, lineHeight: 1.35, fontWeight: 800, color: 'primary.main', flexShrink: 0, whiteSpace: 'nowrap' }}><bdi>{menuPrice(item)}</bdi></Typography></Stack>
+        {item.name_en && <Typography component="p" dir="ltr" sx={{ textAlign: 'start', fontSize: '.8rem', lineHeight: 1.35, color: 'text.secondary', mt: .25 }}>{item.name_en}</Typography>}
+        {item.description && <Typography variant="body2" color="text.secondary" sx={{ mt: .75, lineHeight: 1.5, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{item.description}</Typography>}
+        <Stack direction="row" alignItems="center" justifyContent="space-between" gap={.5} sx={{ mt: 'auto', pt: .75 }}>
+          {!item.available_now ? <Chip size="small" label={availabilityLabel(item)} sx={{ color: 'error.main', fontSize: '.7rem', minWidth: 0, maxWidth: '100%', height: 'auto', minHeight: 20, '& .MuiChip-label': { whiteSpace: 'normal', lineHeight: 1.35, px: .75, py: .25 } }} /> : <Typography variant="caption" color="text.secondary" sx={{ fontSize: '.7rem', lineHeight: 1.35 }}>عرض التفاصيل ←</Typography>}
+          <Typography variant="caption" color="text.secondary" sx={{ fontSize: '.65rem', lineHeight: 1.35, flexShrink: 0 }}><bdi>{item.code}</bdi></Typography>
         </Stack>
       </Box>
     </CardActionArea>
