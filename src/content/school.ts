@@ -3,9 +3,9 @@ export const schoolContent = {
   night: {
     kicker: 'للمدارس الأهلية · من الأول للسادس',
     badge: '🎒 School Trip',
-    titleLead: 'صباح',
-    titleGlow: 'البولينج',
-    titleEn: 'Bowling Morning',
+    titleLead: 'Morning',
+    titleGlow: 'Mind Trip',
+    titleEn: 'سفرة الصف الصباحية',
     subtitle: 'صفكم ويه معلماته، والصالة إلكم وحدكم.',
     ideaEyebrow: 'The Idea',
     ideaTitle: 'قريبة، سهلة، وآمنة',
@@ -21,9 +21,9 @@ export const schoolContent = {
     perStudentTitle: 'شنو بالباكج؟',
     perStudent: [
       { icon: '🎳', title: 'ساعة Bowling', body: 'ويه كابتن.' },
-      { icon: '🍔', title: 'Burger + Pepsi', body: 'أو تويستر، بالطابق الفوگاني.' },
-      { icon: '🥤', title: 'Drink', body: 'هوت چوكليت، ميلك شيك، أو حليب فانيلا.' },
-      { icon: '💧', title: 'مي', body: 'طول اللعب.' },
+      { icon: '🍔', title: 'Pepsi + Burger', body: 'أو تويستر، بالطابق الفوگاني.' },
+      { icon: '🎲', title: 'Board Games', body: 'ألعاب طاولة ويه الصف.' },
+      { icon: '🥤', title: 'Drink + مي', body: 'هوت چوكليت، ميلك شيك، أو حليب فانيلا، ومي طول اللعب.' },
     ],
     scheduleTitle: 'The Day',
     scheduleSubtitle: '50 لـ60 طالب بالسفرة',
@@ -40,7 +40,7 @@ export const schoolContent = {
   },
   hero: {
     eyebrow: 'رحلة مدرسية غير شكل',
-    title: 'صباح بولينج للمدارس',
+    title: 'Morning Mind Trip للمدارس',
     description:
       'نستقبل صفكم بصالة محجوزة إلكم، فريق يشرح ويتابع، وبرنامج مرتب من الوصول لحد الرجعة للمدرسة.',
   },
@@ -73,7 +73,7 @@ export const schoolContent = {
     { title: 'الحساسية', body: 'اكتبوها بالطلب، ونرتب البديل.' },
   ],
   faqs: [
-    { q: 'لأي عمر؟', a: 'من الأول للسادس الابتدائي، والشرح حسب العمر.' },
+    { q: 'لأي عمر؟', a: 'مخصصة من الأول للسادس الابتدائي.' },
     { q: 'المكان مفتوح للناس؟', a: 'لا. البولينج إلكم بس طول البرنامج.' },
     { q: 'شلون نثبت الحجز؟', a: 'عبّوا الطلب، وفريقنا يتواصل وياكم ويثبت اليوم والعدد.' },
     { q: 'نگدر نصور؟', a: 'بس بموافقة المدرسة والأهل، ومو إجباري.' },

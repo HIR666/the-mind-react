@@ -16,6 +16,12 @@ import quacksRoom from '../assets/venue/life-quacks-room.jpg';
 import avalonSwirl from '../assets/venue/life-avalon-swirl.jpg';
 import werewolf from '../assets/venue/life-werewolf.jpg';
 import shelvesWall from '../assets/venue/life-shelves-wall.jpg';
+import welcomeSign from '../assets/venue/welcome-sign.jpg';
+import riskPlayers from '../assets/venue/life-risk-players.jpg';
+import questionCard from '../assets/venue/life-question-card.jpg';
+import catan from '../assets/venue/life-catan.jpg';
+import vipRoom from '../assets/venue/life-vip-room.jpg';
+import bowlingHall from '../assets/venue/life-bowling-hall.jpg';
 import type { HeroSlide } from '../components/HeroCarousel';
 
 /**
@@ -32,6 +38,7 @@ export const bowlingSlides: HeroSlide[] = [
 
 /** Board games, card games and food at the cafe. */
 export const cafeSlides: HeroSlide[] = [
+  { src: catan, alt: 'لوحة لعبة Catan' },
   { src: harmonies, alt: 'لعبة Harmonies ويه ستربس رانش وبلو كوراساو' },
   { src: werewolf, alt: 'ساندويچ ويه لعبة One Night Werewolf' },
   { src: friendsRoom, alt: 'غرفة Friends بيها ألعاب ورق وأكل' },
@@ -43,8 +50,27 @@ export const cafeSlides: HeroSlide[] = [
   { src: shelvesWall, alt: 'جدار رفوف ألعاب الطاولة بذا مايند' },
 ];
 
+/** Home board-games card: game photos only. */
+export const boardGameSlides: HeroSlide[] = [
+  { src: welcomeSign, alt: 'THE MIND — Welcome', fit: 'contain' },
+  { src: riskPlayers, alt: 'شباب يلعبون Risk بذا مايند' },
+  { src: questionCard, alt: 'كارت سؤال: إذا اختفت وسائل التواصل، منو راح تكون؟' },
+  { src: catan, alt: 'لوحة لعبة Catan' },
+  { src: avalonTable, alt: 'طاولة لعبة Avalon' },
+  { src: shelvesWall, alt: 'جدار رفوف ألعاب الطاولة بذا مايند' },
+  { src: harmonies, alt: 'لعبة Harmonies على الطاولة' },
+  { src: avalonSwirl, alt: 'أوراق لعبة Avalon' },
+  { src: cardGames, alt: 'لعب ورق بذا مايند' },
+  { src: gameShelves, alt: 'مكتبة ألعاب الطاولة بذا مايند' },
+];
+
 /** School programme hero ("شوفوا البرنامج"): bowling photos, then food and board games. */
-export const schoolSlides: HeroSlide[] = [...bowlingSlides, ...cafeSlides];
+export const schoolSlides: HeroSlide[] = [
+  ...bowlingSlides,
+  { src: bowlingHall, alt: 'قاعة البولينج ويه بوسترات النيون' },
+  { src: vipRoom, alt: 'غرفة الـ VIP بذا مايند' },
+  ...cafeSlides,
+];
 
 /** Bowling page: bowling only. Two 5-second clips from the venue video (0:11–0:16 first, 0:02–0:07 last) around the photos. */
 export const bowlingPageSlides: HeroSlide[] = [

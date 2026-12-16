@@ -95,9 +95,10 @@ export function SchoolHomePage() {
       {/* Logistics + FAQ */}
       <Container maxWidth="lg" sx={{ pb: { xs: 6, md: 8 } }}>
         <NightSectionTitle eyebrow="Safety & Logistics" title="كلشي مرتب من أول اتصال" />
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(3, minmax(0, 1fr))' }, gap: { xs: 2, md: 3 }, mb: { xs: 6, md: 8 } }}>
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(3, minmax(0, 1fr))' }, gap: { xs: 2, md: 3 } }}>
           {schoolContent.logistics.map((item, index) => <NightCard key={item.title} icon={['👩‍🏫', '🚌', '🥪'][index]} title={item.title} body={item.body} />)}
         </Box>
+        <Typography sx={{ height: { xs: 48, md: 64 }, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', color: 'text.secondary', opacity: .75, fontSize: { xs: '1.1rem', md: '1.25rem' } }}>The Mind يرحب بكم كل وقت ✨</Typography>
         <NightSectionTitle title="FAQ" />
         <Box sx={{ maxWidth: 860 }}>
           {schoolContent.faqs.map((item) => (

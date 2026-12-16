@@ -3,7 +3,8 @@ import { Box, IconButton, type SxProps, type Theme } from '@mui/material';
 import { useEffect, useRef, useState, type SyntheticEvent } from 'react';
 
 /** A photo, or a short muted clip when `video` is set (`src` is then its poster). */
-export interface HeroSlide { src: string; alt: string; video?: string }
+/** `contain` shows the whole image (for a logo or sign) on the paper background instead of cropping it. */
+export interface HeroSlide { src: string; alt: string; video?: string; fit?: 'cover' | 'contain' }
 
 function Slide({ slide, active, sx, onEnded }: { slide: HeroSlide; active: boolean; sx: object; onEnded?: (e: SyntheticEvent<HTMLVideoElement>) => void }) {
   const ref = useRef<HTMLVideoElement>(null);
@@ -13,7 +14,7 @@ function Slide({ slide, active, sx, onEnded }: { slide: HeroSlide; active: boole
     if (!video) return;
     if (active) { video.currentTime = 0; video.play().catch(() => undefined); } else video.pause();
   }, [active]);
-  if (!slide.video) return <Box component="img" src={slide.src} alt={slide.alt} aria-hidden={!active} sx={sx} />;
+  if (!slide.video) return <Box component="img" src={slide.src} alt={slide.alt} aria-hidden={!active} sx={slide.fit === 'contain' ? { ...sx, objectFit: 'contain', p: 0, transform: 'scale(1.18)', mixBlendMode: 'multiply' } : sx} />;
   return <Box component="video" ref={ref} src={slide.video} poster={slide.src} aria-label={slide.alt} aria-hidden={!active} muted loop={!onEnded} playsInline preload="auto" onEnded={onEnded} sx={sx} />;
 }
 

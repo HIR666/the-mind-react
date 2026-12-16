@@ -2,6 +2,8 @@ import { SearchRounded, CloseRounded } from '@mui/icons-material';
 import { Box, Button, Chip, Container, IconButton, InputAdornment, Stack, TextField, Typography } from '@mui/material';
 import { useState } from 'react';
 import { CollectionArt, MindCard, MindLabel, MindSection } from '../components/Mind';
+import { HeroCarousel } from '../components/HeroCarousel';
+import { boardGameSlides } from '../content/bowlingSlides';
 import { filterGames, gameCategories } from '../content/boardgames';
 
 export function BoardGamesPage() {
@@ -13,7 +15,7 @@ export function BoardGamesPage() {
     <Container sx={{ pt: { xs: 5, md: 8 } }}>
       <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1.4fr 1fr' }, alignItems: 'center', gap: 3, borderBottom: '2px solid', borderColor: 'var(--mind-borderStrong)', pb: 4 }}>
         <Box><MindLabel>THE MIND / BOARD GAMES — 02</MindLabel><Typography variant="h1" sx={{ fontSize: { xs: '3.2rem', md: '5.5rem' } }}>على نفس الطاولة.</Typography><Typography color="text.secondary" sx={{ maxWidth: 550, mt: 2, fontSize: '1.1rem' }}>ورق، ضحك، وخطّة تتغيّر بكل دور. استكشفوا ألعاب الطاولة واختاروا اللعبة اللي تناسب جمعتكم.</Typography></Box>
-        <Box sx={{ height: { xs: 170, md: 260 }, border: '1px solid', borderColor: 'divider', bgcolor: 'background.paper', p: 2, position: 'relative' }}><CollectionArt /><Typography dir="ltr" sx={{ position: 'absolute', bottom: 12, left: 16, fontSize: '.65rem', letterSpacing: '.16em' }}>A LITTLE LESS SCROLL. A LITTLE MORE PLAY.</Typography></Box>
+        <Box sx={{ height: { xs: 220, md: 260 }, border: '1px solid', borderColor: 'divider', bgcolor: 'background.paper', position: 'relative', overflow: 'hidden' }}><HeroCarousel slides={boardGameSlides} fill effect="fade" controls="none" /></Box>
       </Box>
     </Container>
     <MindSection sx={{ pt: { xs: 4, md: 5 } }}>

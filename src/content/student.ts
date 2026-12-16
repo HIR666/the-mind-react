@@ -1,8 +1,8 @@
 export const studentContent = {
   hero: {
     eyebrow: '🎒 School Trip',
-    titleLead: 'صباح',
-    titleGlow: 'البولينج',
+    titleLead: 'Morning',
+    titleGlow: 'Mind Trip',
     description: 'الصالة إلكم الصبح 🎳 جهّز فريقك، شجّع صحابك، وخلّي الـ Strike إلك!',
     sticker: 'Ready?\u200E',
   },
