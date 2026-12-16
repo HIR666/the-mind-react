@@ -11,6 +11,11 @@ import loungeSofa from '../assets/venue/lounge-sofa.jpg';
 import posterWallShelves from '../assets/venue/poster-wall-shelves.jpg';
 import posterWall from '../assets/venue/wb-poster-wall.jpg';
 import lampShelf from '../assets/venue/lamp-shelf.jpg';
+import friendsRoom from '../assets/venue/life-friends-room.jpg';
+import quacksRoom from '../assets/venue/life-quacks-room.jpg';
+import harmonies from '../assets/venue/life-harmonies.jpg';
+import werewolf from '../assets/venue/life-werewolf.jpg';
+import cardGames from '../assets/venue/life-card-games.jpg';
 import { HeroCarousel } from '../components/HeroCarousel';
 const heroSlides = [
   { src: muralMono, alt: 'جدارية Bowling الملونة بصالة ذا مايند' },
@@ -19,6 +24,12 @@ const heroSlides = [
   { src: posterWallShelves, alt: 'جدار البوسترات والرفوف المضوية ويه البلايستيشن' },
   { src: posterWall, alt: 'جدار بوسترات Bowling بذا مايند' },
   { src: lampShelf, alt: 'رف الإضاءات والديكور بذا مايند' },
+  // Recent cafe photos with neon or strong colour only.
+  { src: friendsRoom, alt: 'غرفة Friends بالنيون الأزرق بيها ألعاب وأكل' },
+  { src: quacksRoom, alt: 'غرفة ألعاب الطاولة بالنيون ويه لعبة Quacks' },
+  { src: harmonies, alt: 'لعبة Harmonies ويه ستربس رانش وبلو كوراساو' },
+  { src: werewolf, alt: 'ساندويچ ويه لعبة One Night Werewolf' },
+  { src: cardGames, alt: 'لعب ورق ملون ويه قهوة ذا مايند' },
 ];
 const external = { target: '_blank', rel: 'noreferrer' } as const;
 export function HomePage() {

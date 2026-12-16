@@ -10,7 +10,12 @@ import clip2 from '../assets/venue/clip-bowling-2.webm';
 import harmonies from '../assets/venue/life-harmonies.jpg';
 import cardGames from '../assets/venue/life-card-games.jpg';
 import gameShelves from '../assets/venue/life-game-shelves.jpg';
-import table17 from '../assets/venue/life-table.jpg';
+import avalonTable from '../assets/venue/life-avalon-table.jpg';
+import friendsRoom from '../assets/venue/life-friends-room.jpg';
+import quacksRoom from '../assets/venue/life-quacks-room.jpg';
+import avalonSwirl from '../assets/venue/life-avalon-swirl.jpg';
+import werewolf from '../assets/venue/life-werewolf.jpg';
+import shelvesWall from '../assets/venue/life-shelves-wall.jpg';
 import type { HeroSlide } from '../components/HeroCarousel';
 
 /**
@@ -25,17 +30,25 @@ export const bowlingSlides: HeroSlide[] = [
   { src: posterWall, alt: 'جدار بوسترات Bowling بذا مايند' },
 ];
 
-/**
- * Bowling page: two 5-second clips from the venue video (0:11–0:16 first, 0:02–0:07 last), with the
- * cafe side right after the first clip (board games, card games, food) and then the bowling photos.
- */
-export const bowlingPageSlides: HeroSlide[] = [
-  { src: clip2Poster, video: clip2, alt: 'جدارية Mono Bowling بالفيديو' },
+/** Board games, card games and food at the cafe. */
+export const cafeSlides: HeroSlide[] = [
   { src: harmonies, alt: 'لعبة Harmonies ويه ستربس رانش وبلو كوراساو' },
+  { src: werewolf, alt: 'ساندويچ ويه لعبة One Night Werewolf' },
+  { src: friendsRoom, alt: 'غرفة Friends بيها ألعاب ورق وأكل' },
+  { src: quacksRoom, alt: 'غرفة ألعاب الطاولة ويه لعبة Quacks' },
+  { src: avalonTable, alt: 'طاولة لعبة Avalon' },
+  { src: avalonSwirl, alt: 'أوراق لعبة Avalon' },
   { src: cardGames, alt: 'لعب ورق ويه قهوة ذا مايند' },
   { src: gameShelves, alt: 'مكتبة ألعاب الطاولة بذا مايند' },
-  { src: table17, alt: 'طاولة يم الشباك بذا مايند' },
+  { src: shelvesWall, alt: 'جدار رفوف ألعاب الطاولة بذا مايند' },
+];
+
+/** School programme hero ("شوفوا البرنامج"): bowling photos, then food and board games. */
+export const schoolSlides: HeroSlide[] = [...bowlingSlides, ...cafeSlides];
+
+/** Bowling page: bowling only. Two 5-second clips from the venue video (0:11–0:16 first, 0:02–0:07 last) around the photos. */
+export const bowlingPageSlides: HeroSlide[] = [
+  { src: clip2Poster, video: clip2, alt: 'جدارية Mono Bowling بالفيديو' },
   ...bowlingSlides,
   { src: clip1Poster, video: clip1, alt: 'مقطع من صالة البولينج بذا مايند' },
 ];
-

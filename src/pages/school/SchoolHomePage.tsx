@@ -8,7 +8,7 @@ import { formatIqd, venueConfig } from '../../config';
 import { radiusPx } from '../../theme';
 import { ink as night } from '../../theme/moods';
 import { HeroCarousel } from '../../components/HeroCarousel';
-import { bowlingSlides } from '../../content/bowlingSlides';
+import { schoolSlides } from '../../content/bowlingSlides';
 
 const { night: copy } = schoolContent;
 const price = `${formatIqd(venueConfig.school.pricePerStudent)} ${venueConfig.school.currency}`;
@@ -20,7 +20,7 @@ export function SchoolHomePage() {
       {/* Hero: full-width photo card with the text laid over a dark gradient. */}
       <MoodScope mood="bowling"><Container maxWidth="lg" sx={{ pt: { xs: 2, md: 3 } }}>
         <Box sx={{ position: 'relative', overflow: 'hidden', borderRadius: radiusPx.lg, border: `1px solid ${night.line}`, minHeight: { xs: 540, md: 520 }, display: 'flex', alignItems: 'flex-end' }}>
-          <HeroCarousel slides={bowlingSlides} fill effect="fade" />
+          <HeroCarousel slides={schoolSlides} fill effect="fade" />
           <Box aria-hidden sx={{ position: 'absolute', inset: 0, pointerEvents: 'none', background: `linear-gradient(180deg, color-mix(in srgb, ${night.bg} 10%, transparent) 0%, color-mix(in srgb, ${night.bg} 60%, transparent) 45%, color-mix(in srgb, ${night.bg} 95%, transparent) 100%), linear-gradient(270deg, rgba(0,0,0,.45) 0%, transparent 60%)` }} />
           <Box sx={{ position: 'relative', p: { xs: 2.5, md: 4 }, width: '100%' }}>
             <NeonEyebrow>{copy.kicker}</NeonEyebrow>
