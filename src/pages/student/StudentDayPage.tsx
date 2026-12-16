@@ -4,5 +4,5 @@ import { schoolContent } from '../../content/school';
 
 export function StudentDayPage() {
   const kidsTimeline = schoolContent.timeline.map((item) => ({ ...item, description: item.description.replace('الطلاب', 'إحنا') }));
-  return <><PageHero playful eyebrow="يومنا خطوة خطوة" title="من نوصل لحد الجوائز" description="لا تشيل هم، كلشي مرتب والمعلمة والكابتن ويانا." actions={<CTAButton to="/student/permission">خذ ورقة الموافقة</CTAButton>} /><Box sx={{ py: { xs: 6, md: 8 } }}><Container maxWidth="md"><Timeline items={kidsTimeline} /></Container></Box></>;
+  return <><PageHero playful eyebrow="The Day" title="من الوصول للجوائز 🏆" description="لا تشيل هم، المعلمة والكابتن ويانا." actions={<CTAButton to="/student/permission">ورقة الموافقة</CTAButton>} /><Box sx={{ py: { xs: 6, md: 8 } }}><Container maxWidth="md"><Timeline items={kidsTimeline} /></Container></Box></>;
 }

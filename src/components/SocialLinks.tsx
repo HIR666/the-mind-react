@@ -9,8 +9,8 @@ const external = { target: '_blank', rel: 'noreferrer' } as const;
 const socials = [
   { label: 'إنستغرام', href: venueConfig.social.instagram, icon: <Instagram /> },
   { label: 'واتساب', href: `https://wa.me/${venueConfig.whatsappNumber}`, icon: <WhatsApp /> },
-  { label: 'المنيو', href: venueConfig.social.menu, icon: <MenuBookRounded /> },
-  { label: 'الموقع على الخريطة', href: venueConfig.mapLink, icon: <LocationOnRounded /> },
+  { label: 'Menu', href: venueConfig.social.menu, icon: <MenuBookRounded /> },
+  { label: 'Map', href: venueConfig.mapLink, icon: <LocationOnRounded /> },
 ];
 
 interface SocialLinksProps {

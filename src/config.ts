@@ -4,7 +4,7 @@ export const venueConfig = {
   tagline: 'Bowling · Cafe · Games',
   phoneDisplay: '0771 044 2207',
   whatsappNumber: '9647710442207',
-  address: 'فرع زيونة - بغداد',
+  address: 'Zayouna Branch · Baghdad',
   mapLink: 'https://maps.app.goo.gl/aLJjmWuzsLbh6GqC7',
   mapEmbed: 'https://maps.google.com/maps?q=33.3284708,44.4552606&z=16&hl=ar&output=embed',
   social: {

@@ -30,24 +30,24 @@ export function SiteFooter() {
           {/* Brand: glowing mark, one line about the place, round social buttons. */}
           <Box sx={{ gridColumn: { sm: '1 / -1', md: 'auto' } }}>
             <Box component={RouterLink} to="/" sx={{ display: 'inline-flex', alignItems: 'center', gap: 1.5, color: 'inherit', textDecoration: 'none', mb: 2 }}>
-              <LogoMark label="ذا مايند" sx={{ height: 40 }} />
+              <LogoMark label="The Mind" sx={{ height: 40 }} />
               <Typography sx={{ fontWeight: 800, fontSize: '1.3rem', letterSpacing: '.22em' }}>{venueConfig.name.toUpperCase()}</Typography>
             </Box>
-            <Typography sx={{ color: 'text.secondary', maxWidth: 360, mb: 3 }}>مكان للّعب، القعدة، وصناعة ذكريات حلوة ببغداد. بولينج، ألعاب طاولة، وكوفي.</Typography>
+            <Typography sx={{ color: 'text.secondary', maxWidth: 360, mb: 3 }}>مكان تلعب، تگعد، وتطلع منه بذكريات حلوة. ببغداد.<Box component="span" dir="ltr" sx={{ display: 'block', mt: .5 }}>Bowling · Board Games · Coffee</Box></Typography>
             <SocialLinks />
           </Box>
 
-          <Column title="روابط سريعة">
-            <Link component={RouterLink} to="/" sx={linkSx}>الرئيسية</Link>
-            <Link component={RouterLink} to="/menu" sx={linkSx}>المنيو</Link>
+          <Column title="Quick Links">
+            <Link component={RouterLink} to="/" sx={linkSx}>Home</Link>
+            <Link component={RouterLink} to="/menu" sx={linkSx}>Menu</Link>
             <Link component={RouterLink} to="/boardgames" sx={linkSx}>ألعاب الطاولة</Link>
             <Link component={RouterLink} to="/bowling" sx={linkSx}>بولينج</Link>
-            <Link component={RouterLink} to="/school" sx={linkSx}>برنامج المدارس</Link>
-            <Link component={RouterLink} to="/school/book" sx={linkSx}>احجز رحلة</Link>
-            <Link component={RouterLink} to="/student" sx={linkSx}>صفحة الطلاب</Link>
+            <Link component={RouterLink} to="/school" sx={linkSx}>School Trips</Link>
+            <Link component={RouterLink} to="/school/book" sx={linkSx}>Book a Trip</Link>
+            <Link component={RouterLink} to="/student" sx={linkSx}>Kids & Parents</Link>
           </Column>
 
-          <Column title="تواصلوا ويانا">
+          <Column title="Contact Us">
             <Link href={phoneHref} sx={{ ...linkSx, display: 'inline-flex', alignItems: 'center', gap: 1 }}><PhoneRounded fontSize="small" /><Box component="span" dir="ltr">{venueConfig.phoneDisplay}</Box></Link>
             <Link href={venueConfig.mapLink} {...external} sx={{ ...linkSx, display: 'inline-flex', alignItems: 'center', gap: 1 }}><LocationOnRounded fontSize="small" />{venueConfig.address}</Link>
             <Link href={venueConfig.social.instagram} {...external} sx={{ ...linkSx, display: 'inline-flex', alignItems: 'center', gap: 1 }}><Instagram fontSize="small" /><Box component="span" dir="ltr">{venueConfig.social.instagramHandle}</Box></Link>
@@ -55,7 +55,7 @@ export function SiteFooter() {
         </Box>
 
         <Divider sx={{ borderColor: line, mt: { xs: 5, md: 7 }, mb: 3 }} />
-        <Typography variant="body2" sx={{ color: 'text.secondary', textAlign: 'center' }}>© {new Date().getFullYear()} The Mind. كل الحقوق محفوظة.</Typography>
+        <Typography variant="body2" sx={{ color: 'text.secondary', textAlign: 'center' }}>© {new Date().getFullYear()} The Mind. All rights reserved.</Typography>
       </Container>
     </Box>
   );

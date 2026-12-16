@@ -1,11 +1,24 @@
 import { Box, Button, Container, Stack, Typography } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
-import { CollectionArt, MindCard, MindLabel, MindSection } from '../components/Mind';
+import { MindCard, MindLabel, MindSection } from '../components/Mind';
 import { venueConfig } from '../config';
-import bowling from '../assets/venue/bowling-wide.png';
+import { HeroCarousel } from '../components/HeroCarousel';
+import { bowlingPageSlides } from '../content/bowlingSlides';
 export function BowlingPage() {
   return <>
-    <Container sx={{ pt: { xs: 5, md: 8 } }}><MindLabel>THE MIND / BOWLING — AFTER DARK</MindLabel><Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1.1fr 1fr' }, gap: 4, alignItems: 'center', mb: 5 }}><Box><Typography variant="h1" sx={{ fontSize: { xs: '3.3rem', md: '5.5rem' } }}>الجمعة تصير<br />أحلى على الممر.</Typography><Typography color="text.secondary" sx={{ mt: 2, maxWidth: 500 }}>ممرات نيون، تحديات، ووقت حلو للأصدقاء والعائلة. هذا جوّ ذا مايند بعد ما تشتغل أضواء البولينج.</Typography></Box><Box sx={{ height: 230 }}><CollectionArt kind="bowling" /></Box></Box><Box component="figure" sx={{ m: 0, p: 1.5, border: '1px solid', borderColor: 'divider', bgcolor: 'background.paper' }}><Box component="img" src={bowling} alt="صالة البولينج في ذا مايند" sx={{ display: 'block', width: '100%', height: { xs: 260, md: 440 }, objectFit: 'cover' }} /><Typography component="figcaption" variant="body2" color="text.secondary" sx={{ pt: 1.5 }}>ذا مايند · {venueConfig.address}</Typography></Box></Container>
+    {/* Hero: the venue carousel full width, with the page text over a dark overlay. */}
+    <Container sx={{ pt: { xs: 2, md: 3 } }}>
+      <Box sx={{ position: 'relative', overflow: 'hidden', borderRadius: '6px', border: '1px solid', borderColor: 'divider', minHeight: { xs: 520, md: 560 }, display: 'flex', alignItems: 'flex-end' }}>
+        <HeroCarousel slides={bowlingPageSlides} fill effect="fade" controls="none" waitForClips={false} />
+        <Box aria-hidden sx={{ position: 'absolute', inset: 0, pointerEvents: 'none', background: 'linear-gradient(180deg, rgba(10,10,18,.15) 0%, rgba(10,10,18,.55) 45%, rgba(10,10,18,.92) 100%), linear-gradient(270deg, rgba(0,0,0,.45) 0%, transparent 65%)' }} />
+        <Box sx={{ position: 'relative', p: { xs: 2.5, md: 5 }, width: '100%', pointerEvents: 'none', color: '#fff' }}>
+          <MindLabel>THE MIND / BOWLING — AFTER DARK</MindLabel>
+          <Typography variant="h1" sx={{ fontSize: { xs: '3rem', md: '5.2rem' }, lineHeight: 1.05, color: '#fff', textShadow: '0 2px 18px rgba(0,0,0,.5)' }}>الجمعة تصير<br />أحلى على الممر.</Typography>
+          <Typography sx={{ mt: 2, maxWidth: 520, color: 'rgba(255,255,255,.85)', fontSize: { xs: '1rem', md: '1.15rem' } }}>ممرات نيون، تحديات، ووقت حلو للأصدقاء والعائلة. هذا جوّ ذا مايند بعد ما تشتغل أضواء البولينج.</Typography>
+          <Typography variant="body2" sx={{ mt: 2, color: 'rgba(255,255,255,.65)' }}>📍 ذا مايند · {venueConfig.address}</Typography>
+        </Box>
+      </Box>
+    </Container>
     <MindSection><Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 3 }}><MindCard><MindLabel>01 / زيارتكم</MindLabel><Typography variant="h3">نلتقي على الممر</Typography><Typography color="text.secondary" sx={{ my: 2 }}>للاستفسار عن البولينج وتفاصيل زيارتكم، تواصلوا ويانا.</Typography><Stack direction="row" useFlexGap flexWrap="wrap" gap={2}><Button href={`tel:+${venueConfig.whatsappNumber}`} variant="contained"><bdi>{venueConfig.phoneDisplay}</bdi></Button><Button component={RouterLink} to="/#location" variant="outlined">الموقع والاتجاهات</Button></Stack></MindCard><MindCard><MindLabel>02 / برنامج المدارس</MindLabel><Typography variant="h3">صباح البولينج للمدارس</Typography><Typography color="text.secondary" sx={{ my: 2 }}>البرنامج، تفاصيل رحلة الصف، وطلب موعد من مكان واحد.</Typography><Button component={RouterLink} to="/school" variant="outlined" sx={{ alignSelf: 'flex-start' }}>شوفوا البرنامج</Button></MindCard></Box></MindSection>
   </>;
 }

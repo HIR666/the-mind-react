@@ -1,5 +1,5 @@
 import { MoodScope } from '../../components/Mind';
-import { ExpandMoreRounded, WhatsApp } from '@mui/icons-material';
+import { ExpandMoreRounded } from '@mui/icons-material';
 import { Accordion, AccordionDetails, AccordionSummary, Box, Button, Chip, Container, Stack, Typography } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
 import { CTAButton, NeonEyebrow, NightCard, NightSectionTitle } from '../../components';
@@ -7,7 +7,8 @@ import { schoolContent } from '../../content/school';
 import { formatIqd, venueConfig } from '../../config';
 import { radiusPx } from '../../theme';
 import { ink as night } from '../../theme/moods';
-import lanes from '../../assets/venue/lanes.png';
+import { HeroCarousel } from '../../components/HeroCarousel';
+import { bowlingSlides } from '../../content/bowlingSlides';
 
 const { night: copy } = schoolContent;
 const price = `${formatIqd(venueConfig.school.pricePerStudent)} ${venueConfig.school.currency}`;
@@ -19,8 +20,8 @@ export function SchoolHomePage() {
       {/* Hero: full-width photo card with the text laid over a dark gradient. */}
       <MoodScope mood="bowling"><Container maxWidth="lg" sx={{ pt: { xs: 2, md: 3 } }}>
         <Box sx={{ position: 'relative', overflow: 'hidden', borderRadius: radiusPx.lg, border: `1px solid ${night.line}`, minHeight: { xs: 540, md: 520 }, display: 'flex', alignItems: 'flex-end' }}>
-          <Box component="img" src={lanes} alt="ممرات البولينج في ذا مايند" sx={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
-          <Box aria-hidden sx={{ position: 'absolute', inset: 0, background: `linear-gradient(180deg, color-mix(in srgb, ${night.bg} 10%, transparent) 0%, color-mix(in srgb, ${night.bg} 60%, transparent) 45%, color-mix(in srgb, ${night.bg} 95%, transparent) 100%), linear-gradient(270deg, #1B124799 0%, transparent 60%)` }} />
+          <HeroCarousel slides={bowlingSlides} fill effect="fade" />
+          <Box aria-hidden sx={{ position: 'absolute', inset: 0, pointerEvents: 'none', background: `linear-gradient(180deg, color-mix(in srgb, ${night.bg} 10%, transparent) 0%, color-mix(in srgb, ${night.bg} 60%, transparent) 45%, color-mix(in srgb, ${night.bg} 95%, transparent) 100%), linear-gradient(270deg, rgba(0,0,0,.45) 0%, transparent 60%)` }} />
           <Box sx={{ position: 'relative', p: { xs: 2.5, md: 4 }, width: '100%' }}>
             <NeonEyebrow>{copy.kicker}</NeonEyebrow>
             <Chip label={copy.badge} sx={{ bgcolor: 'background.paper', borderColor: 'secondary.main', color: night.pink, mb: 2 }} />
@@ -28,16 +29,17 @@ export function SchoolHomePage() {
               {copy.titleLead}{' '}
               <Box component="span" sx={{ color: night.neon, textShadow: night.textGlow }}>{copy.titleGlow}</Box>
             </Typography>
+            <Typography sx={{ mt: .5, fontWeight: 800, letterSpacing: '.22em', textTransform: 'uppercase', fontSize: { xs: '.8rem', md: '.95rem' }, color: night.neon }}>{copy.titleEn}</Typography>
             <Typography sx={{ color: 'text.secondary', fontSize: { xs: '1.05rem', md: '1.2rem' }, mt: 1.5 }}>{copy.subtitle}</Typography>
             <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1, mt: 3 }}>
               <Chip label={venueConfig.school.days} />
               <Chip label={venueConfig.school.hours} />
-              <Chip label="فرع زيونة" />
+              <Chip label="📍 Zayouna Branch" />
               <Chip label={`${price} للطالب`} sx={{ bgcolor: night.pink, borderColor: night.pink, color: 'primary.contrastText' }} />
             </Stack>
             <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ mt: 3 }}>
-              <CTAButton to="/school/book" showArrow={false} size="large">احجزوا سفرة صفكم</CTAButton>
-              <Button component={RouterLink} to="/school/program" variant="outlined" size="large">البرنامج بالتفصيل</Button>
+              <CTAButton to="/school/book" showArrow={false} size="large">Book Now</CTAButton>
+              <Button component={RouterLink} to="/school/program" variant="outlined" size="large">The Day</Button>
             </Stack>
           </Box>
         </Box>
@@ -92,11 +94,11 @@ export function SchoolHomePage() {
 
       {/* Logistics + FAQ */}
       <Container maxWidth="lg" sx={{ pb: { xs: 6, md: 8 } }}>
-        <NightSectionTitle eyebrow="سلامة ولوجستيات" title="رحلة مريحة من أول اتصال" />
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: { xs: 2, md: 3 }, mb: { xs: 6, md: 8 } }}>
-          {schoolContent.logistics.map((item, index) => <NightCard key={item.title} icon={['👩‍🏫', '👟', '🚌', '🥪'][index]} title={item.title} body={item.body} />)}
+        <NightSectionTitle eyebrow="Safety & Logistics" title="كلشي مرتب من أول اتصال" />
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(3, minmax(0, 1fr))' }, gap: { xs: 2, md: 3 }, mb: { xs: 6, md: 8 } }}>
+          {schoolContent.logistics.map((item, index) => <NightCard key={item.title} icon={['👩‍🏫', '🚌', '🥪'][index]} title={item.title} body={item.body} />)}
         </Box>
-        <NightSectionTitle title="أسئلة تنسأل هواي" />
+        <NightSectionTitle title="FAQ" />
         <Box sx={{ maxWidth: 860 }}>
           {schoolContent.faqs.map((item) => (
             <Accordion key={item.q}>
@@ -110,9 +112,9 @@ export function SchoolHomePage() {
       {/* Closing CTA */}
       <Container maxWidth="lg" sx={{ pb: { xs: 6, md: 8 } }}>
         <Box sx={{ textAlign: 'center', borderRadius: radiusPx.lg, border: `1px solid ${night.line}`, bgcolor: night.surface, p: { xs: 3, md: 5 } }}>
-          <Typography variant="h2" sx={{ fontSize: { xs: '1.75rem', md: '2.5rem' } }}>جاهزين نرتّب صباح صفكم؟</Typography>
-          <Typography sx={{ color: 'text.secondary', my: 2 }}>أرسلوا التفاصيل، ونراجع وياكم اليوم والعدد على واتساب.</Typography>
-          <CTAButton to="/school/book" showArrow={false} startIcon={<WhatsApp />} size="large">ابدأوا طلب الحجز</CTAButton>
+          <Typography variant="h2" sx={{ fontSize: { xs: '1.75rem', md: '2.5rem' } }}>جاهزين لصباح صفكم؟</Typography>
+          <Typography sx={{ color: 'text.secondary', my: 2 }}>دزوا التفاصيل، ونرتب وياكم اليوم والعدد.</Typography>
+          <CTAButton to="/school/book" showArrow={false} size="large">Book Now</CTAButton>
         </Box>
       </Container>
     </>

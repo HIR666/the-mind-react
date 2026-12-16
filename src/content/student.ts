@@ -1,32 +1,31 @@
 export const studentContent = {
   hero: {
-    eyebrow: '🎒 سفرة الصف',
+    eyebrow: '🎒 School Trip',
     titleLead: 'صباح',
     titleGlow: 'البولينج',
-    description: 'الصالة كلها إلكم الصبح 🎳 جهّز فريقك، شجّع صحابك، وخلّي أحلى رمية إلك!',
-    sticker: 'جاهز تلعب؟',
+    description: 'الصالة إلكم الصبح 🎳 جهّز فريقك، شجّع صحابك، وخلّي الـ Strike إلك!',
+    sticker: 'Ready?\u200E',
   },
   // From the kids flyer: each part of the morning is a "level".
   levels: [
-    { tag: 'LEVEL 1', icon: '🎳', title: 'ساعة بولينج', body: 'ويه كابتن يعلّمك تضرب سترايك.', tone: 'lilac' },
-    { tag: 'LEVEL 2', icon: '🍔', title: 'برجر وبيبسي', body: 'وجبة كاملة ويه صحابك.', tone: 'yellow' },
-    { tag: 'LEVEL 3', icon: '🥤', title: 'مشروبك المفضّل', body: 'هوت چوكليت، ميلك شيك، أو حليب فانيلا.', tone: 'pink' },
-    { tag: 'BONUS', icon: '🎮', title: 'غرفة VIP', body: 'بلايستيشن وكاريوكي (إذا اختارتها مدرستك).', tone: 'sky' },
+    { tag: 'LEVEL 1', icon: '🎳', title: 'Bowling', body: 'كابتن يعلمك الـ Strike.', tone: 'lilac' },
+    { tag: 'LEVEL 2', icon: '🍔', title: 'Burger + Pepsi', body: 'ويه صحابك.', tone: 'yellow' },
+    { tag: 'LEVEL 3', icon: '🥤', title: 'Your Drink', body: 'هوت چوكليت، ميلك شيك، أو فانيلا.', tone: 'pink' },
+    { tag: 'BONUS', icon: '🎮', title: 'VIP Room', body: 'PlayStation وكاريوكي (إذا مدرستك اختارتها).', tone: 'sky' },
   ],
   champions: {
-    title: 'لوحة أبطال المدارس',
-    body: 'أعلى سكور بكل سفرة ينكتب اسمه ويه اسم مدرسته على لوحة الأبطال. شايف اسم واحد سابقك؟ تحدّاه وتعال ويه أهلك أو صحابك العصر واكسر الرقم!',
+    title: 'Leaderboard · لوحة الأبطال',
+    body: 'أعلى سكور بكل سفرة ينكتب ويه اسم مدرسته. لگيت اسم سابقك؟ تعال العصر ويه أهلك واكسر الرقم!',
   },
   rules: [
-    { icon: '👟', text: 'نلبس حذاء البولينج والجوارب' },
-    { icon: '⏳', text: 'ننتظر دورنا ورا خط الرمي' },
-    { icon: '🚶', text: 'نمشي بهدوء بين الممرات' },
-    { icon: '✏️', text: 'نرسم على الورق بس' },
-    { icon: '🍔', text: 'ناكل بمكان الأكل' },
+    { icon: '⏳', text: 'ننتظر دورنا ورا الخط' },
+    { icon: '🚶', text: 'نمشي، ما نركض' },
+    { icon: '✏️', text: 'الرسم على الورق بس' },
+    { icon: '🍔', text: 'الأكل بمكانه' },
     { icon: '🤝', text: 'نبقى ويه مجموعتنا' },
   ],
   askTeacher: {
     title: 'اسأل معلمتك عن يوم السفرة!',
-    body: 'وخلّي أهلك يقرون ورقة الموافقة ويوقّعوها 👀',
+    body: 'وخلي أهلك يوقعون ورقة الموافقة 👀',
   },
 } as const;

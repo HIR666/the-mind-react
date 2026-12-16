@@ -1,4 +1,4 @@
-import { CloseRounded, MenuRounded } from '@mui/icons-material';
+import { CloseRounded, MenuRounded, PlaceRounded } from '@mui/icons-material';
 import { AppBar, Box, Button, Container, Divider, Drawer, IconButton, Stack, Toolbar, Typography } from '@mui/material';
 import { useState } from 'react';
 import { Link as RouterLink, NavLink } from 'react-router-dom';
@@ -6,8 +6,8 @@ import { venueConfig } from '../config';
 import { LogoMark } from './LogoMark';
 import { SocialLinks } from './SocialLinks';
 const nav = [
-  { label: 'الرئيسية', to: '/', end: true },
-  { label: 'المنيو', to: '/menu', end: false },
+  { label: 'Home', to: '/', end: true },
+  { label: 'Menu', to: '/menu', end: false },
   { label: 'BOARD GAMES', to: '/boardgames', end: false },
   { label: 'بولينج', to: '/bowling', end: false },
   { label: 'المدارس', to: '/school', end: false },
@@ -26,13 +26,17 @@ export function SiteHeader() {
     <Box component="a" href="#main-content" sx={{ position: 'absolute', top: -100, p: 2, bgcolor: 'primary.main', color: 'primary.contrastText', '&:focus': { top: 8 }, zIndex: 1400 }}>انتقل إلى المحتوى</Box>
     <Container maxWidth="xl"><Toolbar disableGutters sx={{ minHeight: { xs: 'calc(var(--mind-header-height) - 1px)', sm: 'calc(var(--mind-header-height) - 1px)', lg: 'calc(var(--mind-header-height) - 1px)' }, justifyContent: 'space-between', gap: 2 }}>
       <Brand />
-      <Stack component="nav" aria-label="القائمة الرئيسية" direction="row" spacing={.5} sx={{ display: { xs: 'none', lg: 'flex' } }}>{nav.map(item => <Button key={item.to} component={NavLink} {...item} sx={navSx}>{item.label}</Button>)}<Button component={RouterLink} to="/#location" sx={navSx}>الموقع</Button></Stack>
-      <Button component={RouterLink} to="/school/book" variant="contained" sx={{ display: { xs: 'none', lg: 'inline-flex' } }}>احجز رحلة</Button>
-      <IconButton onClick={() => setOpen(true)} aria-label="افتح القائمة" aria-expanded={open} aria-controls={open ? 'mobile-navigation' : undefined} sx={{ display: { lg: 'none' }, color: 'text.primary', border: '1px solid', borderColor: 'divider' }}><MenuRounded /></IconButton>
+      <Stack component="nav" aria-label="القائمة الرئيسية" direction="row" spacing={.5} sx={{ display: { xs: 'none', lg: 'flex' } }}>{nav.map(item => <Button key={item.to} component={NavLink} {...item} sx={navSx}>{item.label}</Button>)}</Stack>
+      {/* Left end of the bar (RTL). Desktop: Book a Trip, then the location pin on the far left. Phone: the pin, then the menu button on the far left. */}
+      <Stack direction="row" alignItems="center" gap={1}>
+        <Button component={RouterLink} to="/school/book" variant="contained" sx={{ display: { xs: 'none', lg: 'inline-flex' } }}>Book a Trip</Button>
+        <IconButton onClick={() => setOpen(true)} aria-label="افتح القائمة" aria-expanded={open} aria-controls={open ? 'mobile-navigation' : undefined} sx={{ display: { lg: 'none' }, color: 'text.primary', border: '1px solid', borderColor: 'divider' }}><MenuRounded /></IconButton>
+        <IconButton component={RouterLink} to="/#location" aria-label="Location · الموقع" title="Location" sx={{ order: { xs: -1, lg: 0 }, color: 'text.primary', border: '1px solid', borderColor: 'divider', '&:hover': { color: 'primary.main', borderColor: 'primary.main' } }}><PlaceRounded /></IconButton>
+      </Stack>
     </Toolbar></Container>
     <Drawer anchor="right" open={open} onClose={close} PaperProps={{ sx: { width: 'min(88vw, 380px)', p: 3, bgcolor: 'background.default' } }}>
       <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 4 }}><Brand /><IconButton onClick={close} aria-label="اغلق القائمة"><CloseRounded /></IconButton></Stack>
-      <Stack component="nav" id="mobile-navigation" aria-label="قائمة الهاتف" gap={1}>{nav.map(item => <Button key={item.to} component={NavLink} {...item} onClick={close} sx={{ ...navSx, justifyContent: 'flex-start' }}>{item.label}</Button>)}<Button component={RouterLink} to="/#location" onClick={close} sx={navSx}>الموقع</Button><Button component={RouterLink} to="/school/book" variant="contained" onClick={close}>احجز رحلة</Button></Stack>
+      <Stack component="nav" id="mobile-navigation" aria-label="قائمة الهاتف" gap={1}>{nav.map(item => <Button key={item.to} component={NavLink} {...item} onClick={close} sx={{ ...navSx, justifyContent: 'center', fontSize: '.95rem' }}>{item.label}</Button>)}<Button component={RouterLink} to="/#location" onClick={close} sx={{ ...navSx, justifyContent: 'center', fontSize: '.95rem' }}>Location</Button><Button component={RouterLink} to="/school/book" variant="contained" onClick={close}>Book a Trip</Button></Stack>
       <Divider sx={{ my: 3 }} /><SocialLinks justify="center" onNavigate={close} /><Typography variant="body2" color="text.secondary" sx={{ mt: 3, textAlign: 'center' }}>{venueConfig.address} · <bdi>{venueConfig.phoneDisplay}</bdi></Typography>
     </Drawer>
   </AppBar>;
