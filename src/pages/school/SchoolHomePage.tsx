@@ -38,7 +38,7 @@ export function SchoolHomePage() {
               <Chip label={`${price} للطالب`} sx={{ bgcolor: night.pink, borderColor: night.pink, color: 'primary.contrastText' }} />
             </Stack>
             <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ mt: 3 }}>
-              <CTAButton to="/school/book" showArrow={false} size="large">Book Now</CTAButton>
+              <CTAButton to="/school/book" showArrow={false} size="large">Book a Trip</CTAButton>
               <Button component={RouterLink} to="/school/program" variant="outlined" size="large">The Day</Button>
             </Stack>
           </Box>
@@ -114,7 +114,7 @@ export function SchoolHomePage() {
         <Box sx={{ textAlign: 'center', borderRadius: radiusPx.lg, border: `1px solid ${night.line}`, bgcolor: night.surface, p: { xs: 3, md: 5 } }}>
           <Typography variant="h2" sx={{ fontSize: { xs: '1.75rem', md: '2.5rem' } }}>جاهزين لصباح صفكم؟</Typography>
           <Typography sx={{ color: 'text.secondary', my: 2 }}>دزوا التفاصيل، ونرتب وياكم اليوم والعدد.</Typography>
-          <CTAButton to="/school/book" showArrow={false} size="large">Book Now</CTAButton>
+          <CTAButton to="/school/book" showArrow={false} size="large">Book a Trip</CTAButton>
         </Box>
       </Container>
     </>

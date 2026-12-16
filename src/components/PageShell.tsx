@@ -17,7 +17,7 @@ export function PageShell() {
   const { pathname, hash, key } = useLocation();
   useEffect(() => {
     const titles: Record<string, string> = { '/': 'ذا مايند | قهوة، ألعاب طاولة وبولينج', '/menu': 'المنيو | ذا مايند', '/boardgames': 'ألعاب الطاولة | ذا مايند', '/bowling': 'بولينج | ذا مايند', '/school': 'برنامج المدارس | ذا مايند', '/school/program': 'برنامج صباح الصف | ذا مايند', '/school/book': 'احجز رحلة | ذا مايند', '/student': 'صفحة الطلاب | ذا مايند', '/student/day': 'يومنا خطوة خطوة | ذا مايند', '/student/permission': 'موافقة ولي الأمر | ذا مايند' };
-    document.title = titles[pathname] ?? 'الصفحة غير موجودة | ذا مايند';
+    document.title = titles[pathname === '/schools' ? '/school' : pathname] ?? 'الصفحة غير موجودة | ذا مايند';
     document.querySelector('meta[name="description"]')?.setAttribute('content', pathname === '/menu' ? 'منيو ذا مايند: تصفّحوا الأصناف والمشروبات والأسعار والمكوّنات وأوقات التقديم.' : pathname === '/boardgames' ? 'دليل تجريبي لألعاب الطاولة: ابحثوا بالاسم واختاروا حسب التصنيف وعدد اللاعبين والمدة. القائمة لا تمثّل مخزون المقهى.' : 'ذا مايند في زيونة، بغداد. قهوة، ألعاب طاولة، بولينج وبرنامج رحلات المدارس.');
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeFor(pathname).mind.canvas);
   }, [pathname]);
