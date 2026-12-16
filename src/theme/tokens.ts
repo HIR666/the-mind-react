@@ -10,3 +10,6 @@ export const colors = {
   purple: 'var(--mind-accent)', yellow: 'var(--mind-secondary)', orange: 'var(--mind-secondary)',
 } as const;
 export const borders = { thin: '1.5px solid var(--mind-borderStrong)', thick: '2px solid var(--mind-borderStrong)' } as const;
+
+/** Printed stock: compact corners and a firm edge shared by cards, sheets and controls. */
+export const paper = { corners: '3px 5px 3px 6px / 5px 3px 6px 3px', outline: '2px solid var(--mind-borderStrong)' } as const;

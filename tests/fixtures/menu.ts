@@ -11,8 +11,8 @@ export const menuFixture: MenuResponse = {
     { id: 1, slug: 'breakfast', name: 'فطور', name_en: 'Breakfast', display_name: 'الفطور', sort_order: 0, is_active: true,
       service_hours: { timezone: 'Asia/Baghdad', from: '09:00', to: '12:00' }, available_now: false, items_count: 2,
       items: [item, { ...item, id: 2, code: 'TEST-002', name: 'صنف نفد تجريبي', name_en: 'Sold Out Test', image_url: '/deliberately-missing-menu-image.webp', is_available: false, is_featured: false }] },
-    { id: 2, slug: 'coffee', name: 'قهوة', name_en: 'Coffee', display_name: 'القهوة', sort_order: 1, is_active: true,
+    { id: 11, slug: 'coffee', name: 'قهوة', name_en: 'Coffee', display_name: 'القهوة', sort_order: 1, is_active: true,
       service_hours: null, available_now: true, items_count: 1,
-      items: [{ ...item, id: 3, category_id: 2, category_slug: 'coffee', code: 'TEST-003', name: 'قهوة تجريبية', name_en: 'Test Coffee', ingredients: ['قهوة'], ingredients_text: 'قهوة', image_url: null, available_now: true, is_featured: false }] },
+      items: [{ ...item, id: 3, category_id: 11, category_slug: 'coffee', code: 'TEST-003', name: 'قهوة تجريبية', name_en: 'Test Coffee', ingredients: ['قهوة'], ingredients_text: 'قهوة', image_url: null, available_now: true, is_featured: false }] },
   ], meta: { currency: 'IQD', category_count: 2, item_count: 3 },
 };

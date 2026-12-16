@@ -1,5 +1,8 @@
+import { sketchPaperSx } from '../theme/paper';
+import { paper } from '../theme/tokens';
 /** Shared printed-stock panel for forms, lists and permission sheets. */
 export const nightPanelSx = {
-  bgcolor: 'background.paper', border: '1.5px solid var(--mind-borderStrong)',
-  borderRadius: '5px 5px 12px 5px', boxShadow: 'var(--mind-shadow)', p: { xs: 2.5, md: 4 },
+  ...sketchPaperSx,
+  bgcolor: 'background.paper', border: paper.outline,
+  borderRadius: paper.corners, backgroundImage: 'var(--mind-texture)', boxShadow: 'var(--mind-shadow)', p: { xs: 2.5, md: 4 },
 } as const;

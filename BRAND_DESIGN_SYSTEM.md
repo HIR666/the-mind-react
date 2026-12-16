@@ -8,7 +8,7 @@ An editorial printed-paper system for the café, tabletop games and bowling. Cre
 - `createMindTheme` in `src/theme/theme.ts` builds all three MUI themes from one set of component overrides. `theme.mind` exposes the roles to typed consumers. `--mind-*` CSS variables support existing panels and scoped sections.
 - Café: warm stock and forest ink. Board games: parchment, olive ink and rust annotations. Bowling: deep ink stock, violet and cyan accents; glow is selective.
 - Typography uses existing locally bundled Almarai for reading and Baloo Bhaijaan 2 for headings. Heading hierarchy, card anatomy, 8px spacing rhythm, MUI breakpoints and container widths are shared.
-- Card silhouettes have a restrained asymmetric corner, 1.5px outline, 24px padding and a small offset shadow. Controls use the same compact corners. Decorative separators use a lighter border; essential input outlines use borderStrong.
+- Card silhouettes use compact 2px/5px corners, a restrained 2px near-black outline, 24px padding and a layered offset shadow: tinted stock beneath a thin ink edge. Controls use smaller 1–1.5px outlines and shorter shadows. Decorative separators remain lighter. Cream surfaces and green accents stay unchanged; black ink belongs to outlines, line illustrations and structural rules. Reserve heavier edges for cards, photo frames and major section breaks. Surface grain remains subtle. Bowling retains its readable light outlines and dark palette with the same shared geometry.
 - Motion lasts 180ms with a small vertical lift; global reduced-motion rules disable animation and smooth scrolling. Focus is always visible. Print sheets remove texture, shadows and navigation.
 
 ## Composition and components
@@ -51,3 +51,7 @@ Run `npm run lint`, `npm run build` (includes TypeScript), and `node --test test
 - Public pages: home, missing-page fallback, school overview/booking, student overview/permission; program/day pages receive the system through shared components. New `BoardGamesPage.tsx` and `BowlingPage.tsx`.
 - Admin presentation: `AdminDashboardPage.tsx`, `AdminLayout.tsx`, `AdminLoginPage.tsx`, `BookingDetails.tsx` in `src/pages/admin`.
 - Content and verification: `src/content/boardgames.ts`, `tests/design-system.test.mjs`, this document.
+
+## Pencil shading refinement
+
+Use `sketchPaperSx` from `src/theme/paper.ts` for shared card, dialog and form-sheet edge treatment. Fine diagonal hatching stays within a 5–6px edge strip; a faint inset contour and unequal corner radii suggest pencil-drawn paper without distorting content. Decoration ignores pointer events and is removed for print. CollectionArt uses unique SVG hatch patterns and a faint second contour for a lightly sketched finish. Keep warm stock and green accents, and keep shading away from text and photography. Do not add scene illustrations or seasonal motifs solely because a reference contains them.

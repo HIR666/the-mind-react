@@ -35,7 +35,7 @@ export function MenuItemCard({ item, onSelect }: { item: MenuItem; onSelect: (it
   </MindCard>;
 }
 export function MenuItemDialog({ item, category, onClose }: { item: MenuItem | null; category?: MenuCategory; onClose: () => void }) {
-  return <Dialog open={!!item} onClose={onClose} fullWidth maxWidth="sm" aria-labelledby="menu-item-title" PaperProps={{ sx: { border: '1.5px solid', borderColor: 'divider', maxWidth: 620, m: { xs: 1.5, sm: 4 }, width: { xs: 'calc(100% - 24px)', sm: '100%' } } }}>
+  return <Dialog open={!!item} onClose={onClose} fullWidth maxWidth="sm" aria-labelledby="menu-item-title" PaperProps={{ sx: { border: '2px solid', borderColor: 'var(--mind-borderStrong)', boxShadow: 'var(--mind-shadow)', maxWidth: 620, m: { xs: 1.5, sm: 4 }, width: { xs: 'calc(100% - 24px)', sm: '100%' } } }}>
     {item && <>
       <DialogTitle id="menu-item-title" sx={{ paddingInlineStart: 3, paddingInlineEnd: 8 }}><Typography component="span" variant="h4">{item.name}</Typography><IconButton autoFocus onClick={onClose} aria-label="اغلق تفاصيل الصنف" sx={{ position: 'absolute', insetInlineEnd: 12, top: 12 }}><CloseRounded /></IconButton></DialogTitle>
       <DialogContent sx={{ px: { xs: 2, sm: 3 } }}>

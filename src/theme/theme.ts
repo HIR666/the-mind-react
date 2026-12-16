@@ -1,5 +1,6 @@
 import { createTheme, responsiveFontSizes } from '@mui/material/styles';
-import { fonts, radius } from './tokens';
+import { sketchPaperSx } from './paper';
+import { fonts, paper, radius } from './tokens';
 import { moodTokens, type MindMood } from './moods';
 declare module '@mui/material/styles' {
   interface Palette {
@@ -47,17 +48,18 @@ export function createMindTheme(mood: MindMood) {
       } },
       MuiContainer: { defaultProps: { maxWidth: 'lg' } },
       MuiButton: { styleOverrides: {
-        root: { borderRadius: '5px 5px 9px 5px', minHeight: 46, paddingInline: 22, transition: 'transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease' },
-        contained: { boxShadow: m.shadow, border: `1.5px solid ${m.accent}`, '&:hover': { boxShadow: m.glow, transform: 'translateY(-2px)' }, '&:active': { transform: 'translateY(0)' } },
-        outlined: { borderWidth: 1.5, borderColor: m.borderStrong, color: m.ink, '&:hover': { borderWidth: 1.5, borderColor: m.accent, backgroundColor: m.elevated } },
+        root: { borderRadius: paper.corners, minHeight: 46, paddingInline: 22, transition: 'transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease' },
+        contained: { boxShadow: `-2px 2px 0 ${m.borderStrong}`, border: `1.5px solid ${m.borderStrong}`, '&:hover': { boxShadow: `-3px 3px 0 ${m.borderStrong}`, transform: 'translateY(-2px)' }, '&:active': { transform: 'translateY(0)' } },
+        outlined: { borderWidth: 1.5, borderColor: m.borderStrong, color: m.ink, '&:hover': { borderWidth: 1.5, borderColor: m.borderStrong, backgroundColor: m.elevated } },
       } },
-      MuiPaper: { styleOverrides: { root: { backgroundImage: 'none' }, rounded: { borderRadius: '5px 5px 12px 5px' } } },
-      MuiCard: { styleOverrides: { root: { background: m.surface, border: `1.5px solid ${m.borderStrong}`, boxShadow: m.shadow, borderRadius: '5px 5px 12px 5px', transition: 'transform 180ms ease, box-shadow 180ms ease', '@media (hover: hover)': { '&:hover': { transform: 'translateY(-3px)', boxShadow: m.glow } } } } },
-      MuiChip: { styleOverrides: { root: { borderRadius: 4, fontWeight: 700, minHeight: 34, height: 'auto', paddingBlock: 3, background: m.elevated, color: m.ink, border: `1px solid ${m.border}` }, colorPrimary: { background: m.accent, color: m.onAccent, borderColor: m.accent }, clickable: { '&:hover': { borderColor: m.accent } } } },
+      MuiPaper: { styleOverrides: { root: { backgroundImage: m.texture }, rounded: { borderRadius: paper.corners } } },
+      MuiCard: { styleOverrides: { root: { ...sketchPaperSx, backgroundColor: m.surface, backgroundImage: m.texture, border: `2px solid ${m.borderStrong}`, boxShadow: m.shadow, borderRadius: paper.corners, transition: 'transform 180ms ease, box-shadow 180ms ease', '@media (hover: hover)': { '&:hover': { transform: 'translateY(-3px)', boxShadow: m.glow } } } } },
+      MuiDialog: { styleOverrides: { paper: { ...sketchPaperSx, border: paper.outline, boxShadow: m.shadow } } },
+      MuiChip: { styleOverrides: { root: { borderRadius: 2, fontWeight: 700, minHeight: 34, height: 'auto', paddingBlock: 3, background: m.elevated, color: m.ink, border: `1px solid ${m.borderStrong}` }, colorPrimary: { background: m.accent, color: m.onAccent, borderColor: m.borderStrong }, clickable: { '&:hover': { borderColor: m.accent } } } },
       MuiIconButton: { styleOverrides: { root: { borderRadius: 5, minWidth: 44, minHeight: 44 } } },
       MuiTextField: { defaultProps: { fullWidth: true } },
-      MuiOutlinedInput: { styleOverrides: { root: { background: m.surface, borderRadius: 5, '& .MuiOutlinedInput-notchedOutline': { borderColor: m.borderStrong } } } },
-      MuiAccordion: { styleOverrides: { root: { border: `1px solid ${m.borderStrong}`, boxShadow: 'none', background: m.surface, marginBottom: 12, '&::before': { display: 'none' } } } },
+      MuiOutlinedInput: { styleOverrides: { root: { backgroundColor: m.surface, backgroundImage: m.texture, borderRadius: 2, '& .MuiOutlinedInput-notchedOutline': { borderColor: m.borderStrong, borderWidth: 1.5 } } } },
+      MuiAccordion: { styleOverrides: { root: { border: `1.5px solid ${m.borderStrong}`, boxShadow: `-2px 2px 0 ${m.borderStrong}`, background: m.surface, marginBottom: 12, '&::before': { display: 'none' } } } },
       MuiAlert: { styleOverrides: { root: { border: `1px solid ${m.border}`, borderRadius: 5 } } },
       MuiTableCell: { styleOverrides: { root: { borderColor: m.border } } },
     },

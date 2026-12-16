@@ -11,7 +11,7 @@ export function BoardGamesPage() {
   const clear = () => { setQuery(''); setCategory('all'); };
   return <>
     <Container sx={{ pt: { xs: 5, md: 8 } }}>
-      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1.4fr 1fr' }, alignItems: 'center', gap: 3, borderBottom: '2px solid', borderColor: 'text.primary', pb: 4 }}>
+      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1.4fr 1fr' }, alignItems: 'center', gap: 3, borderBottom: '2px solid', borderColor: 'var(--mind-borderStrong)', pb: 4 }}>
         <Box><MindLabel>THE MIND / BOARD GAMES — 02</MindLabel><Typography variant="h1" sx={{ fontSize: { xs: '3.2rem', md: '5.5rem' } }}>على نفس الطاولة.</Typography><Typography color="text.secondary" sx={{ maxWidth: 550, mt: 2, fontSize: '1.1rem' }}>ورق، ضحك، وخطّة تتغيّر بكل دور. استكشفوا ألعاب الطاولة واختاروا اللعبة اللي تناسب جمعتكم.</Typography></Box>
         <Box sx={{ height: { xs: 170, md: 260 }, border: '1px solid', borderColor: 'divider', bgcolor: 'background.paper', p: 2, position: 'relative' }}><CollectionArt /><Typography dir="ltr" sx={{ position: 'absolute', bottom: 12, left: 16, fontSize: '.65rem', letterSpacing: '.16em' }}>A LITTLE LESS SCROLL. A LITTLE MORE PLAY.</Typography></Box>
       </Box>
