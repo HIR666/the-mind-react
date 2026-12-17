@@ -1,7 +1,7 @@
 import { CakeOutlined, LocalBarOutlined, LocalCafeOutlined, RestaurantOutlined, TapasOutlined } from '@mui/icons-material';
 import { Box, Button, Container, Stack, SvgIcon, Tab, Tabs, Typography } from '@mui/material';
 import { useLayoutEffect, useRef, type Ref } from 'react';
-import { groupCategories, menuGroups, type MenuGroupId } from '../../content/menuGroups';
+import { groupCategories, type NavigationMenuGroup, type MenuGroupId } from '../../content/menuGroups';
 import type { MenuCategory } from '../../types/menu';
 
 function HookahIcon() {
@@ -20,6 +20,7 @@ const icons = {
 interface MenuCategoryNavigationProps {
   navigationRef: Ref<HTMLElement>;
   categories: MenuCategory[];
+  groups: NavigationMenuGroup[];
   activeGroupId: MenuGroupId;
   activeCategoryId?: number;
   onGroupChange: (groupId: MenuGroupId) => void;
@@ -36,11 +37,11 @@ function revealSelection(row: HTMLElement | null, selector: string) {
   if (delta) row.scrollBy({ left: delta, behavior: 'auto' });
 }
 
-export function MenuCategoryNavigation({ navigationRef, categories, activeGroupId, activeCategoryId, onGroupChange, onCategoryChange }: MenuCategoryNavigationProps) {
+export function MenuCategoryNavigation({ navigationRef, groups: menuGroups, categories, activeGroupId, activeCategoryId, onGroupChange, onCategoryChange }: MenuCategoryNavigationProps) {
   const parentRow = useRef<HTMLDivElement>(null);
   const childTabs = useRef<HTMLDivElement>(null);
   const activeGroup = menuGroups.find(group => group.id === activeGroupId)!;
-  const children = groupCategories(categories, activeGroupId);
+  const children = groupCategories(categories, activeGroupId, menuGroups);
   const hasChildSelector = activeGroup.categoryIds.length > 1 && children.length > 0;
 
   useLayoutEffect(() => {
@@ -66,9 +67,9 @@ export function MenuCategoryNavigation({ navigationRef, categories, activeGroupI
         '& > *': { flexShrink: 0 },
       }}>
         {menuGroups.map(group => {
-          const Icon = icons[group.id];
+          const Icon = icons[group.icon as keyof typeof icons] ?? RestaurantOutlined;
           const active = activeGroupId === group.id;
-          const available = groupCategories(categories, group.id).length > 0;
+          const available = groupCategories(categories, group.id, menuGroups).length > 0;
           return <Button key={group.id} id={`menu-group-${group.id}`} type="button"
             aria-label={`${group.label} — ${group.labelAr}`} aria-pressed={active} aria-controls="menu-category-panel"
             disabled={!available} onClick={() => onGroupChange(group.id)} sx={{

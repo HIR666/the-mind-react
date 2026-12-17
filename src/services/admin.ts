@@ -13,6 +13,7 @@ export interface BookingPage { data: Booking[]; meta: { currentPage: number; las
 export interface Summary { total: number; pending: number; confirmed: number; today: number }
 interface Session { user: AdminUser | null; csrfToken: string }
 let csrfToken = '';
+export const adminMutationHeaders = () => ({ 'X-CSRF-TOKEN': csrfToken });
 export async function getAdminSession() {
   const session = await axiosClient.get<unknown, Session>('/admin/session');
   csrfToken = session.csrfToken;

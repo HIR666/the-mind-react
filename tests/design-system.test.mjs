@@ -8,26 +8,23 @@ async function loadTs(path) {
   const { outputText } = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext } });
   return import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`);
 }
-const { boardGames, filterGames, gameCategories } = await loadTs('../src/content/boardgames.ts');
+const { buildMenuGroups, groupCategories, selectedGroupCategory } = await loadTs('../src/content/menuGroups.ts');
 const { moodTokens } = await loadTs('../src/theme/moods.ts');
-test('catalogue search handles case, whitespace, Arabic aliases and combined filters', () => {
-  assert.equal(filterGames('  uNo  ', 'all')[0].id, 'uno');
-  assert.equal(filterGames('شطرنج', 'classic')[0].id, 'chess');
-  assert.equal(filterGames('uno', 'strategy').length, 0);
-  assert.equal(filterGames('no-such-game', 'all').length, 0);
-  assert.equal(filterGames('', 'all').length, 12);
-  for (const category of Object.keys(gameCategories).filter(key => key !== 'all')) {
-    assert.ok(filterGames('', category).length > 0);
-    assert.ok(filterGames('', category).every(game => game.category === category));
-  }
+test('API groups use managed IDs and preserve group and category order', () => {
+  const categories = [{ id: 81, group_id: 37 }, { id: 29, group_id: 37 }, { id: 12, group_id: 99 }];
+  const body = { data: categories, groups: [
+    { id: 99, slug: 'new-coffee', name: 'قهوة', name_en: 'COFFEE', icon: 'coffee', is_active: true },
+    { id: 37, slug: 'new-food', name: 'أكل', name_en: 'FOOD', icon: 'food', is_active: true },
+  ] };
+  const groups = buildMenuGroups(body);
+  assert.deepEqual(groups.map(group => group.id), ['new-coffee', 'new-food']);
+  assert.deepEqual(groupCategories(categories, 'new-food', groups).map(category => category.id), [81, 29]);
+  assert.equal(selectedGroupCategory(categories, 'new-food', 29, groups).id, 29);
+  assert.equal(selectedGroupCategory(categories, 'new-food', 999, groups).id, 81);
+  assert.deepEqual(buildMenuGroups(null), []);
 });
-test('demonstration data is explicit, complete and has no operational inventory fields', () => {
-  assert.equal(new Set(boardGames.map(game => game.id)).size, boardGames.length);
-  for (const game of boardGames) {
-    assert.equal(game.demonstration, true);
-    for (const key of ['name', 'category', 'players', 'minutes', 'difficulty', 'description', 'art']) assert.ok(game[key]);
-    for (const key of ['price', 'availability', 'stock', 'bookingStatus']) assert.equal(key in game, false);
-  }
+test('ungrouped categories stay reachable during a rolling deployment', () => {
+  assert.deepEqual(buildMenuGroups({ data: [{ id: 482 }], groups: [] })[0].categoryIds, [482]);
 });
 function luminance(hex) {
   const rgb = hex.slice(1).match(/../g).map(value => parseInt(value, 16) / 255).map(value => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4);

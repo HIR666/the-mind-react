@@ -12,15 +12,15 @@ import { PermissionPage } from "./pages/student/PermissionPage";
 import { StudentDayPage } from "./pages/student/StudentDayPage";
 import { StudentHomePage } from "./pages/student/StudentHomePage";
 import { AdminArea } from "./pages/admin/AdminContext";
-import { ensureAdminOrigin } from "./pages/admin/adminOrigin";
 import { AdminLayout } from "./pages/admin/AdminLayout";
 import { AdminLoginPage } from "./pages/admin/AdminLoginPage";
 import { AdminDashboardPage } from "./pages/admin/AdminDashboardPage";
 
+import { AdminMenuPage, AdminBoardGamesPage } from "./pages/admin/AdminMenuPage";
+
 const router = createBrowserRouter([
   {
     path: "/admin",
-    loader: ensureAdminOrigin,
     element: <AdminArea />,
     children: [
       { path: "login", element: <AdminLoginPage /> },
@@ -28,6 +28,8 @@ const router = createBrowserRouter([
         element: <AdminLayout />,
         children: [
           { index: true, element: <AdminDashboardPage key="overview" /> },
+          { path: "menu", element: <AdminMenuPage /> },
+          { path: "boardgames", element: <AdminBoardGamesPage /> },
           {
             path: "bookings",
             element: <AdminDashboardPage key="bookings" all />,

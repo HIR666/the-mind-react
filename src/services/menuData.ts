@@ -17,6 +17,7 @@ function validCategory(category: unknown): category is MenuCategory {
     !['id', 'sort_order', 'items_count'].every(key => integer(category[key])) ||
     !booleans(category, ['is_active', 'available_now']) || !Array.isArray(category.items) || !category.items.every(validItem)) return false;
   const hours = category.service_hours;
+  if (category.group_id !== undefined && category.group_id !== null && !integer(category.group_id)) return false;
   return (hours === null || (record(hours) && strings(hours, ['timezone', 'from', 'to']))) &&
     category.items.every(item => item.category_id === category.id && item.category_slug === category.slug);
 }
@@ -24,6 +25,9 @@ function validCategory(category: unknown): category is MenuCategory {
 export function parseMenuResponse(body: unknown): MenuResponse {
   if (!record(body) || !Array.isArray(body.data) || !body.data.every(validCategory) || !record(body.meta) ||
     typeof body.meta.currency !== 'string' || !integer(body.meta.category_count) || !integer(body.meta.item_count)) throw new Error('Invalid menu response');
+  if (body.groups !== undefined && (!Array.isArray(body.groups) || !body.groups.every(group => record(group) &&
+    integer(group.id) && strings(group, ['slug', 'name', 'name_en', 'icon']) && integer(group.sort_order) && typeof group.is_active === 'boolean') ||
+    new Set(body.groups.map(group => group.id)).size !== body.groups.length || new Set(body.groups.map(group => group.slug)).size !== body.groups.length)) throw new Error('Invalid menu groups');
   const categories = body.data;
   const items = categories.flatMap(category => category.items);
   if (new Set(categories.map(category => category.slug)).size !== categories.length ||

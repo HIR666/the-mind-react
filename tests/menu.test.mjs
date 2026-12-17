@@ -55,12 +55,24 @@ test('public service uses the shared body interceptor without cookies or changes
     assert.equal(config.withCredentials, false);
     assert.equal(config.timeout, 15000);
     assert.equal(config.signal, controller.signal);
-    assert.equal(config.baseURL, 'https://rb.minders-cafe.com/api');
+    assert.match(config.baseURL, /^https?:\/\/.+\/api$/);
     return { data: menuFixture, status: 200, statusText: 'OK', config, headers: {} };
   };
   assert.deepEqual(await fetchMenu(controller.signal), menuFixture);
   assert.equal(calls, 1);
   assert.equal(axiosClient.defaults.withCredentials, true);
+  // Outside the dev server, admin and public reads use the selected URL directly.
+  for (const baseURL of ['http://local-backend.test/api', 'https://backend.example/api']) {
+    axiosClient.defaults.baseURL = baseURL;
+    for (const path of ['/menu', '/boardgames', '/admin/session', '/admin/menu/groups', '/admin/boardgames']) {
+      axiosClient.defaults.adapter = async config => {
+        assert.equal(config.baseURL, baseURL);
+        assert.equal(axiosClient.getUri(config), baseURL + path);
+        return { data: { ok: true }, status: 200, statusText: 'OK', config, headers: {} };
+      };
+      await axiosClient.get(path);
+    }
+  }
   controller.abort();
   await assert.rejects(fetchMenu(controller.signal));
   assert.equal(calls, 1);

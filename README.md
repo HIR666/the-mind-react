@@ -11,15 +11,13 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5180` for the public site. Development uses the production
-API by default, including the public menu. To use Laragon, swap the commented URL
-lines in `src/services/axiosClient.ts` or set
-`VITE_API_BASE_URL=http://the-mind-laravel.test/api` in `.env.local`. Restart Vite
-after changing environment files. With the Laragon URL selected, admin routes
-redirect to `http://the-mind-laravel.test:5180/admin/login` for local cookie
-authentication. Run Laragon at `http://the-mind-laravel.test` (PHP 8.4, MySQL
-database `the-mind`). The optional relative `/api` override uses Vite's local
-Laragon proxy; it does not select the production API.
+Open `http://localhost:5180` for the public site and
+`http://localhost:5180/admin/login` for the dashboard. Select the backend by
+commenting/uncommenting the URL constants in `src/services/axiosClient.ts`.
+That is the only backend selector for both local development and production.
+Vite automatically restarts when this file changes. Local requests go through
+Vite to the selected backend so session cookies work with either Laragon or the
+live API. There is no second proxy target or environment variable to update.
 
 The school booking form always posts to the backend. On success it shows a receipt
 and booking reference. It displays Laravel field errors and never opens WhatsApp.
@@ -51,26 +49,34 @@ the new React workspace is on the frontend origin at `/admin/`.
 
 All application requests use `src/services/axiosClient.ts`. The client unwraps
 successful response bodies and dispatches the existing `tdelta:api-response` event.
-The client uses `https://rb.minders-cafe.com/api` in both development and production.
-`VITE_API_BASE_URL` overrides the selected URL at Vite startup/build time, including
-in production builds. Leave it unset to switch between the production and local
-URL lines by commenting them in `src/services/axiosClient.ts`. Public menu and
-booking requests explicitly omit credentials. Staff authentication uses the
-configured backend's session policy; use the deployed frontend for production
-staff sessions. With Laragon selected, the local admin frontend uses the same
-hostname on port 5180 and Laravel CORS must allow
-`http://the-mind-laravel.test:5180`. `src/services/admin.ts` owns session bootstrap, login/logout,
-booking queries, updates and CSV export. Authentication uses Laravel HTTP-only
-session cookies and CSRF tokens kept in memory. No login token/password is stored
-in localStorage or sessionStorage. Login is rate-limited server-side, and all
-private endpoints enforce staff roles. Expired sessions return to login.
+The active `defaultApiBaseUrl` constant in that file selects the backend for both
+development and production. Keep one exported URL declaration active and the
+other commented. All services use relative endpoint paths on the shared client.
+Public menu, board-game and booking requests omit credentials; admin requests
+keep session credentials and the existing CSRF token.
 
-For production, run `npm ci` and `npm run build`, then deploy **the contents of
+`src/services/admin.ts` handles session bootstrap, login/logout, queries,
+updates and exports. Tokens remain in memory and passwords are not stored.
+During `npm run dev`, Vite forwards requests under `/__mind_api/` to that selected
+URL. It scopes cookies to that backend's local path, preserves HttpOnly, and
+adapts their attributes for local HTTP. Switching backends keeps their sessions
+separate. CSRF tokens are still checked by Laravel, and HTTPS upstream certificate
+validation remains enabled. This transport exists only in the development server;
+the live backend's cookie settings do not change. Local access to the live API
+uses real production data.
+
+Production builds call the selected backend directly. Laravel must allow the
+deployed frontend origin and use suitable session cookies for that origin.
+
+For production, activate `https://rb.minders-cafe.com/api` in `axiosClient.ts`,
+run `npm ci` and `npm run build`, then deploy **the contents of
 `dist/`** at `https://minders-cafe.com` (optionally also `https://www.minders-cafe.com`).
 The production API is `https://rb.minders-cafe.com/api`; the admin login is
 `https://minders-cafe.com/admin/login`. No API reverse proxy or frontend environment
 variable is needed. Both frontend and API must use HTTPS for session authentication.
-The local admin hostname redirect is disabled in production builds.
+The production URL is compiled into the build: changing it requires rebuilding
+and redeploying. Local development works at `http://localhost:5180` with either
+selected backend and does not redirect the admin hostname.
 
 On Laravel, use `deploy/production.env.example` as the server `.env` template and
 follow `deploy/PRODUCTION.md` in the backend project. It includes exact apex/www
@@ -116,8 +122,8 @@ Real browser verification covers public validation/receipt, authenticated list,
 confirmation, staff notes, CSV download, search, session reload, logout and Arabic/
 English direction changes at desktop/mobile sizes. Synthetic browser data is removed.
 
-Deploy `dist/` after configuring the API proxy. `public/_redirects` and `vercel.json`
+Deploy `dist/` after selecting the intended backend URL. `public/_redirects` and `vercel.json`
 provide SPA fallbacks for direct frontend routes, including `/admin/login`.
 
 
-Local admin login uses http://the-mind-laravel.test:5180/admin/login with the direct Laravel API URL. Vite explicitly allows this hostname; session cookies remain HttpOnly and SameSite=Lax. The dev-only redirect preserves the requested admin path.
+Local admin login uses http://localhost:5180/admin/login and calls the backend selected in axiosClient.ts.

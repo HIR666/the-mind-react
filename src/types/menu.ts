@@ -20,7 +20,9 @@ export interface MenuItem {
   is_quick_order: boolean;
   sort_order: number;
 }
+export interface MenuGroup { id: number; slug: string; name: string; name_en: string; icon: string; sort_order: number; is_active: boolean }
 export interface MenuCategory {
+  group_id?: number | null;
   id: number;
   slug: string;
   name: string;
@@ -34,6 +36,7 @@ export interface MenuCategory {
   items: MenuItem[];
 }
 export interface MenuResponse {
+  groups?: MenuGroup[];
   data: MenuCategory[];
   meta: { currency: string; category_count: number; item_count: number };
 }
