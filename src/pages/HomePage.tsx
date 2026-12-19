@@ -49,6 +49,18 @@ export function HomePage() {
       </Box>
     </Container>
     <MindSection sx={{ borderTop: '1px solid', borderColor: 'divider' }}>
+      <Box component="section" aria-labelledby="school-feature-title" sx={{ ...sketchPaperSx, display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1.5fr 1fr' }, bgcolor: 'background.paper', border: '2px solid', borderColor: 'var(--mind-borderStrong)', boxShadow: 'var(--mind-shadow)', overflow: 'hidden', mb: { xs: 5, md: 7 } }}>
+        <Box sx={{ p: { xs: 3, md: 5 }, alignSelf: 'center' }}>
+          <MindLabel>FEATURED / SCHOOL TRIPS</MindLabel>
+          <Typography id="school-feature-title" variant="h2" sx={{ mt: 1, mb: 1 }}>رحلات المدارس</Typography>
+          <Typography color="text.secondary" sx={{ mb: 2.5, maxWidth: 560 }}>رحلة لصفكم ويه ألعاب وفعاليات. تعرّفوا على برنامج المدارس ويوم الطلاب بذا مايند.</Typography>
+          <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', gap: 1.5 }}>
+            <Button component={RouterLink} to="/school" variant="contained" endIcon={<ArrowBackRounded />}>برنامج المدارس</Button>
+            <Button component={RouterLink} to="/student" variant="outlined" endIcon={<ArrowBackRounded />}>صفحة الطلاب</Button>
+          </Stack>
+        </Box>
+        <Box component="img" src={bowlingHall} alt="قاعة البولينج بذا مايند" loading="lazy" sx={{ width: '100%', height: { xs: 180, md: '100%' }, minHeight: { md: 220 }, objectFit: 'cover', display: 'block' }} />
+      </Box>
       <MindLabel>01 / اختاروا الـ Vibe مالتكم</MindLabel><Typography variant="h2" sx={{ mb: 4 }}>كل جمعة إلها لعبة.</Typography>
       <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: 'repeat(3, minmax(0, 1fr))' }, gap: 3 }}>
         {generalContent.experiences.map((item, index) => <MindCard key={item.title}><Box sx={{ position: 'relative', height: 150, mb: 2, bgcolor: 'accent.yellowSoft', overflow: 'hidden' }}>{index === 1 ? <HeroCarousel slides={boardGameSlides} fill effect="fade" controls="none" /> : <CollectionArt kind={index === 0 ? 'bowling' : 'cafe'} />}</Box><Typography variant="h3" sx={{ fontSize: '1.9rem', mb: 1 }}>{item.title}</Typography><Typography color="text.secondary" sx={{ flexGrow: 1, mb: 3 }}>{item.body}</Typography>{index < 2 ? <Button component={RouterLink} to={index === 0 ? '/bowling' : '/boardgames'} endIcon={<ArrowBackRounded />} sx={{ alignSelf: 'flex-start', px: 0 }}>استكشفوا {item.title}</Button> : <Button component={RouterLink} to="/menu" endIcon={<ArrowBackRounded />} sx={{ alignSelf: 'flex-start', px: 0 }}>Menu</Button>}</MindCard>)}
