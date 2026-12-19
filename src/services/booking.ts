@@ -1,5 +1,6 @@
 import { isAxiosError } from 'axios';
 import { axiosClient } from './axiosClient';
+import { trackBookingInquiry } from './analytics';
 
 export interface SchoolBookingPayload {
   schoolName: string;
@@ -23,6 +24,7 @@ export async function saveSchoolBooking(payload: SchoolBookingPayload): Promise<
     if (!Number.isSafeInteger(result.id) || result.id < 1 || !/^TM-\d{4}-\d{4,}$/.test(result.reference)) {
       throw new BookingApiError('ما انحفظ الطلب. حدّثوا الصفحة وجربوا مرة ثانية.');
     }
+    trackBookingInquiry(result.id);
     return result;
   } catch (error) {
     if (isAxiosError<{ message?: string; errors?: Record<string, string[]> }>(error)) {

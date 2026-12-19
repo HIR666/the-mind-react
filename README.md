@@ -1,6 +1,7 @@
 # The Mind — venue website and team workspace
 
 React 18, TypeScript, Vite and MUI. The public website is Arabic/RTL.
+Consent-gated production analytics configuration and verification: [Meta Pixel](META_PIXEL.md).
 The admin workspace is dark-first, Arabic/English, with RTL/LTR switching scoped
 only to `/admin/*`. It reuses the site's night theme, fonts, logo and design tokens.
 

@@ -4,6 +4,19 @@ import { useEffect } from 'react';
 import { mindThemes } from '../theme/theme';
 import { SiteHeader } from './SiteHeader';
 import { SiteFooter } from './SiteFooter';
+import { MarketingConsent } from './MarketingConsent';
+import { trackEvent, trackCustomEvent } from '../services/analytics';
+import { venueConfig } from '../config';
+import type { MouseEvent } from 'react';
+
+// One delegated handler covers shared header/footer and page links without nested events.
+function trackPublicLink(event: MouseEvent<HTMLElement>) {
+  if (event.defaultPrevented || !(event.target instanceof Element)) return;
+  const href = event.target.closest('a')?.getAttribute('href');
+  if (href === `tel:+${venueConfig.whatsappNumber}`) trackEvent('Contact', { contact_method: 'telephone', branch: 'zayouna' });
+  else if (href === `https://wa.me/${venueConfig.whatsappNumber}`) trackEvent('Contact', { contact_method: 'whatsapp', branch: 'zayouna' });
+  else if (href === venueConfig.mapLink) trackCustomEvent('FindLocation', { branch: 'zayouna' });
+}
 
 /** Home: The Mind brand look. School: mint-neon night. Student: pastel night. */
 const isUnder = (pathname: string, base: string) => pathname === base || pathname.startsWith(`${base}/`);
@@ -32,6 +45,6 @@ export function PageShell() {
     }
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [pathname, hash, key]);
-  const page = <Box sx={{ '--mind-header-height': { xs: '73px', lg: '91px' } }}><SiteHeader /><Box component="main" id="main-content" tabIndex={-1}><Outlet /></Box><SiteFooter /></Box>;
+  const page = <Box onClick={trackPublicLink} onAuxClick={(event) => { if (event.button === 1) trackPublicLink(event); }} sx={{ '--mind-header-height': { xs: '73px', lg: '91px' } }}><SiteHeader /><Box component="main" id="main-content" tabIndex={-1}><Outlet /></Box><SiteFooter /><MarketingConsent /></Box>;
   return <ThemeProvider theme={themeFor(pathname)}><CssBaseline />{page}</ThemeProvider>;
 }

@@ -17,6 +17,7 @@ import { AdminLoginPage } from "./pages/admin/AdminLoginPage";
 import { AdminDashboardPage } from "./pages/admin/AdminDashboardPage";
 
 import { AdminMenuPage, AdminBoardGamesPage } from "./pages/admin/AdminMenuPage";
+import { trackPageView } from './services/analytics';
 
 const router = createBrowserRouter([
   {
@@ -56,6 +57,11 @@ const router = createBrowserRouter([
     ],
   },
 ]);
+
+// Router subscriptions run outside React effects, including when entering admin routes.
+// The service deduplicates rerenders, hash changes, aliases and repeated initialization.
+trackPageView();
+router.subscribe(() => trackPageView());
 
 //test for coimmit
 export default function App() {
