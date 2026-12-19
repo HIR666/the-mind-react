@@ -1,6 +1,6 @@
 import { Box, CssBaseline, ThemeProvider } from '@mui/material';
 import { Outlet, useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { mindThemes } from '../theme/theme';
 import { SiteHeader } from './SiteHeader';
 import { SiteFooter } from './SiteFooter';
@@ -28,6 +28,13 @@ const themeFor = (pathname: string) => {
 
 export function PageShell() {
   const { pathname, hash, key } = useLocation();
+  // Meta Pixel: index.html sends the first PageView; send one more on each in-app page change.
+  const trackedPath = useRef(pathname);
+  useEffect(() => {
+    if (trackedPath.current === pathname) return;
+    trackedPath.current = pathname;
+    (window as Window & { fbq?: (...args: unknown[]) => void }).fbq?.('track', 'PageView');
+  }, [pathname]);
   useEffect(() => {
     const titles: Record<string, string> = { '/': 'ذا مايند | قهوة، ألعاب طاولة وبولينج', '/menu': 'المنيو | ذا مايند', '/boardgames': 'ألعاب الطاولة | ذا مايند', '/bowling': 'بولينج | ذا مايند', '/school': 'برنامج المدارس | ذا مايند', '/school/program': 'برنامج صباح الصف | ذا مايند', '/school/book': 'احجز رحلة | ذا مايند', '/student': 'صفحة الطلاب | ذا مايند', '/student/day': 'يومنا خطوة خطوة | ذا مايند', '/student/permission': 'موافقة ولي الأمر | ذا مايند' };
     document.title = titles[pathname === '/schools' ? '/school' : pathname] ?? 'الصفحة غير موجودة | ذا مايند';
